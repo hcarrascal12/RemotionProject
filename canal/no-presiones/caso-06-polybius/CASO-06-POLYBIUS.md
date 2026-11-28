@@ -15,6 +15,21 @@ Duración objetivo: 40 s (v4; el borrador de 50 s «iba muy rápido», así que 
 ```
 [serious] Hay gente que jura haber jugado un videojuego de 1981… pero nadie ha encontrado una sola máquina. [pause] Se llamaba Polybius. Decían que enfermaba a los niños, en Portland. [pause] Las revistas de la época no lo mencionan. Ni un archivo del juego. De su empresa, ni rastro. [pause] La primera página es de coinop.org. En 2003 seguía pidiendo: «necesitamos información». [pause] Pero había piezas reales. En 1981, dos jugadores se sintieron mal el mismo día, en la misma sala. Diez días después, allanaron salas por apuestas ilegales. [pause] Inverse concluyó que se inventó casi seguro para promocionar esa web. [pause] ¿Fuente de la época? ¿Existe el objeto? ¿Quién lo contó primero? [pause] ¿Lo conocías… o te lo creíste?
 ```
+### Guion v6 para ElevenLabs (28-nov-2026: correcciones de la revisión en 41–42 s)
+```
+[serious] Hay quien jura haber jugado este videojuego… pero nadie ha encontrado una sola máquina.
+[mysterious] Se llamaba Polibius. Decían que enfermaba a los niños en Pórtland.
+[serious] Ni revistas de la época, ni archivos, ni rastro de su empresa.
+[curious] Su primera página, coin op punto org, en dos mil tres aún pedía: «necesitamos información».
+[dramatic] Pero había piezas reales. En mil novecientos ochenta y uno, dos jugadores se sintieron mal el mismo día, en la misma sala. Diez días después, allanaron salas por apuestas ilegales.
+[serious] Antes, el FBI fotografió sus pantallas de récords… como los «hombres de negro» de la leyenda.
+[serious] Según Inverse, casi seguro se inventó para promocionar esa web.
+[curious] Cero máquinas encontradas. ¿Tú ya lo conocías… o te lo habías creído?
+```
+- Estimación con los tiempos reales de la toma v4: ~43–44 s de voz; recortando silencios (como siempre) queda en ~41–42 s.
+- Para ganar el tiempo de «En mil novecientos ochenta y uno» y del puente del FBI se quitó el año de la primera frase (en pantalla sigue la cinta «1981» en el gancho), se juntaron las tres pruebas en una frase y se acortó la de coinop.org.
+- Si la toma pasa de 44 s, opción de reserva: velocidad 1,05 en ElevenLabs.
+
 ### Guion v5 para ElevenLabs (revisión del 28-nov-2026: «Ese año» ambiguo, puente con los «hombres de negro», cierre con una sola pregunta)
 ```
 [serious] Hay gente que jura haber jugado este videojuego de mil novecientos ochenta y uno, pero nadie ha encontrado una sola máquina.
