@@ -272,6 +272,14 @@ export const PreguntaShot: React.FC<{ len: number; file: string; startFrom: numb
   </AbsoluteFill>
 );
 
+/** Cierre: «Cero máquinas encontradas» — el sello del gancho vuelve sobre el cabinete encendiéndose. */
+export const CeroShot: React.FC<{ len: number }> = ({ len }) => (
+  <AbsoluteFill>
+    <Clip file={CLIPS.crt} len={len} startFrom={40} pos="55% 50%" dim={0.4} />
+    <BigNum text="0" y={440} at={2} size={300} sub="MÁQUINAS ENCONTRADAS" />
+  </AbsoluteFill>
+);
+
 /** Gancho: el año, escrito en cinta de rotuladora sobre una pantalla sin señal (mientras la voz dice «1981»). */
 export const YearShot: React.FC<{ len: number }> = ({ len }) => (
   <AbsoluteFill>

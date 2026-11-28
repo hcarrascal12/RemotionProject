@@ -1,5 +1,5 @@
 {
- "duration": 1232,
+ "duration": 1281,
  "shots": {
   "hook": 0,
   "sala": 49,
@@ -18,7 +18,7 @@
   "apuestas": 896,
   "quote": 1001,
   "web": 1065,
-  "pregunta": 1109,
-  "loop": 1143
+  "cero": 1109,
+  "loop": 1169
  }
 }

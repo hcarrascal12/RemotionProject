@@ -11,7 +11,7 @@ import { DURATION, FPS, H, W } from './theme';
 import timeline from './timeline.json';
 import { Finish, Flash, HatWipe, ProgressLight, StatusBarLight } from './kit';
 import { Captions } from './captions';
-import { YearShot, ApuestasShot, AsteroidsShot, CLIPS, CaptureFull, HookShot, LoopShot, MagazinesShot, MigrañaShot, NadieShot, PiezasShot, PortlandShot, PreguntaShot, QuoteClip, SalaShot, TerminalShot, TitleShot } from './shots';
+import { CeroShot, YearShot, ApuestasShot, AsteroidsShot, CLIPS, CaptureFull, HookShot, LoopShot, MagazinesShot, MigrañaShot, NadieShot, PiezasShot, PortlandShot, QuoteClip, SalaShot, TerminalShot, TitleShot } from './shots';
 
 const WITH_AUDIO = Boolean((getInputProps() as { audio?: boolean }).audio);
 
@@ -37,8 +37,8 @@ const ORDER: [keyof typeof T, (len: number) => React.ReactNode][] = [
   // «Según Inverse» (la cita en 2 s) y «esa web» (la cabecera de coinop.org)
   ['quote', (l) => <QuoteClip len={l} />],
   ['web', (l) => <CaptureFull len={l} cx={70} cy={18} ring={{ rx: 250, ry: 70, at: 14 }} z0={1.1} z1={1.3} />],
-  // «¿Existe el objeto?»
-  ['pregunta', (l) => <PreguntaShot len={l} file={CLIPS.crt} startFrom={60} pos="55% 50%" />],
+  // «Cero máquinas encontradas»: vuelve el sello del gancho sobre el cabinete encendiéndose
+  ['cero', (l) => <CeroShot len={l} />],
   ['loop', (l) => <LoopShot len={l} />],
 ];
 const SHOTS = ORDER.map(([k, el], i) => {
@@ -48,7 +48,7 @@ const SHOTS = ORDER.map(([k, el], i) => {
 });
 
 /** Barra de estado del canal (no aparece en el gancho ni en el cierre, que son el cabinete). */
-const DATES: [number, string][] = [[0, '1981'], [T.capA, '2000–2003'], [T.piezas, 'PORTLAND 1981'], [T.quote, '2020'], [T.pregunta, '¿?']];
+const DATES: [number, string][] = [[0, '1981'], [T.capA, '2000–2003'], [T.piezas, 'PORTLAND 1981'], [T.quote, '2020'], [T.cero, '¿?']];
 const Bar: React.FC = () => {
   const f = useCurrentFrame();
   if (f < T.sala || f >= T.loop) return null;

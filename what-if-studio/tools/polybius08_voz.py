@@ -26,7 +26,7 @@ SCRIPT = ('Hay gente que jura haber *jugado* este videojuego de 1981, pero *nadi
           'Pero había piezas *reales*. Ese año, dos jugadores se sintieron *mal* el mismo día, en la misma sala. '
           'Diez días después, allanaron salas por *apuestas* ilegales. '
           'Según *Inverse*, casi seguro se inventó para *promocionar* esa web. '
-          '¿Existe el *objeto*? ¿Lo conocías… o te lo *creíste*?')
+          '*Cero* máquinas encontradas. ¿Tú ya lo conocías… o te lo habías *creído*?')
 TOKENS = SCRIPT.split()
 
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'public/polybius08/voz-raw.mp3', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
@@ -40,6 +40,20 @@ for w in words:
     else:
         merged.append(dict(w))
 words = merged
+# cierre nuevo (public/polybius08/cierre-raw.mp3, 28-nov): «Cero máquinas encontradas. ¿Tú ya lo conocías, o te lo habías creído?»
+# sustituye a «¿Existe el objeto? ¿Lo conocías… o te lo creíste?» de la toma larga
+if os.path.exists('public/polybius08/cierre-raw.mp3'):
+    cw = json.load(open('out/polybius08/cierre-words.json'))
+    cl = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'public/polybius08/cierre-raw.mp3', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, dtype=np.float32).reshape(-1, 2).T.astype(np.float64)
+    i_q = next(i for i, w in enumerate(words) if w['w'].startswith('¿Existe'))
+    def _rms(a):
+        m = np.abs(a).mean(0); return np.sqrt((a[:, m > 0.02] ** 2).mean())
+    cl = cl * (_rms(x[:, : int(words[i_q]['s'] * SR)]) / _rms(cl))  # mismo nivel que el resto de la voz
+    cut = (words[i_q - 1]['e'] + words[i_q]['s']) / 2
+    GAP = 0.45
+    t0 = cut + GAP - cw[0]['s']
+    x = np.concatenate([x[:, : int(cut * SR)], np.zeros((2, int(GAP * SR))), cl[:, int(cw[0]['s'] * SR):]], 1)
+    words = words[:i_q] + [dict(w=w['w'], s=round(t0 + w['s'], 3), e=round(t0 + w['e'], 3)) for w in cw]
 assert len(words) == len(TOKENS), f'{len(words)} palabras en la voz y {len(TOKENS)} en el guion'
 
 def db(a):
@@ -116,8 +130,8 @@ A['asteroids'] = idx('el', A['migrana'] + 6)
 A['apuestas'] = idx('Diez', A['asteroids'])
 A['quote'] = idx('Según', A['apuestas'])
 A['web'] = idx('para', A['quote'])  # la cita se ve hasta «se inventó»
-A['pregunta'] = idx('¿Existe', A['web'])
-A['loop'] = idx('¿Lo', A['pregunta'])
+A['cero'] = idx('Cero', A['web'])  # «Cero máquinas encontradas»: vuelve el sello del gancho
+A['loop'] = idx('¿Tú', A['cero'])
 frames = {k: max(0, int(round(out_words[v]['s'] * FPS)) - 3) for k, v in A.items()}
 timeline = dict(duration=D, shots=dict(hook=0, **frames))
 json.dump(timeline, open('src/polybius08/timeline.json', 'w'), indent=1)

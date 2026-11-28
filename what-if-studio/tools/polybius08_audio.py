@@ -46,7 +46,7 @@ def marker():
     return lp(hp(noise(sec), 2500), 9000) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * tt)) * np.sin(np.pi * tt / sec) * 0.6
 
 
-ORDER = ['hook', 'sala', 'year', 'nadie', 'title', 'portland', 'magazines', 'termA', 'termB', 'capA', 'capB', 'piezas', 'migrana', 'asteroids', 'apuestas', 'quote', 'web', 'pregunta', 'loop']
+ORDER = ['hook', 'sala', 'year', 'nadie', 'title', 'portland', 'magazines', 'termA', 'termB', 'capA', 'capB', 'piezas', 'migrana', 'asteroids', 'apuestas', 'quote', 'web', 'cero', 'loop']
 CUTS = [S[k] for k in ORDER[1:]]
 WIPES = [S['magazines'] - 8, S['piezas'] - 8, S['quote'] - 8]  # cortinilla de rayas
 END = TL['duration']
@@ -67,6 +67,7 @@ CUES = [
     (S['migrana'], static_burst(0.3), 0.25),
     (S['apuestas'] + 2, stamp(), 0.8), (S['apuestas'] + 4, counter_roll(28), 0.3),
     (S['quote'], sub_bass_impact(), 0.55),
+    (S['cero'] + 2, stamp(), 0.8), (S['cero'], sub_bass_impact(), 0.5),
     (S['loop'], crt_off(), 0.3),
     (END - 12, glitch_whoosh(), 0.45), (END - 8, static_burst(0.25), 0.3),  # vuelve al frame 0 (bucle)
 ]
