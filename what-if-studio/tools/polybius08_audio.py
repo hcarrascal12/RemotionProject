@@ -96,7 +96,9 @@ voice = norm(voice)
 env = lp(np.abs(voice).mean(0), 4)  # envolvente de la voz
 env = np.clip(env / (np.percentile(env, 95) + 1e-9), 0, 1)
 duck = 1 - 0.65 * lp(env, 2)  # ~-9 dB bajo la voz, sube en las pausas
-mix = voice * 1.0 + mus * 0.34 * duck + np.stack([sfx, sfx]) * 0.75  # +5 dB: los golpes y sellos se oían poco
+# colchón continuo de zumbido de CRT (60 Hz y armónicos) bajo todo el vídeo: tensión sin tapar la voz
+hum = norm(tv_hum(D + 0.5)[:N]) * (0.9 + 0.1 * np.sin(2 * np.pi * 0.2 * t)) * np.clip(t / 0.8, 0, 1) * np.clip((D - t) / 0.8, 0, 1)
+mix = voice * 1.0 + mus * 0.34 * duck + np.stack([sfx, sfx]) * 0.75 + np.stack([hum, hum]) * 0.05
 os.makedirs('out/polybius08', exist_ok=True)
 pcm = (np.clip(mix / (np.abs(mix).max() + 1e-9) * 0.9, -1, 1) * 32767).astype(np.int16).T
 import wave

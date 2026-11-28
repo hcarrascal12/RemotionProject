@@ -27,7 +27,7 @@ const ORDER: [keyof typeof T, (len: number) => React.ReactNode][] = [
   ['termA', (l) => <TerminalShot len={l} lines={['> buscar polybius.rom', '0 resultados']} tag="ILUSTRACIÓN · NINGÚN ROM HA SALIDO JAMÁS" clip={CLIPS.vector} />],
   ['termB', (l) => <TerminalShot len={l} lines={['> buscar empresa Sinneslöschen', '0 resultados']} tag="ILUSTRACIÓN · SIN REGISTRO DE LA EMPRESA · INVERSE" clip={CLIPS.estatica} />],
   // la captura de coinop.org a pantalla completa, con círculo rojo
-  ['capA', (l) => <CaptureFull len={l} cx={90} cy={110} ring={{ rx: 300, ry: 90, at: 18 }} z0={1.0} z1={1.25} />],
+  ['capA', (l) => <CaptureFull len={l} cx={90} cy={110} ring={{ rx: 300, ry: 90, at: 14 }} z0={1.45} z1={1.75} />],
   ['capB', (l) => <CaptureFull len={l} cx={407} cy={331} ring={{ rx: 250, ry: 70, at: 20 }} z0={1.25} z1={1.55} marker={{ left: 331, top: 322, w: 152, h: 20 }} />],
   // el veredicto antes de las piezas reales: «Según Inverse…» y «…para promocionar esa web»
   ['quote', (l) => <QuoteClip len={l} />],
