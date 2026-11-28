@@ -15,6 +15,22 @@ Duración objetivo: 40 s (v4; el borrador de 50 s «iba muy rápido», así que 
 ```
 [serious] Hay gente que jura haber jugado un videojuego de 1981… pero nadie ha encontrado una sola máquina. [pause] Se llamaba Polybius. Decían que enfermaba a los niños, en Portland. [pause] Las revistas de la época no lo mencionan. Ni un archivo del juego. De su empresa, ni rastro. [pause] La primera página es de coinop.org. En 2003 seguía pidiendo: «necesitamos información». [pause] Pero había piezas reales. En 1981, dos jugadores se sintieron mal el mismo día, en la misma sala. Diez días después, allanaron salas por apuestas ilegales. [pause] Inverse concluyó que se inventó casi seguro para promocionar esa web. [pause] ¿Fuente de la época? ¿Existe el objeto? ¿Quién lo contó primero? [pause] ¿Lo conocías… o te lo creíste?
 ```
+### Versión para pegar en ElevenLabs (v4 con etiquetas y pronunciación)
+Mismo texto que la v4, con los números escritos en palabras y «Polybius»/«coinop.org» escritos como se dicen, para que la voz no los lea mal. Las etiquetas entre corchetes no se pronuncian.
+```
+[serious] Hay gente que jura haber jugado un videojuego de mil novecientos ochenta y uno… [pause] pero nadie ha encontrado una sola máquina.
+[mysterious] Se llamaba Polibius. Decían que enfermaba a los niños… en Pórtland.
+[serious] Las revistas de la época no lo mencionan. Ni un archivo del juego. De su empresa… ni rastro.
+[curious] La primera página es de coin op punto org. [pause] En dos mil tres seguía pidiendo: «necesitamos información».
+[dramatic] Pero había piezas reales. En mil novecientos ochenta y uno, dos jugadores se sintieron mal el mismo día, en la misma sala. [pause] Diez días después, allanaron salas por apuestas ilegales.
+[serious] Inverse concluyó que se inventó, casi seguro, para promocionar esa web.
+[curious] ¿Fuente de la época? ¿Existe el objeto? ¿Quién lo contó primero?
+[pause] [serious] ¿Lo conocías… o te lo creíste?
+```
+- Sin etiquetas de susurro (regla del canal).
+- Si «Inverse» suena raro, escribirlo «Ínvers».
+- Si la voz pasa de 42 s, quitar primero los `[pause]`.
+
 Cambios frente a la v3 (a petición del usuario, «va muy rápido, déjalo en 40 s»): se recortó contenido en vez de acelerar. Se quitó «fecha 1998 dudosa», «Para dudar de un mito:» (queda como titular en pantalla) y detalles de las salas. Menos planos y más largos.
 - Sin etiquetas de susurro. Voz grabada por el usuario con ElevenLabs.
 - Si la voz lee mal "Polybius", escribirlo «Polibius» solo en el texto para la voz; en pantalla va "POLYBIUS".
