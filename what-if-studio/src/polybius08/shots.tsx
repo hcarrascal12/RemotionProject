@@ -27,6 +27,7 @@ export const CLIPS = {
   calle: '05-calle-noche-1981.mp4',
   redada: '06-redada-arcade.mp4',
   estatica: '07-pantalla-sin-senal.mp4',
+  fila: '08-fila-cabinetes.mp4',
 };
 
 /* ------------------------------------------------------------------ */
@@ -239,7 +240,7 @@ export const TerminalShot: React.FC<{ len: number; lines: string[]; tag: string;
 
 export const PiezasShot: React.FC<{ len: number }> = ({ len }) => (
   <AbsoluteFill>
-    <Clip file={CLIPS.crt} len={len} startFrom={70} pos="40% 50%" z0={1.25} z1={1.45} dim={0.4} />
+    <Clip file={CLIPS.fila} len={len} startFrom={0} pos="50% 70%" z0={1.3} z1={1.5} dim={0.4} />
     <Tag text="PORTLAND · PIEZAS REALES" at={4} y={330} center size={40} red />
   </AbsoluteFill>
 );

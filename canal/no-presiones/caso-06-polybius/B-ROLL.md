@@ -70,3 +70,7 @@ El 6 se apoya en un hecho de Skeptoid #362: antes de las redadas, los agentes re
 - `06-redada-arcade.mp4` (1080×1920, 3,9 s): plano «+10 DÍAS / allanaron salas». Los agentes se ven de perfil; son personas generadas, no reales.
 - `07-pantalla-sin-senal.mp4` (original 720×1280, 4 s; recodificado a H.264 CRF 26 para bajar de 11 a 3,9 MB): terminal «de su empresa, ni rastro» y pregunta 2.
 - Con esto el clip vectorial sale 1 vez, la sala 2 y los hombres de negro 2. El cierre bajó de 2,3 s a 1,8 s y las preguntas ganaron 0,5 s.
+
+### Clip 08 (28-nov-2026)
+- `08-fila-cabinetes.mp4` (1080×1920, 3,9 s, sin gente): fila de cabinetes de arcade de los 80 con las pantallas encendidas. Sustituye al clip repetido en «Pero había piezas reales». Los rótulos de los cabinetes traen letras deformes; el plano se encuadra abajo (pantallas y botones) para que no se vean.
+- Gemini bloqueó el prompt con «crowded» (gente) por su filtro de menores; el que funcionó fue el de sala vacía y sin personas.
