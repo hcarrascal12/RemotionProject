@@ -48,3 +48,19 @@ El repo ya usa imágenes de Gemini (`canal/no-presiones/fuentes-gemini/`), así 
 3. Render final: añadir `"clips":true` (y `"audio":true` cuando exista la voz) a `--props`.
 4. Si falta algún archivo, ese plano mostrará un error de Remotion; entonces hay que quitar `"clips":true` o crear el archivo.
 5. Si se usa la opción A, añadir el rótulo y el crédito al plano correspondiente (lo hago yo cuando me digan qué clips usan).
+
+## Clips nuevos para no repetir (pedidos el 28-nov-2026)
+Mismo formato: MP4, vertical 9:16 (1080×1920), 4–5 s, sin audio necesario. Se rotulan «RECREACIÓN · IMAGEN GENERADA CON IA».
+
+| Archivo | Sustituye a | Plano |
+|---|---|---|
+| `05-calle-noche-1981.mp4` | la sala repetida | «Decían que enfermaba a los niños, en Portland» |
+| `06-redada-arcade.mp4` | los hombres de negro repetidos | «Diez días después, allanaron salas por apuestas ilegales» |
+| `07-pantalla-sin-senal.mp4` | el clip vectorial repetido | «De su empresa, ni rastro» y la pregunta 2 |
+
+Prompts:
+5. `Vertical 9:16, cinematic, rainy city street at night in the early 1980s, wet asphalt reflecting the neon glow of a small video arcade storefront, vintage cars parked along the curb, slow dolly forward, 35mm film grain, no people, no readable text, no logos.`
+6. `Vertical 9:16, dim 1980s video arcade at night, two men in dark suits with flashlights inspecting the open back panel of an upright arcade cabinet, flashlight beams cutting through haze, tense noir mood, faces not visible, slow camera move, film grain, no readable text, no logos, no badges.`
+7. `Vertical 9:16, extreme close-up of an old CRT arcade monitor showing only static noise and rolling interference bars, flickering, phosphor glow, slight screen curvature, slow push-in, no readable text, no logos.`
+
+El 6 se apoya en un hecho de Skeptoid #362: antes de las redadas, los agentes revisaban la parte de atrás de las máquinas buscando los contadores ilegales. Aun así es una recreación, no una imagen de los hechos.
