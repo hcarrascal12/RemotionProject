@@ -120,7 +120,7 @@ export const HookView: React.FC<{ t: number; len?: number }> = ({ t, len = 70 })
   const g = t < 10 ? 1.3 : t < 24 ? 0.6 : 0.22;
   const vib = { x: t < 24 ? (t % 2 ? 1 : -1) * 4 : 0, y: 0 };
   const s = shake(t, 40, 14, 8);
-  const push = 1 + 0.06 * ci(t, 0, len, 0, 1);
+  const push = 1 + 0.13 * ci(t, 0, len, 0, 1); // en el cierre (cuenta atrás) la cámara se aleja despacio hasta el encuadre del frame 0
   const flick = 0.92 + 0.08 * Math.sin(t * 1.7);
   return (
     <AbsoluteFill style={{ background: '#070908', transform: `translate(${s.x + vib.x}px, ${s.y + vib.y}px)` }}>
