@@ -11,7 +11,7 @@ import { DURATION, FPS, H, W } from './theme';
 import timeline from './timeline.json';
 import { Finish, Flash, HatWipe, ProgressLight, StatusBarLight } from './kit';
 import { Captions } from './captions';
-import { ApuestasShot, AsteroidsShot, CLIPS, CaptureFull, HookShot, LoopShot, MagazinesShot, MigrañaShot, NadieShot, PiezasShot, PortlandShot, PreguntaShot, QuoteClip, SalaShot, TerminalShot, TitleShot } from './shots';
+import { YearShot, ApuestasShot, AsteroidsShot, CLIPS, CaptureFull, HookShot, LoopShot, MagazinesShot, MigrañaShot, NadieShot, PiezasShot, PortlandShot, PreguntaShot, QuoteClip, SalaShot, TerminalShot, TitleShot } from './shots';
 
 const WITH_AUDIO = Boolean((getInputProps() as { audio?: boolean }).audio);
 
@@ -20,6 +20,7 @@ const ORDER: [keyof typeof T, (len: number) => React.ReactNode][] = [
   // gancho en 3 cortes (el sello «0» solo en el primero)
   ['hook', () => <HookShot />],
   ['sala', (l) => <SalaShot len={l} />],
+  ['year', (l) => <YearShot len={l} />],
   ['nadie', (l) => <NadieShot len={l} />],
   ['title', (l) => <TitleShot len={l} />],
   ['portland', (l) => <PortlandShot len={l} />],

@@ -12,7 +12,7 @@
 import React from 'react';
 import { AbsoluteFill, Img, OffthreadVideo, staticFile, useCurrentFrame } from 'remotion';
 import { COL, HEAD, MONO, W, ci, rnd, shake } from './theme';
-import { Scribble, Tag, enter } from './kit';
+import { Headline, Scribble, Tag, enter } from './kit';
 
 const CABINET = 'polybius08/cabinete-DocAtRS-CC-BY-SA-3.0.jpg'; // 446x1002
 const ASTEROIDS = 'polybius08/asteroids-Joho345-CC-BY-4.0.jpg'; // 1280x1707, cabinete real y ACTUAL de Asteroids
@@ -269,6 +269,14 @@ export const ApuestasShot: React.FC<{ len: number }> = ({ len }) => (
 export const PreguntaShot: React.FC<{ len: number; file: string; startFrom: number; pos: string }> = ({ len, file, startFrom, pos }) => (
   <AbsoluteFill>
     <Clip file={file} len={len} startFrom={startFrom} pos={pos} dim={0.4} />
+  </AbsoluteFill>
+);
+
+/** Gancho: el año, escrito en cinta de rotuladora sobre una pantalla sin señal (mientras la voz dice «1981»). */
+export const YearShot: React.FC<{ len: number }> = ({ len }) => (
+  <AbsoluteFill>
+    <Clip file={CLIPS.estatica} len={len} startFrom={0} z0={1.05} z1={1.25} dim={0.35} />
+    <Headline text="*1981*" at={2} y={560} size={260} stagger={0} />
   </AbsoluteFill>
 );
 

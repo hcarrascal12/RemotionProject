@@ -3,6 +3,7 @@
  "shots": {
   "hook": 0,
   "sala": 49,
+  "year": 76,
   "nadie": 134,
   "title": 218,
   "portland": 265,
@@ -16,7 +17,7 @@
   "asteroids": 825,
   "apuestas": 896,
   "quote": 1001,
-  "web": 1031,
+  "web": 1065,
   "pregunta": 1109,
   "loop": 1143
  }

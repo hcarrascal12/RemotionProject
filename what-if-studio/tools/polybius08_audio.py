@@ -46,13 +46,14 @@ def marker():
     return lp(hp(noise(sec), 2500), 9000) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * tt)) * np.sin(np.pi * tt / sec) * 0.6
 
 
-ORDER = ['hook', 'sala', 'nadie', 'title', 'portland', 'magazines', 'termA', 'termB', 'capA', 'capB', 'piezas', 'migrana', 'asteroids', 'apuestas', 'quote', 'web', 'pregunta', 'loop']
+ORDER = ['hook', 'sala', 'year', 'nadie', 'title', 'portland', 'magazines', 'termA', 'termB', 'capA', 'capB', 'piezas', 'migrana', 'asteroids', 'apuestas', 'quote', 'web', 'pregunta', 'loop']
 CUTS = [S[k] for k in ORDER[1:]]
 WIPES = [S['magazines'] - 8, S['piezas'] - 8, S['quote'] - 8]  # cortinilla de rayas
 END = TL['duration']
 CUES = [
     # gancho: el cabinete con interferencias y el sello «0» ya en pantalla
     (0, sub_bass_impact(), 0.9), (0, static_burst(0.5), 0.35), (0, glitch_whoosh(), 0.5),
+    (S['year'], static_burst(0.4), 0.4), (S['year'] + 2, stamp(), 0.5),
     (S['nadie'], crt_on(), 0.45), (S['title'], crt_on(), 0.3),
     # revistas: el haz rojo tacha cada fila
     *[(S['magazines'] + 9 + 12 * r, scratch(), 0.25) for r in range(4)],
@@ -93,7 +94,7 @@ voice = norm(voice)
 env = lp(np.abs(voice).mean(0), 4)  # envolvente de la voz
 env = np.clip(env / (np.percentile(env, 95) + 1e-9), 0, 1)
 duck = 1 - 0.65 * lp(env, 2)  # ~-9 dB bajo la voz, sube en las pausas
-mix = voice * 1.0 + mus * 0.34 * duck + np.stack([sfx, sfx]) * 0.42
+mix = voice * 1.0 + mus * 0.34 * duck + np.stack([sfx, sfx]) * 0.75  # +5 dB: los golpes y sellos se oían poco
 os.makedirs('out/polybius08', exist_ok=True)
 pcm = (np.clip(mix / (np.abs(mix).max() + 1e-9) * 0.9, -1, 1) * 32767).astype(np.int16).T
 import wave

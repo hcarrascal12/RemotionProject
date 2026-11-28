@@ -101,6 +101,7 @@ def idx(word, after=0):
     raise SystemExit(f'no encuentro «{word}»')
 A = {}
 A['sala'] = idx('este')
+A['year'] = idx('1981')  # «mil novecientos ochenta y uno» dura casi 2 s: corte propio
 A['nadie'] = idx('pero')
 A['title'] = idx('Se')
 A['portland'] = idx('Decían')
@@ -114,7 +115,7 @@ A['migrana'] = idx('Ese', A['piezas'])
 A['asteroids'] = idx('el', A['migrana'] + 6)
 A['apuestas'] = idx('Diez', A['asteroids'])
 A['quote'] = idx('Según', A['apuestas'])
-A['web'] = idx('casi', A['quote'])
+A['web'] = idx('para', A['quote'])  # la cita se ve hasta «se inventó»
 A['pregunta'] = idx('¿Existe', A['web'])
 A['loop'] = idx('¿Lo', A['pregunta'])
 frames = {k: max(0, int(round(out_words[v]['s'] * FPS)) - 3) for k, v in A.items()}
