@@ -52,7 +52,7 @@ const Clip: React.FC<{ file: string; len: number; startFrom?: number; pos?: stri
       <OffthreadVideo src={staticFile(CLIP(file))} muted startFrom={startFrom} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, filter: 'contrast(1.1) saturate(0.95)' }} />
     </KB>
     <Grad dim={dim} />
-    {ia ? <Tag text="RECREACIÓN · IMAGEN GENERADA CON IA" at={-6} y={1500} center size={20} /> : null}
+    {ia ? <Tag text="RECREACIÓN · IMAGEN GENERADA CON IA" at={-6} y={1400} center size={20} /> : null}
   </AbsoluteFill>
 );
 
@@ -132,7 +132,7 @@ export const HookView: React.FC<{ t: number; len?: number }> = ({ t, len = 70 })
       <Glitch t={t} n={Math.round(3 + 4 * g)} amp={g} />
       <BigNum text="0" y={440} at={-8} size={300} sub="MÁQUINAS ENCONTRADAS" />
       <Tag text="MAQUETA · NO ES UNA MÁQUINA ORIGINAL" at={-6} y={236} center size={22} red />
-      <Tag text="FOTO: DOCATRS (ROGUE SYNAPSE) · CC BY-SA 3.0" at={-6} y={1520} center size={20} />
+      <Tag text="FOTO: DOCATRS (ROGUE SYNAPSE) · CC BY-SA 3.0" at={-6} y={1400} center size={20} />
     </AbsoluteFill>
   );
 };
@@ -164,7 +164,7 @@ export const TitleShot: React.FC<{ len: number }> = ({ len }) => {
           <AbsoluteFill style={{ background: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.25) 0px, rgba(0,0,0,0.25) 2px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 5px)' }} />
         </div>
       </KB>
-      <Tag text="SUPUESTA PANTALLA DE TÍTULO · COINOP.ORG" at={4} y={1500} center size={22} />
+      <Tag text="SUPUESTA PANTALLA DE TÍTULO · COINOP.ORG" at={4} y={1400} center size={22} />
     </AbsoluteFill>
   );
 };
@@ -203,7 +203,7 @@ export const MagazinesShot: React.FC<{ len: number }> = ({ len }) => {
           <div style={{ position: 'absolute', left: -20, right: -20, top: beam * gridH - 4, height: 8, background: COL.red, boxShadow: '0 0 28px 6px rgba(227,38,47,0.8)', opacity: beam < 1 ? 1 : 0 }} />
         </div>
       </KB>
-      <Tag text="ELECTRONIC GAMES 1981–84 · SKEPTOID · ILUSTRACIÓN" at={10} y={1500} center size={20} />
+      <Tag text="ELECTRONIC GAMES 1981–84 · SKEPTOID · ILUSTRACIÓN" at={10} y={1400} center size={20} />
     </AbsoluteFill>
   );
 };
@@ -232,7 +232,7 @@ export const TerminalShot: React.FC<{ len: number; lines: string[]; tag: string;
           })}
         </div>
       </KB>
-      <Tag text={tag} at={6} y={clip ? 1450 : 1500} center size={20} />
+      <Tag text={tag} at={6} y={clip ? 1356 : 1400} center size={20} />
     </AbsoluteFill>
   );
 };
@@ -247,15 +247,15 @@ export const PiezasShot: React.FC<{ len: number }> = ({ len }) => (
 export const MigrañaShot: React.FC<{ len: number }> = ({ len }) => (
   <AbsoluteFill>
     <Clip file={CLIPS.vector} len={len} startFrom={0} />
-    <Tag text="UN JUGADOR: MIGRAÑA TRAS JUGAR A TEMPEST · SKEPTOID" at={4} y={330} center size={24} red />
+    <Tag text="MIGRAÑA · TEMPEST" at={4} y={330} center size={40} red />
   </AbsoluteFill>
 );
 
 export const AsteroidsShot: React.FC<{ len: number }> = ({ len }) => (
   <AbsoluteFill>
     <Photo src={ASTEROIDS} len={len} pos="50% 55%" z0={1.0} z1={1.45} y1={90} origin="50% 55%" />
-    <Tag text="OTRO: 28 HORAS JUGANDO A ASTEROIDS · SKEPTOID" at={4} y={330} center size={24} red />
-    <Tag text="FOTO: JOHO345 · CC BY 4.0 · CABINETE ACTUAL, NO DE 1981" at={8} y={1500} center size={20} />
+    <Tag text="28 HORAS · ASTEROIDS" at={4} y={330} center size={40} red />
+    <Tag text="FOTO: JOHO345 · CC BY 4.0 · CABINETE ACTUAL, NO DE 1981" at={8} y={1400} center size={20} />
   </AbsoluteFill>
 );
 
@@ -313,7 +313,7 @@ export const CaptureFull: React.FC<{ len: number; cx: number; cy: number; ring: 
       <AbsoluteFill style={{ background: 'radial-gradient(ellipse 90% 80% at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.35) 100%)' }} />
       {/* la mitad de abajo se oscurece para que los subtítulos no compitan con el texto de la página */}
       <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,0) 44%, rgba(10,10,10,0.88) 55%, rgba(10,10,10,0.94) 100%)' }} />
-      <Tag text="COPIA ARCHIVADA · ABR 2003 · WAYBACK MACHINE" at={-6} y={1500} center size={20} />
+      <Tag text="COPIA ARCHIVADA · ABR 2003 · WAYBACK MACHINE" at={-6} y={1400} center size={20} />
     </AbsoluteFill>
   );
 };

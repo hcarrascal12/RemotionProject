@@ -15,6 +15,21 @@ Duración objetivo: 40 s (v4; el borrador de 50 s «iba muy rápido», así que 
 ```
 [serious] Hay gente que jura haber jugado un videojuego de 1981… pero nadie ha encontrado una sola máquina. [pause] Se llamaba Polybius. Decían que enfermaba a los niños, en Portland. [pause] Las revistas de la época no lo mencionan. Ni un archivo del juego. De su empresa, ni rastro. [pause] La primera página es de coinop.org. En 2003 seguía pidiendo: «necesitamos información». [pause] Pero había piezas reales. En 1981, dos jugadores se sintieron mal el mismo día, en la misma sala. Diez días después, allanaron salas por apuestas ilegales. [pause] Inverse concluyó que se inventó casi seguro para promocionar esa web. [pause] ¿Fuente de la época? ¿Existe el objeto? ¿Quién lo contó primero? [pause] ¿Lo conocías… o te lo creíste?
 ```
+### Guion v5 para ElevenLabs (revisión del 28-nov-2026: «Ese año» ambiguo, puente con los «hombres de negro», cierre con una sola pregunta)
+```
+[serious] Hay gente que jura haber jugado este videojuego de mil novecientos ochenta y uno, pero nadie ha encontrado una sola máquina.
+[mysterious] Se llamaba Polibius. Decían que enfermaba a los niños en Pórtland.
+[serious] Ni revistas de la época, ni archivos del juego, ni rastro de su empresa.
+[curious] La primera página es de coin op punto org. En dos mil tres seguía pidiendo: «necesitamos información».
+[dramatic] Pero había piezas reales. En mil novecientos ochenta y uno, dos jugadores se sintieron mal el mismo día, en la misma sala. Diez días después, allanaron salas por apuestas ilegales.
+[serious] Antes, agentes del FBI habían fotografiado las pantallas de récords… como los «hombres de negro» de la leyenda.
+[serious] Según Inverse, casi seguro se inventó para promocionar esa web.
+[curious] Cero máquinas encontradas. ¿Tú ya lo conocías… o te lo habías creído?
+```
+- Duración estimada: ~46–47 s (la v4 grabada dura 41 s). El vídeo se adapta a la toma.
+- Hecho nuevo (Skeptoid #362): antes de las redadas, agentes del FBI fotografiaban las iniciales de las pantallas de récords en las salas. La leyenda (Wikipedia) habla de «hombres de negro» que recogían datos de las máquinas; el guion lo plantea como comparación («como»), no como prueba de que fueran ellos.
+- «En mil novecientos ochenta y uno» sustituye a «Ese año», que podía entenderse como 2003.
+
 ### Versión para pegar en ElevenLabs (v4 con etiquetas y pronunciación)
 Mismo texto que la v4, con los números escritos en palabras y «Polybius»/«coinop.org» escritos como se dicen, para que la voz no los lea mal. Las etiquetas entre corchetes no se pronuncian.
 ```

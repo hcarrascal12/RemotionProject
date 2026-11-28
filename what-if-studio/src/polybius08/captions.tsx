@@ -24,7 +24,8 @@ const buildChunks = (): Chunk[] => {
     const chars = cur.map((x) => x.t).join(' ').length;
     const endSentence = /[.?!…:»]$/.test(w.t);
     const lineEnd = i === ws.length - 1 || ws[i + 1].s - w.e > 6; // pausa real en la voz (> 0,2 s)
-    if (cur.length >= 3 || chars >= 19 || endSentence || lineEnd) {
+    const loneShort = cur.length === 1 && w.t.replace(/[¿?¡!.,…]/g, '').length <= 2 && i < ws.length - 1; // «o», «y», «a»: nunca solos
+    if (!loneShort && (cur.length >= 3 || chars >= 19 || endSentence || lineEnd)) {
       chunks.push(cur);
       cur = [];
     }
@@ -46,7 +47,10 @@ const ChunkView: React.FC<{ c: Chunk }> = ({ c }) => {
   return (
     <div style={{ position: 'absolute', left: 50, right: 50, top: 1110, display: 'flex', justifyContent: 'center', gap: Math.round(size * 0.36), flexWrap: 'nowrap', whiteSpace: 'nowrap' }}>
       {c.words.map((w, i) => {
-        const t = f - (w.s - c.s);
+        // una palabra corta («o», «te», «lo»…) nunca se queda sola: la siguiente entra a la vez que ella
+        let at = w.s;
+        for (let k = i; k > 0 && c.words[k - 1].t.replace(/[¿?¡!.,…]/g, '').length <= 2; k--) at = c.words[k - 1].s;
+        const t = f - (at - c.s);
         if (t < 0) return null;
         const k = spring({ frame: t, fps: FPS, config: { damping: 11, stiffness: 320 } });
         return (
