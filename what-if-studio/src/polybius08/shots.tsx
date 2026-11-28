@@ -239,7 +239,7 @@ export const TerminalShot: React.FC<{ len: number; lines: string[]; tag: string;
 
 export const PiezasShot: React.FC<{ len: number }> = ({ len }) => (
   <AbsoluteFill>
-    <Clip file={CLIPS.calle} len={len} startFrom={30} pos="65% 70%" z0={1.2} z1={1.35} dim={0.4} />
+    <Clip file={CLIPS.crt} len={len} startFrom={70} pos="40% 50%" z0={1.25} z1={1.45} dim={0.4} />
     <Tag text="PORTLAND · PIEZAS REALES" at={4} y={330} center size={40} red />
   </AbsoluteFill>
 );
@@ -279,7 +279,7 @@ export const FbiShot: React.FC<{ len: number; part: 'a' | 'b' }> = ({ len, part 
     {part === 'a' ? (
       <>
         <Clip file={CLIPS.redada} len={len} startFrom={0} pos="50% 50%" z0={1.05} z1={1.25} dim={0.4} />
-        <Tag text="FBI · FOTOS DE LAS PANTALLAS DE RÉCORDS · SKEPTOID" at={4} y={330} center size={30} red />
+        <Tag text="ANTES DE LAS REDADAS · EL FBI FOTOGRAFIÓ LOS RÉCORDS" at={4} y={330} center size={28} red />
       </>
     ) : (
       <>
