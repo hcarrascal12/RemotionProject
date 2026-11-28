@@ -24,6 +24,12 @@ Cambios frente a la v3 (a petición del usuario, «va muy rápido, déjalo en 40
 - Identidad (del Caso Nº 04, Gato): el rojo como único acento (palabra clave de los subtítulos en rojo), los datos como sellos rojos, la barra de estado «CASO Nº 06», la cortinilla de rayas entre bloques y el tablero de papel en los planos de documentos (revistas, terminal, pantalla de título, captura de coinop.org, cita de Inverse con rotulador amarillo). Variante del caso: el papel lleva líneas de barrido de pantalla en vez de las rayas del sombrero.
 - Código: `what-if-studio/src/polybius08/` (`Polybius08.tsx` con la lista de planos, `shots.tsx`, `captions.tsx`). Los tiempos de los subtítulos son estimados; con la voz se sustituyen por `words.json`.
 
+## Sonido del borrador (28-nov-2026, sin voz)
+- Música: pista instrumental original generada con vidIQ (`vidiq_generate_music`, 25 créditos; royalty-free según vidIQ), synthwave oscura a 92 BPM, 41,8 s. Archivo: `what-if-studio/public/polybius08/musica-vidiq.mp3`.
+- Efectos sintetizados (`what-if-studio/tools/polybius08_audio.py`, funciones de `tools/polar05_audio.py`): golpe grave e interferencia en el gancho, barrido en cada corte, glitch en cada cortinilla, encendido de CRT, tachones de las revistas, tecleo y zumbido de error en las terminales, rotulador en los círculos, sello + contador en «1981» y «+10 DÍAS», apagado de CRT en el cierre y glitch para volver al frame 0.
+- Mezcla `public/polybius08/mix.wav` a −14,2 LUFS. Sin voz la música va más presente; cuando llegue la voz hay que bajarla ~9 dB bajo ella (ducking) y volver a masterizar.
+- Render con sonido: `AUDIO=1 tools/polybius08_borrador.sh`.
+
 ## Plano a plano (composición `Caso06Polybius`, 1200 frames = 40 s)
 | Frames | Voz | Pantalla |
 |---|---|---|
