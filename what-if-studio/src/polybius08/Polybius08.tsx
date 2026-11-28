@@ -22,7 +22,7 @@ const SHOTS: { from: number; len: number; el: (len: number) => React.ReactNode }
   { from: 160, len: 40, el: (l) => <TitleShot len={l} /> },
   { from: 200, len: 70, el: (l) => <PortlandShot len={l} /> },
   { from: 270, len: 60, el: (l) => <MagazinesShot len={l} /> },
-  { from: 330, len: 60, el: (l) => <TerminalShot len={l} lines={['> buscar polybius.rom', '0 resultados']} tag="ILUSTRACIÓN · NINGÚN ROM HA SALIDO JAMÁS" /> },
+  { from: 330, len: 60, el: (l) => <TerminalShot len={l} lines={['> buscar polybius.rom', '0 resultados']} tag="ILUSTRACIÓN · NINGÚN ROM HA SALIDO JAMÁS" clip={CLIPS.vector} /> },
   { from: 390, len: 60, el: (l) => <TerminalShot len={l} lines={['> buscar empresa Sinneslöschen', '0 resultados']} tag="ILUSTRACIÓN · SIN REGISTRO DE LA EMPRESA · INVERSE" clip={CLIPS.estatica} /> },
   // 4 · la captura de coinop.org a pantalla completa, con círculo rojo
   { from: 450, len: 70, el: (l) => <CaptureFull len={l} cx={90} cy={110} ring={{ rx: 300, ry: 90, at: 18 }} z0={1.0} z1={1.25} /> },
