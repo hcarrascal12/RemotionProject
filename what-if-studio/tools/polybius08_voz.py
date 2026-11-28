@@ -19,17 +19,18 @@ LEAD = 0.12   # silencio antes de la primera palabra
 TAIL = 0.9    # después de «creíste?»: respiro + vuelta al frame 0
 
 # Texto tal como se ve en pantalla (mismo orden que la toma). *palabra* = clave en rojo.
-# guion v7 (toma del 28-nov-2026, 45,4 s)
+# guion v8 = toma v7 (28-nov-2026, 45,4 s) con «en 2003 aún pedía: necesitamos información» recortado (se queda «Su primera página, coinop.org»)
 SCRIPT = ('Hay quien jura haber *jugado* este videojuego… pero *nadie* ha encontrado una sola *máquina*. '
           'Se llamaba *Polybius*. Decían que *enfermaba* a los niños en *Portland*. '
           'Ni *revistas* de la época, ni *archivos*, ni rastro de su *empresa*. '
-          'Su primera página, *coinop.org*, en 2003 aún pedía: «necesitamos *información*». '
+          'Su primera página, *coinop.org*. '
           'Según *Inverse*, casi seguro se inventó para *promocionar* esa web. '
           'Pero había piezas *reales*. En 1981, dos jugadores se sintieron *mal* el mismo día, en la misma sala. '
           'Diez días después, allanaron salas por *apuestas* ilegales. '
           'Antes, el *FBI* fotografió sus pantallas de récords… como los «hombres de *negro*» de la leyenda. '
           '*Cero* máquinas encontradas. ¿Tú ya lo conocías… o te lo habías *creído*?')
-MAX_D = 41.9  # objetivo del usuario: 41–42 s. Si la voz recortada pasa de aquí, se acelera (sin cambiar el tono)
+MAX_D = 41.9  # sin recorte la toma pasa de 45 s; con el recorte de coinop.org ya no hace falta acelerar
+  # objetivo del usuario: 41–42 s. Si la voz recortada pasa de aquí, se acelera (sin cambiar el tono)
 TOKENS = SCRIPT.split()
 
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'public/polybius08/voz-raw.mp3', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
@@ -57,6 +58,21 @@ if os.path.exists('public/polybius08/cierre-raw.mp3'):
     t0 = cut + GAP - cw[0]['s']
     x = np.concatenate([x[:, : int(cut * SR)], np.zeros((2, int(GAP * SR))), cl[:, int(cw[0]['s'] * SR):]], 1)
     words = words[:i_q] + [dict(w=w['w'], s=round(t0 + w['s'], 3), e=round(t0 + w['e'], 3)) for w in cw]
+# recorte pedido: se quita «en 2003 aún pedía, necesitamos información.» (voz y palabras)
+i_c = next(i for i, w in enumerate(words) if w['w'].lower().startswith('coin'))
+i_en = i_c + 1
+i_inf = next(i for i, w in enumerate(words) if w['w'].lower().startswith('información'))
+a_cut = words[i_en - 1]['e'] + 0.10
+b_cut = words[i_inf + 1]['s'] - 0.30   # hasta justo antes de «Según» (queda 0,3 s de respiro)
+XF = int(0.008 * SR)
+ia, ib = int(a_cut * SR), int(b_cut * SR)
+fade = np.linspace(1, 0, XF)
+head = x[:, :ia].copy(); head[:, -XF:] *= fade
+tail = x[:, ib:].copy(); tail[:, :XF] *= fade[::-1]
+x = np.concatenate([head, tail], 1)
+d_cut = b_cut - a_cut
+words = words[:i_en] + [dict(w=w['w'], s=round(w['s'] - d_cut, 3), e=round(w['e'] - d_cut, 3)) for w in words[i_inf + 1:]]
+print(f'recorte coinop.org: {d_cut:.2f} s quitados ({a_cut:.2f}–{b_cut:.2f} s de la toma)')
 assert len(words) == len(TOKENS), f'{len(words)} palabras en la voz y {len(TOKENS)} en el guion'
 
 def db(a):
@@ -134,7 +150,7 @@ A['magazines'] = idx('Ni')
 A['termA'] = idx('ni', A['magazines'] + 1)  # «ni archivos»
 A['termB'] = idx('ni', A['termA'] + 1)  # «ni rastro de su empresa»
 A['capA'] = idx('Su', A['termB'])
-A['capB'] = idx('en', A['capA'])  # «en 2003 aún pedía…»
+A['capB'] = idx('coinop', A['capA'])  # «…coinop.org»: zoom a «We need information» (sin voz)
 A['quote'] = idx('Según', A['capB'])
 A['web'] = idx('para', A['quote'])  # la cita se ve hasta «se inventó»
 A['piezas'] = idx('Pero', A['web'])

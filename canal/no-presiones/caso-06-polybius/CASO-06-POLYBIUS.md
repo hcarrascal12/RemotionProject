@@ -15,6 +15,14 @@ Duración objetivo: 40 s (v4; el borrador de 50 s «iba muy rápido», así que 
 ```
 [serious] Hay gente que jura haber jugado un videojuego de 1981… pero nadie ha encontrado una sola máquina. [pause] Se llamaba Polybius. Decían que enfermaba a los niños, en Portland. [pause] Las revistas de la época no lo mencionan. Ni un archivo del juego. De su empresa, ni rastro. [pause] La primera página es de coinop.org. En 2003 seguía pidiendo: «necesitamos información». [pause] Pero había piezas reales. En 1981, dos jugadores se sintieron mal el mismo día, en la misma sala. Diez días después, allanaron salas por apuestas ilegales. [pause] Inverse concluyó que se inventó casi seguro para promocionar esa web. [pause] ¿Fuente de la época? ¿Existe el objeto? ¿Quién lo contó primero? [pause] ¿Lo conocías… o te lo creíste?
 ```
+### Guion v8 (el montado): v7 con el tramo de coinop.org recortado (28-nov-2026)
+Sin regrabar: se quitó de la voz «en 2003 aún pedía: necesitamos información» (3,3 s) y la voz va a su velocidad natural. Duración 40,8 s.
+```
+Hay quien jura haber jugado este videojuego… pero nadie ha encontrado una sola máquina. Se llamaba Polibius. Decían que enfermaba a los niños en Pórtland. Ni revistas de la época, ni archivos, ni rastro de su empresa. Su primera página, coinop.org. Según Inverse, casi seguro se inventó para promocionar esa web. Pero había piezas reales. En 1981, dos jugadores se sintieron mal el mismo día, en la misma sala. Diez días después, allanaron salas por apuestas ilegales. Antes, el FBI fotografió sus pantallas de récords… como los «hombres de negro» de la leyenda. Cero máquinas encontradas. ¿Tú ya lo conocías… o te lo habías creído?
+```
+- En pantalla, el zoom a «We need information.» se mantiene durante «coinop.org» (sin voz) como prueba visual de la captura de Wayback.
+- «esa web» conserva su referencia porque «coinop.org» sigue en la voz.
+
 ### Guion v7 para ElevenLabs (28-nov-2026: el veredicto de Inverse va antes de las «piezas reales»)
 ```
 [serious] Hay quien jura haber jugado este videojuego… pero nadie ha encontrado una sola máquina.
