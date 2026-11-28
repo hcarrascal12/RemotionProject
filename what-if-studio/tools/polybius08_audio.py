@@ -46,9 +46,9 @@ def marker():
     return lp(hp(noise(sec), 2500), 9000) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * tt)) * np.sin(np.pi * tt / sec) * 0.6
 
 
-ORDER = ['hook', 'sala', 'year', 'nadie', 'title', 'portland', 'magazines', 'termA', 'termB', 'capA', 'capB', 'piezas', 'migrana', 'asteroids', 'apuestas', 'quote', 'web', 'cero', 'loop']
+ORDER = ['hook', 'sala', 'nadie', 'title', 'portland', 'magazines', 'termA', 'termB', 'capA', 'capB', 'quote', 'web', 'piezas', 'year', 'migrana', 'asteroids', 'apuestas', 'fbiA', 'fbiB', 'cero', 'loop']
 CUTS = [S[k] for k in ORDER[1:]]
-WIPES = [S['magazines'] - 8, S['piezas'] - 8, S['quote'] - 8]  # cortinilla de rayas
+WIPES = [S['magazines'] - 8, S['quote'] - 8, S['piezas'] - 8]  # cortinilla de rayas
 END = TL['duration']
 CUES = [
     # gancho: el cabinete con interferencias y el sello «0» ya en pantalla
@@ -63,7 +63,8 @@ CUES = [
     # círculos de rotulador sobre coinop.org
     (S['capA'] + 18, marker(), 0.6), (S['capB'] + 20, marker(), 0.6), (S['web'] + 14, marker(), 0.6),
     # sellos con contador: «1981» (piezas reales) y «+10 DÍAS»
-    (S['piezas'] + 2, stamp(), 0.8), (S['piezas'] + 4, counter_roll(32), 0.3),
+    (S['fbiA'] + 12, tick(), 0.6), (S['fbiA'] + 22, tick(), 0.6), (S['fbiA'] + 34, tick(), 0.6),  # fotos de las pantallas
+    (S['fbiB'], sub_bass_impact(), 0.5),
     (S['migrana'], static_burst(0.3), 0.25),
     (S['apuestas'] + 2, stamp(), 0.8), (S['apuestas'] + 4, counter_roll(28), 0.3),
     (S['quote'], sub_bass_impact(), 0.55),

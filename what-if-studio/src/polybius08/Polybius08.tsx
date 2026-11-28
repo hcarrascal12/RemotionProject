@@ -11,7 +11,7 @@ import { DURATION, FPS, H, W } from './theme';
 import timeline from './timeline.json';
 import { Finish, Flash, HatWipe, ProgressLight, StatusBarLight } from './kit';
 import { Captions } from './captions';
-import { CeroShot, YearShot, ApuestasShot, AsteroidsShot, CLIPS, CaptureFull, HookShot, LoopShot, MagazinesShot, MigrañaShot, NadieShot, PiezasShot, PortlandShot, QuoteClip, SalaShot, TerminalShot, TitleShot } from './shots';
+import { CeroShot, FbiShot, YearShot, ApuestasShot, AsteroidsShot, CLIPS, CaptureFull, HookShot, LoopShot, MagazinesShot, MigrañaShot, NadieShot, PiezasShot, PortlandShot, QuoteClip, SalaShot, TerminalShot, TitleShot } from './shots';
 
 const WITH_AUDIO = Boolean((getInputProps() as { audio?: boolean }).audio);
 
@@ -20,7 +20,6 @@ const ORDER: [keyof typeof T, (len: number) => React.ReactNode][] = [
   // gancho en 3 cortes (el sello «0» solo en el primero)
   ['hook', () => <HookShot />],
   ['sala', (l) => <SalaShot len={l} />],
-  ['year', (l) => <YearShot len={l} />],
   ['nadie', (l) => <NadieShot len={l} />],
   ['title', (l) => <TitleShot len={l} />],
   ['portland', (l) => <PortlandShot len={l} />],
@@ -30,13 +29,17 @@ const ORDER: [keyof typeof T, (len: number) => React.ReactNode][] = [
   // la captura de coinop.org a pantalla completa, con círculo rojo
   ['capA', (l) => <CaptureFull len={l} cx={90} cy={110} ring={{ rx: 300, ry: 90, at: 18 }} z0={1.0} z1={1.25} />],
   ['capB', (l) => <CaptureFull len={l} cx={407} cy={331} ring={{ rx: 250, ry: 70, at: 20 }} z0={1.25} z1={1.55} marker={{ left: 331, top: 322, w: 152, h: 20 }} />],
+  // el veredicto antes de las piezas reales: «Según Inverse…» y «…para promocionar esa web»
+  ['quote', (l) => <QuoteClip len={l} />],
+  ['web', (l) => <CaptureFull len={l} cx={70} cy={18} ring={{ rx: 250, ry: 70, at: 14 }} z0={1.1} z1={1.3} />],
+  // por qué resultó creíble: piezas reales de 1981
   ['piezas', (l) => <PiezasShot len={l} />],
+  ['year', (l) => <YearShot len={l} />],
   ['migrana', (l) => <MigrañaShot len={l} />],
   ['asteroids', (l) => <AsteroidsShot len={l} />],
   ['apuestas', (l) => <ApuestasShot len={l} />],
-  // «Según Inverse» (la cita en 2 s) y «esa web» (la cabecera de coinop.org)
-  ['quote', (l) => <QuoteClip len={l} />],
-  ['web', (l) => <CaptureFull len={l} cx={70} cy={18} ring={{ rx: 250, ry: 70, at: 14 }} z0={1.1} z1={1.3} />],
+  ['fbiA', (l) => <FbiShot len={l} part="a" />],
+  ['fbiB', (l) => <FbiShot len={l} part="b" />],
   // «Cero máquinas encontradas»: vuelve el sello del gancho sobre el cabinete encendiéndose
   ['cero', (l) => <CeroShot len={l} />],
   ['loop', (l) => <LoopShot len={l} />],
@@ -48,7 +51,7 @@ const SHOTS = ORDER.map(([k, el], i) => {
 });
 
 /** Barra de estado del canal (no aparece en el gancho ni en el cierre, que son el cabinete). */
-const DATES: [number, string][] = [[0, '1981'], [T.capA, '2000–2003'], [T.piezas, 'PORTLAND 1981'], [T.quote, '2020'], [T.cero, '¿?']];
+const DATES: [number, string][] = [[0, '1981'], [T.capA, '2000–2003'], [T.quote, '2020'], [T.piezas, 'PORTLAND 1981'], [T.cero, '¿?']];
 const Bar: React.FC = () => {
   const f = useCurrentFrame();
   if (f < T.sala || f >= T.loop) return null;
@@ -64,7 +67,7 @@ export const Polybius08: React.FC = () => (
       </Sequence>
     ))}
     <Flash at={SHOTS.slice(1).map((s) => s.from)} amp={0.16} />
-    {[T.magazines, T.piezas, T.quote].map((at) => <HatWipe key={at} at={at - 8} />)}
+    {[T.magazines, T.quote, T.piezas].map((at) => <HatWipe key={at} at={at - 8} />)}
     <Bar />
     <Captions />
     <ProgressLight />

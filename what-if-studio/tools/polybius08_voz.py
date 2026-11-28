@@ -19,14 +19,17 @@ LEAD = 0.12   # silencio antes de la primera palabra
 TAIL = 0.9    # después de «creíste?»: respiro + vuelta al frame 0
 
 # Texto tal como se ve en pantalla (mismo orden que la toma). *palabra* = clave en rojo.
-SCRIPT = ('Hay gente que jura haber *jugado* este videojuego de 1981, pero *nadie* ha encontrado una sola *máquina*. '
+# guion v7 (toma del 28-nov-2026, 45,4 s)
+SCRIPT = ('Hay quien jura haber *jugado* este videojuego… pero *nadie* ha encontrado una sola *máquina*. '
           'Se llamaba *Polybius*. Decían que *enfermaba* a los niños en *Portland*. '
-          'Las *revistas* de la época no lo mencionan. Ni un *archivo* del juego. De su *empresa*, ni rastro. '
-          'La primera página es de *coinop.org*. En 2003 seguía pidiendo: «necesitamos *información*». '
-          'Pero había piezas *reales*. Ese año, dos jugadores se sintieron *mal* el mismo día, en la misma sala. '
-          'Diez días después, allanaron salas por *apuestas* ilegales. '
+          'Ni *revistas* de la época, ni *archivos*, ni rastro de su *empresa*. '
+          'Su primera página, *coinop.org*, en 2003 aún pedía: «necesitamos *información*». '
           'Según *Inverse*, casi seguro se inventó para *promocionar* esa web. '
+          'Pero había piezas *reales*. En 1981, dos jugadores se sintieron *mal* el mismo día, en la misma sala. '
+          'Diez días después, allanaron salas por *apuestas* ilegales. '
+          'Antes, el *FBI* fotografió sus pantallas de récords… como los «hombres de *negro*» de la leyenda. '
           '*Cero* máquinas encontradas. ¿Tú ya lo conocías… o te lo habías *creído*?')
+MAX_D = 41.9  # objetivo del usuario: 41–42 s. Si la voz recortada pasa de aquí, se acelera (sin cambiar el tono)
 TOKENS = SCRIPT.split()
 
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'public/polybius08/voz-raw.mp3', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
@@ -99,6 +102,15 @@ for i, w in enumerate(words):
     pos = nxt
 y = np.concatenate(pieces, 1)
 last_e = out_words[-1]['e']
+if last_e + TAIL > MAX_D:
+    TEMPO = min(1.08, (last_e + TAIL) / MAX_D)
+    sp = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', f'atempo={TEMPO:.4f}', '-f', 'f32le', '-'],
+                        input=y.T.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
+    y = np.frombuffer(sp, dtype=np.float32).reshape(-1, 2).T.astype(np.float64)
+    for w in out_words:
+        w['s'] = round(w['s'] / TEMPO, 3); w['e'] = round(w['e'] / TEMPO, 3)
+    last_e = out_words[-1]['e']
+    print(f'voz acelerada ×{TEMPO:.3f} (atempo, mismo tono)')
 D = int(np.ceil((last_e + TAIL) * FPS))
 y = np.concatenate([y, np.zeros((2, max(0, int(D / FPS * SR) - y.shape[1])))], 1)[:, : int(D / FPS * SR)]
 
@@ -115,22 +127,24 @@ def idx(word, after=0):
     raise SystemExit(f'no encuentro «{word}»')
 A = {}
 A['sala'] = idx('este')
-A['year'] = idx('1981')  # «mil novecientos ochenta y uno» dura casi 2 s: corte propio
 A['nadie'] = idx('pero')
 A['title'] = idx('Se')
 A['portland'] = idx('Decían')
-A['magazines'] = idx('Las')
-A['termA'] = idx('Ni', A['magazines'])
-A['termB'] = idx('De', A['termA'])
-A['capA'] = idx('La', A['termB'])
-A['capB'] = idx('En', A['capA'])
-A['piezas'] = idx('Pero', A['capB'])
-A['migrana'] = idx('Ese', A['piezas'])
-A['asteroids'] = idx('el', A['migrana'] + 6)
-A['apuestas'] = idx('Diez', A['asteroids'])
-A['quote'] = idx('Según', A['apuestas'])
+A['magazines'] = idx('Ni')
+A['termA'] = idx('ni', A['magazines'] + 1)  # «ni archivos»
+A['termB'] = idx('ni', A['termA'] + 1)  # «ni rastro de su empresa»
+A['capA'] = idx('Su', A['termB'])
+A['capB'] = idx('en', A['capA'])  # «en 2003 aún pedía…»
+A['quote'] = idx('Según', A['capB'])
 A['web'] = idx('para', A['quote'])  # la cita se ve hasta «se inventó»
-A['cero'] = idx('Cero', A['web'])  # «Cero máquinas encontradas»: vuelve el sello del gancho
+A['piezas'] = idx('Pero', A['web'])
+A['year'] = idx('En', A['piezas'])  # «En mil novecientos ochenta y uno»: la cinta «1981»
+A['migrana'] = idx('dos', A['year'])
+A['asteroids'] = idx('el', A['migrana'] + 4)
+A['apuestas'] = idx('Diez', A['asteroids'])
+A['fbiA'] = idx('Antes', A['apuestas'])
+A['fbiB'] = idx('como', A['fbiA'])
+A['cero'] = idx('Cero', A['fbiB'])  # «Cero máquinas encontradas»: vuelve el sello del gancho
 A['loop'] = idx('¿Tú', A['cero'])
 frames = {k: max(0, int(round(out_words[v]['s'] * FPS)) - 3) for k, v in A.items()}
 timeline = dict(duration=D, shots=dict(hook=0, **frames))

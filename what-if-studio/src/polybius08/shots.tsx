@@ -239,8 +239,8 @@ export const TerminalShot: React.FC<{ len: number; lines: string[]; tag: string;
 
 export const PiezasShot: React.FC<{ len: number }> = ({ len }) => (
   <AbsoluteFill>
-    <Clip file={CLIPS.negro} len={len} startFrom={10} dim={0.4} />
-    <Count from={1970} to={1981} at={2} dur={34} y={420} size={240} sub="PORTLAND · PIEZAS REALES" />
+    <Clip file={CLIPS.calle} len={len} startFrom={30} pos="65% 70%" z0={1.2} z1={1.35} dim={0.4} />
+    <Tag text="PORTLAND · PIEZAS REALES" at={4} y={330} center size={40} red />
   </AbsoluteFill>
 );
 
@@ -261,7 +261,7 @@ export const AsteroidsShot: React.FC<{ len: number }> = ({ len }) => (
 
 export const ApuestasShot: React.FC<{ len: number }> = ({ len }) => (
   <AbsoluteFill>
-    <Clip file={CLIPS.redada} len={len} startFrom={0} pos="50% 50%" z0={1.05} z1={1.22} dim={0.4} />
+    <Clip file={CLIPS.sala} len={len} startFrom={60} pos="60% 50%" z0={1.15} z1={1.3} dim={0.4} />
     <Count from={0} to={10} at={2} dur={30} prefix="+" suffix=" DÍAS" y={420} size={170} sub="REDADAS · APUESTAS ILEGALES · SKEPTOID" />
   </AbsoluteFill>
 );
@@ -269,6 +269,24 @@ export const ApuestasShot: React.FC<{ len: number }> = ({ len }) => (
 export const PreguntaShot: React.FC<{ len: number; file: string; startFrom: number; pos: string }> = ({ len, file, startFrom, pos }) => (
   <AbsoluteFill>
     <Clip file={file} len={len} startFrom={startFrom} pos={pos} dim={0.4} />
+  </AbsoluteFill>
+);
+
+/** El puente con la leyenda: antes de las redadas, agentes del FBI fotografiaban las pantallas de récords (Skeptoid #362)
+ *  — «como los hombres de negro de la leyenda». A: la redada (recreación); B: los hombres de negro (recreación). */
+export const FbiShot: React.FC<{ len: number; part: 'a' | 'b' }> = ({ len, part }) => (
+  <AbsoluteFill>
+    {part === 'a' ? (
+      <>
+        <Clip file={CLIPS.redada} len={len} startFrom={0} pos="50% 50%" z0={1.05} z1={1.25} dim={0.4} />
+        <Tag text="FBI · FOTOS DE LAS PANTALLAS DE RÉCORDS · SKEPTOID" at={4} y={330} center size={30} red />
+      </>
+    ) : (
+      <>
+        <Clip file={CLIPS.negro} len={len} startFrom={10} pos="50% 50%" z0={1.05} z1={1.22} dim={0.4} />
+        <Tag text="LA LEYENDA: «HOMBRES DE NEGRO»" at={4} y={330} center size={36} red />
+      </>
+    )}
   </AbsoluteFill>
 );
 
