@@ -23,7 +23,7 @@ const SHOTS: { from: number; len: number; el: (len: number) => React.ReactNode }
   { from: 200, len: 70, el: (l) => <PortlandShot len={l} /> },
   { from: 270, len: 60, el: (l) => <MagazinesShot len={l} /> },
   { from: 330, len: 60, el: (l) => <TerminalShot len={l} lines={['> buscar polybius.rom', '0 resultados']} tag="ILUSTRACIÓN · NINGÚN ROM HA SALIDO JAMÁS" /> },
-  { from: 390, len: 60, el: (l) => <TerminalShot len={l} lines={['> buscar empresa Sinneslöschen', '0 resultados']} tag="ILUSTRACIÓN · SIN REGISTRO DE LA EMPRESA · INVERSE" clip={CLIPS.vector} /> },
+  { from: 390, len: 60, el: (l) => <TerminalShot len={l} lines={['> buscar empresa Sinneslöschen', '0 resultados']} tag="ILUSTRACIÓN · SIN REGISTRO DE LA EMPRESA · INVERSE" clip={CLIPS.estatica} /> },
   // 4 · la captura de coinop.org a pantalla completa, con círculo rojo
   { from: 450, len: 70, el: (l) => <CaptureFull len={l} cx={90} cy={110} ring={{ rx: 300, ry: 90, at: 18 }} z0={1.0} z1={1.25} /> },
   { from: 520, len: 70, el: (l) => <CaptureFull len={l} cx={407} cy={331} ring={{ rx: 250, ry: 70, at: 20 }} z0={1.25} z1={1.55} marker={{ left: 331, top: 322, w: 152, h: 20 }} /> },
@@ -35,17 +35,17 @@ const SHOTS: { from: number; len: number; el: (len: number) => React.ReactNode }
   { from: 890, len: 60, el: (l) => <QuoteClip len={l} /> },
   { from: 950, len: 60, el: (l) => <CaptureFull len={l} cx={70} cy={18} ring={{ rx: 250, ry: 70, at: 14 }} z0={1.1} z1={1.3} /> },
   // 3 · las tres preguntas, cada una con su clip y sin sellos
-  { from: 1010, len: 40, el: (l) => <PreguntaShot len={l} file={CLIPS.sala} startFrom={20} pos="45% 50%" /> },
-  { from: 1050, len: 40, el: (l) => <PreguntaShot len={l} file={CLIPS.vector} startFrom={40} pos="50% 50%" /> },
-  { from: 1090, len: 40, el: (l) => <PreguntaShot len={l} file={CLIPS.crt} startFrom={60} pos="55% 50%" /> },
-  { from: 1130, len: 70, el: (l) => <LoopShot len={l} /> },
+  { from: 1010, len: 45, el: (l) => <PreguntaShot len={l} file={CLIPS.sala} startFrom={20} pos="45% 50%" /> },
+  { from: 1055, len: 45, el: (l) => <PreguntaShot len={l} file={CLIPS.estatica} startFrom={10} pos="50% 50%" /> },
+  { from: 1100, len: 45, el: (l) => <PreguntaShot len={l} file={CLIPS.crt} startFrom={60} pos="55% 50%" /> },
+  { from: 1145, len: 55, el: (l) => <LoopShot len={l} /> },
 ];
 
 /** Barra de estado del canal (no aparece en el gancho ni en el cierre, que son el cabinete). */
 const DATES: [number, string][] = [[0, '1981'], [450, '2000–2003'], [590, 'PORTLAND 1981'], [890, '2020'], [1010, '¿?']];
 const Bar: React.FC = () => {
   const f = useCurrentFrame();
-  if (f < 50 || f >= 1130) return null;
+  if (f < 50 || f >= 1145) return null;
   const d = [...DATES].reverse().find(([at]) => f >= at)?.[1];
   return <StatusBarLight date={d} />;
 };

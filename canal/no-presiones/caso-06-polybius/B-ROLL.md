@@ -64,3 +64,9 @@ Prompts:
 7. `Vertical 9:16, extreme close-up of an old CRT arcade monitor showing only static noise and rolling interference bars, flickering, phosphor glow, slight screen curvature, slow push-in, no readable text, no logos.`
 
 El 6 se apoya en un hecho de Skeptoid #362: antes de las redadas, los agentes revisaban la parte de atrás de las máquinas buscando los contadores ilegales. Aun así es una recreación, no una imagen de los hechos.
+
+### Recibidos e integrados (28-nov-2026)
+- `05-calle-noche-1981.mp4` (1080×1920, 3,9 s): plano «…en Portland». Los letreros de neón de arriba traen letras inventadas con aspecto de katakana, que no encajan con Portland; el plano se recorta a la tienda y la acera (`objectPosition 70% 70%`, zoom 1,25–1,4) para que no se vean.
+- `06-redada-arcade.mp4` (1080×1920, 3,9 s): plano «+10 DÍAS / allanaron salas». Los agentes se ven de perfil; son personas generadas, no reales.
+- `07-pantalla-sin-senal.mp4` (original 720×1280, 4 s; recodificado a H.264 CRF 26 para bajar de 11 a 3,9 MB): terminal «de su empresa, ni rastro» y pregunta 2.
+- Con esto el clip vectorial sale 1 vez, la sala 2 y los hombres de negro 2. El cierre bajó de 2,3 s a 1,8 s y las preguntas ganaron 0,5 s.

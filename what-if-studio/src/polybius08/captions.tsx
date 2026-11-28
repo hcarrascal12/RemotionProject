@@ -26,8 +26,8 @@ export const LINES: { from: number; len: number; text: string }[] = [
   { from: 650, len: 140, text: 'En 1981, dos jugadores se sintieron *mal* el mismo día, en la misma sala.' },
   { from: 790, len: 100, text: 'Diez días después, allanaron salas por *apuestas* ilegales.' },
   { from: 890, len: 120, text: '*Inverse* concluyó que se inventó casi seguro para *promocionar* esa web.' },
-  { from: 1010, len: 120, text: '¿Fuente de la época? ¿Existe el *objeto*? ¿Quién lo contó *primero*?' },
-  { from: 1130, len: 50, text: '¿Lo conocías… o te lo *creíste*?' },
+  { from: 1010, len: 135, text: '¿Fuente de la época? ¿Existe el *objeto*? ¿Quién lo contó *primero*?' },
+  { from: 1145, len: 46, text: '¿Lo conocías… o te lo *creíste*?' },
 ];
 
 type Word = { t: string; key: boolean; s: number; e: number };

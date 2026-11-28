@@ -24,6 +24,9 @@ export const CLIPS = {
   crt: '02-cabinete-crt-brillando.mp4',
   vector: '03-pantalla-vector-parpadeo.mp4',
   negro: '04-hombres-de-negro-silueta.mp4',
+  calle: '05-calle-noche-1981.mp4',
+  redada: '06-redada-arcade.mp4',
+  estatica: '07-pantalla-sin-senal.mp4',
 };
 
 /* ------------------------------------------------------------------ */
@@ -168,7 +171,7 @@ export const TitleShot: React.FC<{ len: number }> = ({ len }) => {
 
 export const PortlandShot: React.FC<{ len: number }> = ({ len }) => (
   <AbsoluteFill>
-    <Clip file={CLIPS.sala} len={len} startFrom={50} pos="30% 50%" z0={1.1} z1={1.3} />
+    <Clip file={CLIPS.calle} len={len} startFrom={0} pos="70% 70%" z0={1.25} z1={1.4} />
     <Tag text="PORTLAND · OREGÓN · 1981" at={6} y={330} center size={26} red />
   </AbsoluteFill>
 );
@@ -258,7 +261,7 @@ export const AsteroidsShot: React.FC<{ len: number }> = ({ len }) => (
 
 export const ApuestasShot: React.FC<{ len: number }> = ({ len }) => (
   <AbsoluteFill>
-    <Clip file={CLIPS.negro} len={len} startFrom={40} pos="70% 50%" z0={1.15} z1={1.35} dim={0.4} />
+    <Clip file={CLIPS.redada} len={len} startFrom={0} pos="50% 50%" z0={1.05} z1={1.22} dim={0.4} />
     <Count from={0} to={10} at={2} dur={30} prefix="+" suffix=" DÍAS" y={420} size={170} sub="REDADAS · APUESTAS ILEGALES · SKEPTOID" />
   </AbsoluteFill>
 );
