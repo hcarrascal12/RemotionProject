@@ -1,54 +1,18 @@
 /**
  * Subtítulos palabra por palabra al estilo de los Shorts ganadores analizados: 2–3 palabras enormes, centradas,
  * blancas con contorno negro y la palabra clave en el ROJO del canal (identidad). Cada palabra "salta" al entrar.
- * Los tiempos de las palabras son una ESTIMACIÓN (reparto por longitud dentro de cada bloque de LINES).
- * Cuando exista la voz, sustituir `buildWords()` por los tiempos reales de words.json (como en momo07/captions.tsx).
- * *palabra* = clave en amarillo.
+ * Los tiempos de cada palabra son los de la voz real (words.json, generado por tools/polybius08_voz.py).
  */
 import React from 'react';
 import { AbsoluteFill, Sequence, spring, useCurrentFrame } from 'remotion';
 import { FPS, HEAD } from './theme';
+import words from './words.json';
 
 export const KEY = '#E3262F'; // acento único del canal
 
-/** Texto narrado en cada tramo (frames absolutos). Debe coincidir con el guion v4 de CASO-06-POLYBIUS.md. */
-export const LINES: { from: number; len: number; text: string }[] = [
-  { from: 0, len: 70, text: 'Hay gente que jura haber *jugado*' },
-  { from: 70, len: 90, text: 'un videojuego de 1981… pero *nadie* ha encontrado una sola *máquina*' },
-  { from: 160, len: 40, text: 'Se llamaba *Polybius*.' },
-  { from: 200, len: 70, text: 'Decían que *enfermaba* a los niños, en *Portland*.' },
-  { from: 270, len: 60, text: 'Las *revistas* de la época no lo mencionan.' },
-  { from: 330, len: 60, text: 'Ni un *archivo* del juego.' },
-  { from: 390, len: 60, text: 'De su *empresa*, ni rastro.' },
-  { from: 450, len: 70, text: 'La primera página es de *coinop.org*.' },
-  { from: 520, len: 70, text: 'En 2003 seguía pidiendo: «necesitamos *información*».' },
-  { from: 590, len: 60, text: 'Pero había piezas *reales*.' },
-  { from: 650, len: 140, text: 'En 1981, dos jugadores se sintieron *mal* el mismo día, en la misma sala.' },
-  { from: 790, len: 100, text: 'Diez días después, allanaron salas por *apuestas* ilegales.' },
-  { from: 890, len: 120, text: '*Inverse* concluyó que se inventó casi seguro para *promocionar* esa web.' },
-  { from: 1010, len: 135, text: '¿Fuente de la época? ¿Existe el *objeto*? ¿Quién lo contó *primero*?' },
-  { from: 1145, len: 46, text: '¿Lo conocías… o te lo *creíste*?' },
-];
-
+/** Palabras de la voz real (tools/polybius08_voz.py → words.json, en segundos). */
 type Word = { t: string; key: boolean; s: number; e: number };
-const buildWords = (): Word[] => {
-  const out: Word[] = [];
-  LINES.forEach((l) => {
-    const toks = l.text.split(/\s+/).filter(Boolean).map((tok) => ({ key: tok.includes('*'), t: tok.replace(/\*/g, '') }));
-    const a = l.from + 5;
-    const b = l.from + l.len - 6;
-    const wts = toks.map((w) => w.t.length + 2);
-    const tot = wts.reduce((x, y) => x + y, 0);
-    let acc = 0;
-    toks.forEach((w, i) => {
-      const s = a + ((b - a) * acc) / tot;
-      acc += wts[i];
-      const e = a + ((b - a) * acc) / tot;
-      out.push({ ...w, s: Math.round(s), e: Math.round(e) });
-    });
-  });
-  return out;
-};
+const buildWords = (): Word[] => (words as Word[]).map((w) => ({ ...w, s: Math.round(w.s * FPS), e: Math.round(w.e * FPS) }));
 
 type Chunk = { words: Word[]; s: number; e: number };
 const buildChunks = (): Chunk[] => {
@@ -59,7 +23,7 @@ const buildChunks = (): Chunk[] => {
     cur.push(w);
     const chars = cur.map((x) => x.t).join(' ').length;
     const endSentence = /[.?!…:»]$/.test(w.t);
-    const lineEnd = i === ws.length - 1 || ws[i + 1].s - w.e > 2; // pausa entre tramos
+    const lineEnd = i === ws.length - 1 || ws[i + 1].s - w.e > 6; // pausa real en la voz (> 0,2 s)
     if (cur.length >= 3 || chars >= 19 || endSentence || lineEnd) {
       chunks.push(cur);
       cur = [];

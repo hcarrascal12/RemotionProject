@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""Sonido del Caso Nº 06 · Polybius (borrador SIN voz): música generada con vidIQ + efectos sintetizados.
+"""Sonido del Caso Nº 06 · Polybius: voz (ElevenLabs) + música generada con vidIQ + efectos sintetizados.
 
   python3 tools/polybius08_audio.py   # escribe public/polybius08/mix.wav, masterizado a -14 LUFS
 
 Los efectos (golpe del gancho, barridos en cada corte, cortinillas, sellos con contador, tecleo de la terminal,
-rotulador de los círculos, interferencias) se sincronizan con los frames de src/polybius08/Polybius08.tsx.
-Se reutilizan las funciones de síntesis de tools/polar05_audio.py.
-Cuando exista la voz: mezclarla aquí (VOICE) y bajar la música bajo la voz (ducking) antes de masterizar.
+rotulador de los círculos, interferencias) se sincronizan con src/polybius08/timeline.json (los cortes de la voz).
+Se reutilizan las funciones de síntesis de tools/polar05_audio.py. La música baja automáticamente cuando habla la voz.
 """
-import os, subprocess
+import json, os, subprocess
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -19,11 +18,13 @@ exec(_src[: _src.index('# (frame global, sonido, ganancia)')])
 
 SR = 48000
 FPS = 30
-D = 1200 / FPS
+TL = json.load(open('src/polybius08/timeline.json'))
+S = TL['shots']
+D = TL['duration'] / FPS
 N = int(D * SR)
 t = np.arange(N) / SR
 MUSIC = 'public/polybius08/musica-vidiq.mp3'
-VOICE = 'public/polybius08/voz.wav'  # aún no existe
+VOICE = 'public/polybius08/voz.wav'  # de tools/polybius08_voz.py
 
 
 def norm(x):
@@ -45,29 +46,30 @@ def marker():
     return lp(hp(noise(sec), 2500), 9000) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * tt)) * np.sin(np.pi * tt / sec) * 0.6
 
 
-CUTS = [50, 105, 160, 200, 270, 330, 390, 450, 520, 590, 650, 720, 790, 890, 950, 1010, 1055, 1100, 1145]
-WIPES = [262, 582, 882]  # cortinilla de rayas (8 frames antes del bloque)
+ORDER = ['hook', 'sala', 'nadie', 'title', 'portland', 'magazines', 'termA', 'termB', 'capA', 'capB', 'piezas', 'migrana', 'asteroids', 'apuestas', 'quote', 'web', 'pregunta', 'loop']
+CUTS = [S[k] for k in ORDER[1:]]
+WIPES = [S['magazines'] - 8, S['piezas'] - 8, S['quote'] - 8]  # cortinilla de rayas
+END = TL['duration']
 CUES = [
     # gancho: el cabinete con interferencias y el sello «0» ya en pantalla
     (0, sub_bass_impact(), 0.9), (0, static_burst(0.5), 0.35), (0, glitch_whoosh(), 0.5),
-    (105, crt_on(), 0.45),  # el cabinete se enciende («nadie ha encontrado una sola máquina»)
-    (160, crt_on(), 0.3),  # pantalla de título
+    (S['nadie'], crt_on(), 0.45), (S['title'], crt_on(), 0.3),
     # revistas: el haz rojo tacha cada fila
-    *[(279 + 12 * r, scratch(), 0.25) for r in range(4)],
+    *[(S['magazines'] + 9 + 12 * r, scratch(), 0.25) for r in range(4)],
     # terminales: tecleo + error en «0 resultados»
-    (336, typing(16), 0.5), (352, error_buzz(), 0.35),
-    (396, typing(22), 0.5), (418, error_buzz(), 0.35),
+    (S['termA'] + 6, typing(16), 0.5), (S['termA'] + 23, error_buzz(), 0.35),
+    (S['termB'] + 6, typing(22), 0.5), (S['termB'] + 29, error_buzz(), 0.35),
     # círculos de rotulador sobre coinop.org
-    (468, marker(), 0.6), (540, marker(), 0.6), (964, marker(), 0.6),
+    (S['capA'] + 18, marker(), 0.6), (S['capB'] + 20, marker(), 0.6), (S['web'] + 14, marker(), 0.6),
     # sellos con contador: «1981» (piezas reales) y «+10 DÍAS»
-    (592, stamp(), 0.8), (594, counter_roll(32), 0.3),
-    (650, static_burst(0.3), 0.25),  # migraña: destello de la pantalla
-    (792, stamp(), 0.8), (794, counter_roll(28), 0.3),
-    (890, sub_bass_impact(), 0.55),  # la cita de Inverse
-    (1145, crt_off(), 0.35),  # cierre
-    (1188, glitch_whoosh(), 0.45), (1192, static_burst(0.25), 0.3),  # vuelve al frame 0 (bucle)
+    (S['piezas'] + 2, stamp(), 0.8), (S['piezas'] + 4, counter_roll(32), 0.3),
+    (S['migrana'], static_burst(0.3), 0.25),
+    (S['apuestas'] + 2, stamp(), 0.8), (S['apuestas'] + 4, counter_roll(28), 0.3),
+    (S['quote'], sub_bass_impact(), 0.55),
+    (S['loop'], crt_off(), 0.3),
+    (END - 12, glitch_whoosh(), 0.45), (END - 8, static_burst(0.25), 0.3),  # vuelve al frame 0 (bucle)
 ]
-CUES += [(c, swipe(), 0.32) for c in CUTS if c not in (105, 160, 1145)]
+CUES += [(c, swipe(), 0.32) for c in CUTS if c not in (S['nadie'], S['title'], S['loop'])]
 CUES += [(w, glitch_whoosh(), 0.55) for w in WIPES]
 
 sfx = np.zeros(N)
@@ -83,12 +85,15 @@ raw = subprocess.run(['ffmpeg', '-v', 'error', '-t', str(D), '-i', MUSIC, '-ac',
 mu = np.frombuffer(raw, dtype=np.float32).astype(np.float64).reshape(-1, 2).T
 mus = np.zeros((2, N)); mus[:, :min(N, mu.shape[1])] = mu[:, :N]
 mus = norm(mus) * np.clip(t / 0.05, 0, 1) * np.clip((D - t) / 0.4, 0, 1)
-# sin voz, la música va más presente; con voz bajaría ~9 dB bajo ella
-MUSIC_GAIN = 0.55
-mix = mus * MUSIC_GAIN + np.stack([sfx, sfx]) * 0.6
-if os.path.exists(VOICE):
-    raise SystemExit('Hay voz: añadir la mezcla con ducking antes de usar este script.')
-
+# voz + música que baja ~9 dB cuando hay voz (ducking) + efectos
+vraw = subprocess.run(['ffmpeg', '-v', 'error', '-i', VOICE, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+vo = np.frombuffer(vraw, dtype=np.float32).astype(np.float64).reshape(-1, 2).T
+voice = np.zeros((2, N)); voice[:, :min(N, vo.shape[1])] = vo[:, :N]
+voice = norm(voice)
+env = lp(np.abs(voice).mean(0), 4)  # envolvente de la voz
+env = np.clip(env / (np.percentile(env, 95) + 1e-9), 0, 1)
+duck = 1 - 0.65 * lp(env, 2)  # ~-9 dB bajo la voz, sube en las pausas
+mix = voice * 1.0 + mus * 0.34 * duck + np.stack([sfx, sfx]) * 0.42
 os.makedirs('out/polybius08', exist_ok=True)
 pcm = (np.clip(mix / (np.abs(mix).max() + 1e-9) * 0.9, -1, 1) * 32767).astype(np.int16).T
 import wave

@@ -4,6 +4,7 @@
  * Los tiempos son una ESTIMACIÓN (~11 frames por palabra del guion v4); se reajustan a words.json cuando exista la voz.
  */
 import { Easing, interpolate, staticFile } from 'remotion';
+import timeline from './timeline.json';
 import { loadFont } from '@remotion/fonts';
 
 export const FPS = 30;
@@ -50,7 +51,7 @@ export const SCENES = {
   check: { from: 1010, len: 120 }, // «¿Fuente de la época? ¿Existe el objeto? ¿Quién lo contó primero?»
   loop: { from: 1130, len: 70 }, // «¿Lo conocías… o te lo creíste?» → vuelve al frame 0
 } as const;
-export const DURATION = 1200; // 40 s
+export const DURATION = timeline.duration; // la duración sale de la voz (tools/polybius08_voz.py)
 
 export const ci = (f: number, a: number, b: number, x: number, y: number, easing: (t: number) => number = EASE) =>
   interpolate(f, [a, b], [x, y], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing });

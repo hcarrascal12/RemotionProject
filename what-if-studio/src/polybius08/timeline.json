@@ -1,0 +1,23 @@
+{
+ "duration": 1232,
+ "shots": {
+  "hook": 0,
+  "sala": 49,
+  "nadie": 134,
+  "title": 218,
+  "portland": 265,
+  "magazines": 333,
+  "termA": 401,
+  "termB": 449,
+  "capA": 504,
+  "capB": 590,
+  "piezas": 697,
+  "migrana": 758,
+  "asteroids": 825,
+  "apuestas": 896,
+  "quote": 1001,
+  "web": 1031,
+  "pregunta": 1109,
+  "loop": 1143
+ }
+}
