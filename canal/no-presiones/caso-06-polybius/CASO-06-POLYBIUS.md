@@ -15,6 +15,21 @@ Duración objetivo: 40 s (v4; el borrador de 50 s «iba muy rápido», así que 
 ```
 [serious] Hay gente que jura haber jugado un videojuego de 1981… pero nadie ha encontrado una sola máquina. [pause] Se llamaba Polybius. Decían que enfermaba a los niños, en Portland. [pause] Las revistas de la época no lo mencionan. Ni un archivo del juego. De su empresa, ni rastro. [pause] La primera página es de coinop.org. En 2003 seguía pidiendo: «necesitamos información». [pause] Pero había piezas reales. En 1981, dos jugadores se sintieron mal el mismo día, en la misma sala. Diez días después, allanaron salas por apuestas ilegales. [pause] Inverse concluyó que se inventó casi seguro para promocionar esa web. [pause] ¿Fuente de la época? ¿Existe el objeto? ¿Quién lo contó primero? [pause] ¿Lo conocías… o te lo creíste?
 ```
+### Guion v12 para ElevenLabs (29-nov-2026): v11 con la redacción exacta de Skeptoid sobre el FBI
+Único cambio frente al v11: «el FBI ya había fotografiado las iniciales de los récords en las pantallas» (Skeptoid #362: agentes del FBI fotografiaban las iniciales de las pantallas de récords en las salas, para identificar posibles testigos antes de las redadas).
+```
+[mysterious] Todos te cuentan que la máquina arcade Polibius volvía locos a los niños en Pórtland.
+[serious] Pero casi seguro se inventó para promocionar una web de arcades.
+[dramatic] Aunque lo que sí pasó en mil novecientos ochenta y uno explica de dónde salió.
+[serious] Nadie ha encontrado una sola máquina: ni revistas, ni archivos, ni rastro de su empresa.
+[dramatic] Dos jugadores se sintieron mal el mismo día, en la misma sala. Diez días después, allanaron arcades por apuestas ilegales. Poco antes, el FBI ya había fotografiado las iniciales de los récords en las pantallas… como los «hombres de negro» de la leyenda.
+[serious] De ahí, probablemente, nació la leyenda.
+[curious] Cero máquinas encontradas. ¿Tú ya lo conocías… o te lo habías creído?
+```
+- Opcional (+2 s): tras «…rastro de su empresa», añadir «Ni su nombre, Sinneslöschen, es alemán correcto.» (Dunning/Inverse: «alemán no del todo idiomático»).
+- NO decir «1998» como fecha de la ficha de coinop.org: Skeptoid y Wikipedia indican que probablemente se creó el 6-feb-2000.
+- NO decir «lo dijo el colegio»: Skeptoid cuenta que los rumores corrieron entre los alumnos de las escuelas, no que lo dijera la escuela.
+
 ### Guion v11 para ElevenLabs (29-nov-2026): v10 con el objeto nombrado, el puente explícito y más prudencia en el veredicto
 Cambios frente al v10: «la máquina arcade Polibius» (el espectador sabe qué es desde el segundo 2); «casi seguro se inventó» (el matiz de Inverse en la voz, sin «todo apunta»); se quitó «Y esto sí pasó / Lo que sí existió» y se unieron los tres hechos en un bloque; se añadió el puente «De ahí, probablemente, nació la leyenda» (Dunning, Skeptoid: la leyenda creció a partir de estos hechos; es su interpretación, por eso «probablemente»).
 ```
