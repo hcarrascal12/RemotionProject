@@ -299,6 +299,22 @@ export const CeroShot: React.FC<{ len: number }> = ({ len }) => (
   </AbsoluteFill>
 );
 
+/** Clip a pantalla completa con un rótulo rojo arriba (plano de apoyo a una frase de la voz). */
+export const ClipTag: React.FC<{ len: number; file: string; tag: string; startFrom?: number; pos?: string; z0?: number; z1?: number; size?: number; dim?: number }> = ({ len, file, tag, startFrom = 0, pos = '50% 50%', z0 = 1.1, z1 = 1.3, size = 34, dim = 0.4 }) => (
+  <AbsoluteFill>
+    <Clip file={file} len={len} startFrom={startFrom} pos={pos} z0={z0} z1={z1} dim={dim} />
+    <Tag text={tag} at={4} y={330} center size={size} red />
+  </AbsoluteFill>
+);
+
+/** «Lo que se inventó fue la máquina»: sello rojo sobre el cabinete encendiéndose. */
+export const InventadaShot: React.FC<{ len: number }> = ({ len }) => (
+  <AbsoluteFill>
+    <Clip file={CLIPS.crt} len={len} startFrom={20} pos="55% 50%" z0={1.1} z1={1.3} dim={0.45} />
+    <BigNum text="INVENTADA" y={440} at={2} size={170} sub="LA MÁQUINA" />
+  </AbsoluteFill>
+);
+
 /** Gancho: el año, escrito en cinta de rotuladora sobre una pantalla sin señal (mientras la voz dice «1981»). */
 export const YearShot: React.FC<{ len: number }> = ({ len }) => (
   <AbsoluteFill>

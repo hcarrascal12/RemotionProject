@@ -11,36 +11,38 @@ import { DURATION, FPS, H, W } from './theme';
 import timeline from './timeline.json';
 import { Finish, Flash, HatWipe, ProgressLight, StatusBarLight } from './kit';
 import { Captions } from './captions';
-import { CeroShot, FbiShot, YearShot, ApuestasShot, AsteroidsShot, CLIPS, CaptureFull, HookShot, LoopShot, MagazinesShot, MigrañaShot, NadieShot, PiezasShot, PortlandShot, QuoteClip, SalaShot, TerminalShot, TitleShot } from './shots';
+import { ApuestasShot, AsteroidsShot, CLIPS, CaptureFull, CeroShot, ClipTag, FbiShot, HookShot, InventadaShot, LoopShot, MagazinesShot, MigrañaShot, QuoteClip, TerminalShot, YearShot } from './shots';
 
 const WITH_AUDIO = Boolean((getInputProps() as { audio?: boolean }).audio);
 
 const T = timeline.shots;
 const ORDER: [keyof typeof T, (len: number) => React.ReactNode][] = [
-  // gancho en 3 cortes (el sello «0» solo en el primero)
+  // 1 · gancho: «Todos te cuentan que la máquina arcade Polybius volvía locos a los niños…» (el cabinete con el «0» del frame 0)
   ['hook', () => <HookShot />],
-  ['sala', (l) => <SalaShot len={l} />],
-  ['nadie', (l) => <NadieShot len={l} />],
-  ['title', (l) => <TitleShot len={l} />],
-  ['portland', (l) => <PortlandShot len={l} />],
+  ['legend', (l) => <ClipTag len={l} file={CLIPS.sala} tag="LA LEYENDA: VOLVÍA LOCOS A LOS NIÑOS" startFrom={0} />],
+  // 2 · el veredicto: «Pero casi seguro la máquina se inventó para promocionar una web de arcades»
+  ['quote', (l) => <QuoteClip len={l} />],
+  ['web', (l) => <CaptureFull len={l} cx={70} cy={18} ring={{ rx: 250, ry: 70, at: 12 }} z0={1.3} z1={1.6} />],
+  // 3 · la promesa: «Aunque lo que sí pasó en 1981 explica de dónde salió»
+  ['aunque', (l) => <ClipTag len={l} file={CLIPS.calle} tag="PORTLAND · OREGÓN" startFrom={0} pos="65% 70%" z0={1.2} z1={1.35} />],
+  ['year', (l) => <YearShot len={l} />],
+  ['origen', (l) => <ClipTag len={l} file={CLIPS.crt} tag="DE AQUÍ SALIÓ LA LEYENDA" startFrom={60} pos="55% 50%" z0={1.2} z1={1.4} />],
+  // 4 · las pruebas que faltan: «Nadie ha encontrado una sola máquina: ni revistas, ni archivos, ni rastro de su empresa»
+  ['nadie', (l) => <ClipTag len={l} file={CLIPS.fila} tag="NI UNA SOLA MÁQUINA ENCONTRADA" startFrom={0} pos="50% 70%" z0={1.3} z1={1.5} />],
   ['magazines', (l) => <MagazinesShot len={l} />],
   ['termA', (l) => <TerminalShot len={l} lines={['> buscar polybius.rom', '0 resultados']} tag="ILUSTRACIÓN · NINGÚN ROM HA SALIDO JAMÁS" clip={CLIPS.vector} />],
   ['termB', (l) => <TerminalShot len={l} lines={['> buscar empresa Sinneslöschen', '0 resultados']} tag="ILUSTRACIÓN · SIN REGISTRO DE LA EMPRESA · INVERSE" clip={CLIPS.estatica} />],
-  // la captura de coinop.org a pantalla completa, con círculo rojo
-  ['capA', (l) => <CaptureFull len={l} cx={90} cy={110} ring={{ rx: 300, ry: 90, at: 14 }} z0={1.45} z1={1.75} />],
-  ['capB', (l) => <CaptureFull len={l} cx={407} cy={331} ring={{ rx: 250, ry: 70, at: 20 }} z0={1.25} z1={1.55} marker={{ left: 331, top: 322, w: 152, h: 20 }} />],
-  // el veredicto antes de las piezas reales: «Según Inverse…» y «…para promocionar esa web»
-  ['quote', (l) => <QuoteClip len={l} />],
-  ['web', (l) => <CaptureFull len={l} cx={70} cy={18} ring={{ rx: 250, ry: 70, at: 14 }} z0={1.1} z1={1.3} />],
-  // por qué resultó creíble: piezas reales de 1981
-  ['piezas', (l) => <PiezasShot len={l} />],
-  ['year', (l) => <YearShot len={l} />],
+  // 5 · lo que sí pasó: los dos jugadores, las redadas y el FBI
   ['migrana', (l) => <MigrañaShot len={l} />],
   ['asteroids', (l) => <AsteroidsShot len={l} />],
   ['apuestas', (l) => <ApuestasShot len={l} />],
   ['fbiA', (l) => <FbiShot len={l} part="a" />],
+  ['records', (l) => <ClipTag len={l} file={CLIPS.crt} tag="INICIALES DE LOS RÉCORDS · SKEPTOID" startFrom={30} pos="45% 50%" z0={1.2} z1={1.4} />],
   ['fbiB', (l) => <FbiShot len={l} part="b" />],
-  // «Cero máquinas encontradas»: vuelve el sello del gancho sobre el cabinete encendiéndose
+  // 6 · el puente: «De ahí sacó la leyenda su parte real. Lo que se inventó fue la máquina.»
+  ['parte', (l) => <ClipTag len={l} file={CLIPS.calle} tag="LA PARTE REAL" startFrom={30} pos="65% 70%" z0={1.2} z1={1.35} />],
+  ['inventada', (l) => <InventadaShot len={l} />],
+  // 7 · «Cero máquinas encontradas»: vuelve el sello del gancho sobre el cabinete encendiéndose
   ['cero', (l) => <CeroShot len={l} />],
   ['loop', (l) => <LoopShot len={l} />],
 ];
@@ -51,10 +53,10 @@ const SHOTS = ORDER.map(([k, el], i) => {
 });
 
 /** Barra de estado del canal (no aparece en el gancho ni en el cierre, que son el cabinete). */
-const DATES: [number, string][] = [[0, '1981'], [T.capA, '2000–2003'], [T.quote, '2020'], [T.piezas, 'PORTLAND 1981'], [T.cero, '¿?']];
+const DATES: [number, string][] = [[0, '1981'], [T.quote, '2020'], [T.year, '1981'], [T.migrana, 'PORTLAND 1981'], [T.cero, '¿?']];
 const Bar: React.FC = () => {
   const f = useCurrentFrame();
-  if (f < T.sala || f >= T.loop) return null;
+  if (f < T.legend || f >= T.loop) return null;
   const d = [...DATES].reverse().find(([at]) => f >= at)?.[1];
   return <StatusBarLight date={d} />;
 };
@@ -67,7 +69,7 @@ export const Polybius08: React.FC = () => (
       </Sequence>
     ))}
     <Flash at={SHOTS.slice(1).map((s) => s.from)} amp={0.16} />
-    {[T.magazines, T.quote, T.piezas].map((at) => <HatWipe key={at} at={at - 8} />)}
+    {[T.quote, T.nadie, T.migrana].map((at) => <HatWipe key={at} at={at - 8} />)}
     <Bar />
     <Captions />
     <ProgressLight />

@@ -46,33 +46,33 @@ def marker():
     return lp(hp(noise(sec), 2500), 9000) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * tt)) * np.sin(np.pi * tt / sec) * 0.6
 
 
-ORDER = ['hook', 'sala', 'nadie', 'title', 'portland', 'magazines', 'termA', 'termB', 'capA', 'capB', 'quote', 'web', 'piezas', 'year', 'migrana', 'asteroids', 'apuestas', 'fbiA', 'fbiB', 'cero', 'loop']
+ORDER = ['hook', 'legend', 'quote', 'web', 'aunque', 'year', 'origen', 'nadie', 'magazines', 'termA', 'termB', 'migrana', 'asteroids', 'apuestas', 'fbiA', 'records', 'fbiB', 'parte', 'inventada', 'cero', 'loop']
 CUTS = [S[k] for k in ORDER[1:]]
-WIPES = [S['magazines'] - 8, S['quote'] - 8, S['piezas'] - 8]  # cortinilla de rayas
+WIPES = [S['quote'] - 8, S['nadie'] - 8, S['migrana'] - 8]  # cortinilla de rayas
 END = TL['duration']
 CUES = [
     # gancho: el cabinete con interferencias y el sello «0» ya en pantalla
     (0, sub_bass_impact(), 0.9), (0, static_burst(0.5), 0.35), (0, glitch_whoosh(), 0.5),
-    (S['year'], static_burst(0.4), 0.4), (S['year'] + 2, stamp(), 0.5),
-    (S['nadie'], crt_on(), 0.45), (S['title'], crt_on(), 0.3),
+    (S['quote'], sub_bass_impact(), 0.55),  # «Pero casi seguro…»: la cita de Inverse
+    (S['web'] + 12, marker(), 0.6),  # círculo rojo sobre coinop.org
+    (S['year'], static_burst(0.4), 0.4), (S['year'] + 2, stamp(), 0.5),  # la cinta «1981»
+    (S['origen'], crt_on(), 0.4),
     # revistas: el haz rojo tacha cada fila
     *[(S['magazines'] + 9 + 12 * r, scratch(), 0.25) for r in range(4)],
     # terminales: tecleo + error en «0 resultados»
-    (S['termA'] + 6, typing(16), 0.5), (S['termA'] + 23, error_buzz(), 0.35),
-    (S['termB'] + 6, typing(22), 0.5), (S['termB'] + 29, error_buzz(), 0.35),
-    # círculos de rotulador sobre coinop.org
-    (S['capA'] + 18, marker(), 0.6), (S['capB'] + 20, marker(), 0.6), (S['web'] + 14, marker(), 0.6),
-    # sellos con contador: «1981» (piezas reales) y «+10 DÍAS»
-    (S['fbiA'] + 12, tick(), 0.6), (S['fbiA'] + 22, tick(), 0.6), (S['fbiA'] + 34, tick(), 0.6),  # fotos de las pantallas
-    (S['fbiB'], sub_bass_impact(), 0.5),
+    (S['termA'] + 6, typing(14), 0.5), (S['termA'] + 20, error_buzz(), 0.35),
+    (S['termB'] + 6, typing(18), 0.5), (S['termB'] + 24, error_buzz(), 0.35),
     (S['migrana'], static_burst(0.3), 0.25),
-    (S['apuestas'] + 2, stamp(), 0.8), (S['apuestas'] + 4, counter_roll(28), 0.3),
-    (S['quote'], sub_bass_impact(), 0.55),
+    (S['apuestas'] + 2, stamp(), 0.8), (S['apuestas'] + 4, counter_roll(28), 0.3),  # «+10 DÍAS»
+    (S['fbiA'] + 12, tick(), 0.6), (S['fbiA'] + 22, tick(), 0.6), (S['fbiA'] + 34, tick(), 0.6),  # fotos de las pantallas
+    (S['records'] + 4, tick(), 0.6),
+    (S['fbiB'], sub_bass_impact(), 0.5),  # los hombres de negro
+    (S['inventada'] + 2, stamp(), 0.8),  # «INVENTADA»
     (S['cero'] + 2, stamp(), 0.8), (S['cero'], sub_bass_impact(), 0.5),
     (S['loop'], crt_off(), 0.3),
     (END - 12, glitch_whoosh(), 0.45), (END - 8, static_burst(0.25), 0.3),  # vuelve al frame 0 (bucle)
 ]
-CUES += [(c, swipe(), 0.32) for c in CUTS if c not in (S['nadie'], S['title'], S['loop'])]
+CUES += [(c, swipe(), 0.32) for c in CUTS if c not in (S['origen'], S['loop'])]
 CUES += [(w, glitch_whoosh(), 0.55) for w in WIPES]
 
 sfx = np.zeros(N)

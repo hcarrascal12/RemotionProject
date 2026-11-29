@@ -19,60 +19,22 @@ LEAD = 0.12   # silencio antes de la primera palabra
 TAIL = 0.9    # después de «creíste?»: respiro + vuelta al frame 0
 
 # Texto tal como se ve en pantalla (mismo orden que la toma). *palabra* = clave en rojo.
-# guion v8 = toma v7 (28-nov-2026, 45,4 s) con «en 2003 aún pedía: necesitamos información» recortado (se queda «Su primera página, coinop.org»)
-SCRIPT = ('Hay quien jura haber *jugado* este videojuego… pero *nadie* ha encontrado una sola *máquina*. '
-          'Se llamaba *Polybius*. Decían que *enfermaba* a los niños en *Portland*. '
-          'Ni *revistas* de la época, ni *archivos*, ni rastro de su *empresa*. '
-          'Su primera página, *coinop.org*. '
-          'Según *Inverse*, casi seguro se inventó para *promocionar* esa web. '
-          'Pero había piezas *reales*. En 1981, dos jugadores se sintieron *mal* el mismo día, en la misma sala. '
-          'Diez días después, allanaron salas por *apuestas* ilegales. '
-          'Antes, el *FBI* fotografió sus pantallas de récords… como los «hombres de *negro*» de la leyenda. '
+# Guion v14 (toma del 29-nov-2026, 43,5 s). La voz dice «Polibius» y «Pórtland»; en pantalla va «Polybius» y «Portland».
+SCRIPT = ('Todos te cuentan que la máquina arcade *Polybius* volvía locos a los niños en *Portland*. '
+          'Pero casi seguro la *máquina* se inventó para *promocionar* una web de arcades. '
+          'Aunque lo que sí pasó en 1981 explica de dónde salió. '
+          'Nadie ha encontrado una sola *máquina*: ni *revistas*, ni *archivos*, ni rastro de su *empresa*. '
+          'Dos jugadores se sintieron *mal* el mismo día, en la misma sala. '
+          'Diez días después, allanaron arcades por *apuestas* ilegales. '
+          'Poco antes, el *FBI* ya había fotografiado las iniciales de los récords en las pantallas… como los «hombres de *negro*» del mito. '
+          'De ahí sacó la *leyenda* su parte real. Lo que se inventó fue la *máquina*. '
           '*Cero* máquinas encontradas. ¿Tú ya lo conocías… o te lo habías *creído*?')
-MAX_D = 41.9  # sin recorte la toma pasa de 45 s; con el recorte de coinop.org ya no hace falta acelerar
-  # objetivo del usuario: 41–42 s. Si la voz recortada pasa de aquí, se acelera (sin cambiar el tono)
+MAX_D = 41.9  # objetivo del usuario: 41–42 s. Si la voz recortada pasa de aquí, se acelera (sin cambiar el tono, máx. ×1,08)
 TOKENS = SCRIPT.split()
 
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'public/polybius08/voz-raw.mp3', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
 x = np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).T.astype(np.float64)
 words = json.load(open('out/polybius08/voz-raw-words.json'))
-# whisper parte «coinop.org» en «coinup» + «.org.»
-merged = []
-for w in words:
-    if merged and w['w'].startswith('.') and merged[-1]['w'].lower().startswith('coin'):
-        merged[-1] = dict(w=merged[-1]['w'] + w['w'], s=merged[-1]['s'], e=w['e'])
-    else:
-        merged.append(dict(w))
-words = merged
-# cierre nuevo (public/polybius08/cierre-raw.mp3, 28-nov): «Cero máquinas encontradas. ¿Tú ya lo conocías, o te lo habías creído?»
-# sustituye a «¿Existe el objeto? ¿Lo conocías… o te lo creíste?» de la toma larga
-if os.path.exists('public/polybius08/cierre-raw.mp3'):
-    cw = json.load(open('out/polybius08/cierre-words.json'))
-    cl = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'public/polybius08/cierre-raw.mp3', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, dtype=np.float32).reshape(-1, 2).T.astype(np.float64)
-    i_q = next(i for i, w in enumerate(words) if w['w'].startswith('¿Existe'))
-    def _rms(a):
-        m = np.abs(a).mean(0); return np.sqrt((a[:, m > 0.02] ** 2).mean())
-    cl = cl * (_rms(x[:, : int(words[i_q]['s'] * SR)]) / _rms(cl))  # mismo nivel que el resto de la voz
-    cut = (words[i_q - 1]['e'] + words[i_q]['s']) / 2
-    GAP = 0.45
-    t0 = cut + GAP - cw[0]['s']
-    x = np.concatenate([x[:, : int(cut * SR)], np.zeros((2, int(GAP * SR))), cl[:, int(cw[0]['s'] * SR):]], 1)
-    words = words[:i_q] + [dict(w=w['w'], s=round(t0 + w['s'], 3), e=round(t0 + w['e'], 3)) for w in cw]
-# recorte pedido: se quita «en 2003 aún pedía, necesitamos información.» (voz y palabras)
-i_c = next(i for i, w in enumerate(words) if w['w'].lower().startswith('coin'))
-i_en = i_c + 1
-i_inf = next(i for i, w in enumerate(words) if w['w'].lower().startswith('información'))
-a_cut = words[i_en - 1]['e'] + 0.10
-b_cut = words[i_inf + 1]['s'] - 0.30   # hasta justo antes de «Según» (queda 0,3 s de respiro)
-XF = int(0.008 * SR)
-ia, ib = int(a_cut * SR), int(b_cut * SR)
-fade = np.linspace(1, 0, XF)
-head = x[:, :ia].copy(); head[:, -XF:] *= fade
-tail = x[:, ib:].copy(); tail[:, :XF] *= fade[::-1]
-x = np.concatenate([head, tail], 1)
-d_cut = b_cut - a_cut
-words = words[:i_en] + [dict(w=w['w'], s=round(w['s'] - d_cut, 3), e=round(w['e'] - d_cut, 3)) for w in words[i_inf + 1:]]
-print(f'recorte coinop.org: {d_cut:.2f} s quitados ({a_cut:.2f}–{b_cut:.2f} s de la toma)')
 assert len(words) == len(TOKENS), f'{len(words)} palabras en la voz y {len(TOKENS)} en el guion'
 
 def db(a):
@@ -142,25 +104,25 @@ def idx(word, after=0):
             return k
     raise SystemExit(f'no encuentro «{word}»')
 A = {}
-A['sala'] = idx('este')
-A['nadie'] = idx('pero')
-A['title'] = idx('Se')
-A['portland'] = idx('Decían')
-A['magazines'] = idx('Ni')
+A['legend'] = idx('volvía')
+A['quote'] = idx('Pero')  # «Pero casi seguro la máquina se inventó…»: la cita de Inverse
+A['web'] = idx('promocionar')  # «…para promocionar una web de arcades»: la cabecera de coinop.org
+A['aunque'] = idx('Aunque')
+A['year'] = idx('1981', A['aunque'])  # la cinta roja «1981»
+A['origen'] = idx('de', A['year'])  # «explica de dónde salió»
+A['nadie'] = idx('Nadie')
+A['magazines'] = idx('ni', A['nadie'])  # «ni revistas»
 A['termA'] = idx('ni', A['magazines'] + 1)  # «ni archivos»
 A['termB'] = idx('ni', A['termA'] + 1)  # «ni rastro de su empresa»
-A['capA'] = idx('Su', A['termB'])
-A['capB'] = idx('coinop', A['capA'])  # «…coinop.org»: zoom a «We need information» (sin voz)
-A['quote'] = idx('Según', A['capB'])
-A['web'] = idx('para', A['quote'])  # la cita se ve hasta «se inventó»
-A['piezas'] = idx('Pero', A['web'])
-A['year'] = idx('En', A['piezas'])  # «En mil novecientos ochenta y uno»: la cinta «1981»
-A['migrana'] = idx('dos', A['year'])
-A['asteroids'] = idx('el', A['migrana'] + 4)
-A['apuestas'] = idx('Diez', A['asteroids'])
-A['fbiA'] = idx('Antes', A['apuestas'])
-A['fbiB'] = idx('como', A['fbiA'])
-A['cero'] = idx('Cero', A['fbiB'])  # «Cero máquinas encontradas»: vuelve el sello del gancho
+A['migrana'] = idx('Dos')
+A['asteroids'] = idx('el', A['migrana'])  # «el mismo día, en la misma sala»
+A['apuestas'] = idx('Diez')
+A['fbiA'] = idx('Poco')
+A['records'] = idx('iniciales')
+A['fbiB'] = idx('como', A['records'])
+A['parte'] = idx('De', A['fbiB'])
+A['inventada'] = idx('Lo', A['parte'])
+A['cero'] = idx('Cero')
 A['loop'] = idx('¿Tú', A['cero'])
 frames = {k: max(0, int(round(out_words[v]['s'] * FPS)) - 3) for k, v in A.items()}
 timeline = dict(duration=D, shots=dict(hook=0, **frames))
