@@ -92,8 +92,9 @@
       "to": 4.0,
       "photo": "f1.jpg",
       "pos": "50% 40%",
-      "kick": "Sab\u00edas que",
-      "title": "un peque\u00f1o gesto cambia un d\u00eda"
+      "kick": "Navidad que transforma",
+      "title": "un peque\u00f1o gesto cambia un d\u00eda",
+      "card": null
     },
     {
       "from": 4.0,
@@ -101,7 +102,9 @@
       "photo": "f16.jpg",
       "pos": "50% 40%",
       "kick": "Transformando Mi Realidad",
-      "title": "Villa Caracas y Malambo"
+      "title": "Villa Caracas y Malambo",
+      "float": true,
+      "card": null
     },
     {
       "from": 11.2,
@@ -109,7 +112,9 @@
       "photo": "f3.jpg",
       "pos": "50% 35%",
       "kick": "Ellos nos esperan",
-      "title": "con mucha ilusi\u00f3n"
+      "title": "con mucha ilusi\u00f3n",
+      "float": true,
+      "card": null
     },
     {
       "from": 14.0,
@@ -171,7 +176,8 @@
             "Bebidas"
           ]
         ]
-      }
+      },
+      "float": false
     },
     {
       "from": 24.8,
@@ -225,7 +231,7 @@
       "to": 34.2,
       "photo": "f24.jpg",
       "pos": "50% 30%",
-      "kick": "Dona tu cabello",
+      "kick": "Cortes solidarios",
       "title": "Un corte que transforma",
       "card": {
         "at": 2.4,
@@ -249,7 +255,26 @@
       "photo": "f2.jpg",
       "pos": "50% 40%",
       "kick": "Tu aporte",
-      "title": "transforma una vida"
+      "title": "transforma una vida",
+      "card": {
+        "kind": "flow",
+        "at": 0.8,
+        "title": "Tu aporte",
+        "items": [
+          [
+            "\ud83c\udf81",
+            "Un detalle"
+          ],
+          [
+            "\ud83d\ude0a",
+            "Una sonrisa"
+          ],
+          [
+            "\ud83d\udc9b",
+            "Una vida que cambia"
+          ]
+        ]
+      }
     },
     {
       "from": 38.1,
@@ -257,7 +282,26 @@
       "photo": "f15.jpg",
       "pos": "50% 35%",
       "kick": "\u00a1S\u00famate hoy!",
-      "title": "WhatsApp 319 325 8780"
+      "title": "Cada aporte cuenta",
+      "card": {
+        "kind": "steps",
+        "at": 1.2,
+        "title": "\u00bfC\u00f3mo ayudar?",
+        "items": [
+          [
+            "\ud83d\udcac",
+            "Escr\u00edbenos al WhatsApp"
+          ],
+          [
+            "\ud83d\udde3\ufe0f",
+            "Cu\u00e9ntanos qu\u00e9 deseas apoyar"
+          ],
+          [
+            "\ud83c\udf89",
+            "Juntos hagamos una Navidad inolvidable"
+          ]
+        ]
+      }
     }
   ],
   "montage": [

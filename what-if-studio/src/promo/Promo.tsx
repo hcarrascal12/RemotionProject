@@ -19,8 +19,8 @@ const NAVY = '#123f63';
 const sec = (t: number) => Math.round(t * FPS);
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
-type Card = { at: number; title: string; cols: number; items: string[][] };
-type Scene = { from: number; to: number; photo: string; pos: string; kick: string; title: string; card?: Card };
+type Card = { at: number; title: string; cols?: number; items: string[][]; kind?: string };
+type Scene = { from: number; to: number; photo: string; pos: string; kick: string; title: string; card?: Card; float?: boolean };
 const scenes = TL.scenes as Scene[];
 const montage = TL.montage as { from: number; to: number; photo: string }[];
 const LINES = TL.lines as string[];
@@ -195,12 +195,77 @@ const Chrome: React.FC<{ until: number }> = ({ until }) => {
   return (
     <>
       <div style={{ position: 'absolute', left: 60, top: 70, width: 320, height: 130, background: '#fff', borderRadius: 999, overflow: 'hidden', boxShadow: '0 10px 26px rgba(0,0,0,.25)', opacity: o, transform: `scale(${0.8 + 0.2 * o})`, transformOrigin: 'left top' }}>
-        <img src={staticFile('promo/f10.jpg')} style={{ width: 320, height: 320, marginTop: -95, display: 'block', mixBlendMode: 'multiply' }} />
+        <img src={staticFile('promo/f21.jpg')} style={{ width: 320, height: 320, marginTop: -95, display: 'block', mixBlendMode: 'multiply' }} />
       </div>
       <div style={{ position: 'absolute', left: 60, right: 60, bottom: 60, height: 12, borderRadius: 12, background: 'rgba(255,255,255,.3)', overflow: 'hidden' }}>
         <div style={{ height: '100%', width: `${prog * 100}%`, background: GOLD, borderRadius: 12 }} />
       </div>
     </>
+  );
+};
+
+// ---------- tarjeta de flujo: tres pasos conectados con flechas que se dibujan ----------
+const FlowCard: React.FC<{ card: Card }> = ({ card }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const at = sec(card.at);
+  const n = card.items.length;
+  const head = spring({ frame: frame - at, fps, config: { damping: 14, stiffness: 160 } });
+  if (frame < at - 2) return null;
+  return (
+    <div style={{ position: 'absolute', left: 70, right: 70, top: 420, background: '#fff', borderRadius: 40, padding: '40px 34px 46px', boxShadow: '0 30px 70px rgba(0,0,0,.4)', fontFamily: FONT, color: NAVY, opacity: head, transform: `translateY(${(1 - head) * 90}px)` }}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 12, background: GOLD }} />
+      <div style={{ fontWeight: 900, fontSize: 56, letterSpacing: -1, marginTop: 6, marginBottom: 34 }}>{card.title}</div>
+      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
+        {card.items.map(([ic, label], i) => {
+          const d = at + i * 40;
+          const p = spring({ frame: frame - d, fps, config: { damping: 11, stiffness: 200 } });
+          const last = i === n - 1;
+          return (
+            <React.Fragment key={i}>
+              <div style={{ width: 230, textAlign: 'center', opacity: frame >= d ? 1 : 0, transform: `scale(${0.4 + 0.6 * p}) translateY(${(1 - p) * 30}px)` }}>
+                <div style={{ width: 150, height: 150, borderRadius: 75, margin: '0 auto', background: last ? GREEN : GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 72, boxShadow: '0 14px 30px rgba(0,0,0,.2)' }}>{ic}</div>
+                <div style={{ fontWeight: 900, fontSize: 34, marginTop: 18, lineHeight: 1.15 }}>{label}</div>
+              </div>
+              {!last && (
+                <div style={{ width: 46, height: 10, borderRadius: 10, background: GOLD, transform: `scaleX(${interpolate(frame, [d + 20, d + 34], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })})`, transformOrigin: 'left center', marginTop: 70, flexShrink: 0 }} />
+              )}
+            </React.Fragment>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+// ---------- tarjeta de pasos: lista vertical con conectores que crecen y un punto que recorre ----------
+const StepsCard: React.FC<{ card: Card }> = ({ card }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const at = sec(card.at);
+  const head = spring({ frame: frame - at, fps, config: { damping: 14, stiffness: 160 } });
+  if (frame < at - 2) return null;
+  const gap = 96;
+  return (
+    <div style={{ position: 'absolute', left: 80, right: 80, top: 400, background: '#fff', borderRadius: 40, padding: '40px 44px 44px', boxShadow: '0 30px 70px rgba(0,0,0,.4)', fontFamily: FONT, color: NAVY, opacity: head, transform: `translateY(${(1 - head) * 90}px)` }}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 12, background: GOLD }} />
+      <div style={{ fontWeight: 900, fontSize: 56, letterSpacing: -1, marginTop: 6, marginBottom: 30 }}>{card.title}</div>
+      <div style={{ position: 'relative' }}>
+        {card.items.map(([ic, label], i) => {
+          const d = at + i * 38;
+          const p = spring({ frame: frame - d, fps, config: { damping: 12, stiffness: 200 } });
+          const last = i === card.items.length - 1;
+          const seg = interpolate(frame, [d + 14, d + 30], [0, gap], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+          return (
+            <div key={i} style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 26, height: gap + 10, opacity: frame >= d ? 1 : 0, transform: `translateX(${(1 - p) * -80}px)` }}>
+              {!last && <div style={{ position: 'absolute', left: 52, top: 80, width: 8, height: seg, background: GOLD, borderRadius: 8 }} />}
+              <div style={{ width: 104, height: 104, borderRadius: 52, background: last ? GREEN : GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 52, flexShrink: 0, boxShadow: '0 10px 22px rgba(0,0,0,.2)', transform: `scale(${0.6 + 0.4 * p})` }}>{ic}</div>
+              <div style={{ fontWeight: 900, fontSize: 40, lineHeight: 1.12 }}>{label}</div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 };
 
@@ -212,10 +277,11 @@ const SceneView: React.FC<{ sc: Scene; idx: number }> = ({ sc, idx }) => {
   const off = idx === 0 ? HOOK_FRAMES : 0; // el título espera al gancho
   const enter = spring({ frame, fps, config: { damping: 18, stiffness: 130 } });
   const kickP = spring({ frame: frame - off - 2, fps, config: { damping: 14, stiffness: 160 } });
-  const floats = idx === 1 || idx === 4;
+  const floats = !!sc.float;
   const titleWords = sc.title.split(' ');
   const numIn = interpolate(frame, [0, 10], [0, 1], { extrapolateRight: 'clamp' });
   const cardOn = sc.card ? sec(sc.card.at) : Infinity;
+  const numOut = sc.card ? interpolate(frame, [cardOn, cardOn + 6], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 1;
   const titleOut = sc.card ? interpolate(frame, [cardOn, cardOn + 8], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 1;
   return (
     <AbsoluteFill>
@@ -228,10 +294,12 @@ const SceneView: React.FC<{ sc: Scene; idx: number }> = ({ sc, idx }) => {
           <Floaters3D from={0} to={sc.to - sc.from} fps={fps} density={0.7} />
         </AbsoluteFill>
       )}
-      <div style={{ position: 'absolute', right: 50, top: 560, fontFamily: FONT, fontWeight: 900, fontSize: 300, lineHeight: 1, color: 'transparent', WebkitTextStroke: '3px rgba(255,255,255,.45)', opacity: numIn * 0.9, transform: `translateX(${(1 - numIn) * 120}px)` }}>
+      <div style={{ position: 'absolute', right: 50, top: 560, fontFamily: FONT, fontWeight: 900, fontSize: 300, lineHeight: 1, color: 'transparent', WebkitTextStroke: '3px rgba(255,255,255,.45)', opacity: numIn * 0.9 * numOut, transform: `translateX(${(1 - numIn) * 120}px)` }}>
         {String(idx + 1).padStart(2, '0')}
       </div>
-      {sc.card && <ExplainerCard card={sc.card} sceneStart={0} />}
+      {sc.card && sc.card.kind === 'flow' && <FlowCard card={sc.card} />}
+      {sc.card && sc.card.kind === 'steps' && <StepsCard card={sc.card} />}
+      {sc.card && !sc.card.kind && <ExplainerCard card={sc.card} sceneStart={0} />}
       <div style={{ position: 'absolute', left: 70, right: 70, top: 1000, opacity: frame >= off ? titleOut : 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
           <div style={{ height: 6, width: 130 * kickP, background: GOLD, borderRadius: 6 }} />
@@ -300,7 +368,7 @@ const EndCard: React.FC = () => {
           <ambientLight intensity={1.1} />
           <directionalLight position={[3, 5, 6]} intensity={2.4} />
           <pointLight position={[-3, -2, 4]} intensity={18} color="#ffd9a0" />
-          <Heart3D scale={2.1 * p(0)} position={[0, 0, 0]} rot={[Math.sin(u * 0.8) * 0.1, u * 0.7, 0]} />
+          <Heart3D scale={2.7 * p(0)} position={[0, 0, 0]} rot={[Math.sin(u * 0.8) * 0.1, u * 0.7, 0]} />
           {Array.from({ length: 6 }).map((_, i) => {
             const a = u * 0.9 + (i / 6) * Math.PI * 2;
             return <Star3D key={i} scale={0.32 * p(10)} position={[Math.cos(a) * 2.3, Math.sin(a) * 0.9, Math.sin(a) * 1.2]} rot={[u * 2 + i, u * 3, 0]} color="#ffd23f" />;
@@ -318,7 +386,7 @@ const EndCard: React.FC = () => {
         <div style={{ fontWeight: 900, fontSize: 40, marginTop: 56, color: '#ffe9a6', opacity: p(36), transform: `translateY(${(1 - p(36)) * 30}px)` }}>
           Juntos hagamos de esta una Navidad inolvidable
         </div>
-        <div style={{ fontWeight: 700, fontSize: 32, marginTop: 24, opacity: 0.9 * p(42) }}>
+        <div style={{ fontWeight: 700, fontSize: 38, marginTop: 24, opacity: 0.9 * p(42) }}>
           Transformando Mi Realidad · Growing with Purpose
         </div>
       </div>
