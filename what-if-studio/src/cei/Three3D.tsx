@@ -108,7 +108,7 @@ export const Floaters3D: React.FC<{ from: number; to: number; fps: number; densi
         const y = -4.2 + age * 2.1;
         const sc = (0.3 + rnd(i * 7) * 0.3) * Math.min(1, age * 3) * Math.min(1, (4.2 - age) * 2);
         const z = rnd(i * 5) * 2 - 0.5;
-        const rot: [number, number, number] = [age * 1.2 + i, age * 2.2 + i, Math.sin(age * 2) * 0.4];
+        const rot: [number, number, number] = [Math.sin(age * 1.6 + i) * 0.35, Math.sin(age * 2.1 + i) * 0.7, Math.sin(age * 1.8 + i) * 0.35];
         return i % 3 === 2 ? <Star3D key={i} position={[x, y, z]} scale={sc} rot={rot} /> : <Heart3D key={i} color={COLORS[i % COLORS.length]} position={[x, y, z]} scale={sc} rot={rot} />;
       })}
     </ThreeCanvas>

@@ -19,7 +19,7 @@ const NAVY = '#123f63';
 const sec = (t: number) => Math.round(t * FPS);
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
-type Card = { at: number; title: string; cols?: number; items: string[][]; kind?: string };
+type Card = { at: number; title: string; cols?: number; items: string[][]; kind?: string; times?: number[] };
 type Scene = { from: number; to: number; photo: string; pos: string; kick: string; title: string; card?: Card; float?: boolean };
 const scenes = TL.scenes as Scene[];
 const montage = TL.montage as { from: number; to: number; photo: string }[];
@@ -128,7 +128,7 @@ const Hook: React.FC = () => {
               <ambientLight intensity={1.1} />
               <directionalLight position={[3, 5, 6]} intensity={2.4} />
               <pointLight position={[-3, -2, 4]} intensity={18} color="#ffd9a0" />
-              <Heart3D scale={1.5 * hp} position={[0, 0, 0]} rot={[0, (frame - heartAt) * 0.06, 0]} />
+              <Heart3D scale={1.5 * hp} position={[0, 0, 0]} rot={[0, Math.sin((frame - heartAt) * 0.1) * 0.5, 0]} />
             </ThreeCanvas>
           </div>
           {Array.from({ length: 36 }).map((_, i) => {
@@ -157,15 +157,17 @@ const ExplainerCard: React.FC<{ card: Card; sceneStart: number }> = ({ card, sce
   if (frame < at - 2) return null;
   const rowW = card.cols === 2 ? 400 : 820;
   return (
-    <div style={{ position: 'absolute', left: 80, right: 80, top: 360, opacity: exit, transform: `translateY(${(1 - enter) * 120}px) scale(${0.94 + 0.06 * enter})`, background: '#fff', borderRadius: 40, padding: '34px 38px 40px', boxShadow: '0 30px 70px rgba(0,0,0,.4)', fontFamily: FONT, color: NAVY, overflow: 'hidden' }}>
+    <div style={{ position: 'absolute', left: 80, right: 80, top: 360, opacity: exit, transform: `translateX(${(1 - enter) * 720}px)`, background: '#fff', borderRadius: 40, padding: '34px 38px 40px', boxShadow: '0 30px 70px rgba(0,0,0,.4)', fontFamily: FONT, color: NAVY, overflow: 'hidden' }}>
       <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 12, background: GOLD }} />
       <div style={{ fontWeight: 900, fontSize: 60, letterSpacing: -1, marginTop: 8 }}>{card.title}</div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 28 }}>
         {card.items.map(([ic, label], i) => {
-          const d = at + 8 + i * 9;
+          const d = sec(card.times ? card.times[i] : card.at + 0.27 + i * 0.3);
           const p = spring({ frame: frame - d, fps, config: { damping: 12, stiffness: 200 } });
+          if (frame < d) return null;
           return (
-            <div key={i} style={{ width: rowW, display: 'flex', alignItems: 'center', gap: 18, background: '#fff6df', borderRadius: 26, padding: '16px 20px', opacity: frame >= d ? 1 : 0, transform: `translateX(${(1 - p) * (i % 2 ? 80 : -80)}px) scale(${0.9 + 0.1 * p})` }}>
+            <div key={i} style={{ position: 'relative', width: rowW, display: 'flex', alignItems: 'center', gap: 18, background: '#fff6df', borderRadius: 26, padding: '16px 20px', opacity: frame >= d ? 1 : 0, transform: `translateX(${(1 - p) * (i % 2 ? 80 : -80)}px) scale(${0.9 + 0.1 * p})` }}>
+              <div style={{ position: 'absolute', inset: 0, borderRadius: 26, background: GOLD, opacity: interpolate(frame - d, [0, 16], [0.85, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) }} />
               <div style={{ width: 84, height: 84, borderRadius: 42, background: GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 44, flexShrink: 0 }}>{ic}</div>
               <div style={{ fontWeight: 900, fontSize: card.cols === 2 ? 34 : 40, lineHeight: 1.1 }}>{label}</div>
             </div>
@@ -268,7 +270,7 @@ const FlowCard: React.FC<{ card: Card }> = ({ card }) => {
       <div style={{ fontWeight: 900, fontSize: 56, letterSpacing: -1, marginTop: 6, marginBottom: 34 }}>{card.title}</div>
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
         {card.items.map(([ic, label], i) => {
-          const d = at + i * 40;
+          const d = sec(card.times ? card.times[i] : card.at + i * 1.3);
           const p = spring({ frame: frame - d, fps, config: { damping: 11, stiffness: 200 } });
           const last = i === n - 1;
           return (
@@ -302,7 +304,7 @@ const StepsCard: React.FC<{ card: Card }> = ({ card }) => {
       <div style={{ fontWeight: 900, fontSize: 56, letterSpacing: -1, marginTop: 6, marginBottom: 22 }}>{card.title}</div>
       <div style={{ position: 'relative' }}>
         {card.items.map(([ic, label, sub], i) => {
-          const d = at + i * 38;
+          const d = sec(card.times ? card.times[i] : card.at + i * 1.25);
           const p = spring({ frame: frame - d, fps, config: { damping: 12, stiffness: 200 } });
           const last = i === card.items.length - 1;
           const seg = interpolate(frame, [d + 14, d + 30], [0, rowH - 104], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
@@ -359,7 +361,7 @@ const SceneView: React.FC<{ sc: Scene; idx: number }> = ({ sc, idx }) => {
       {sc.card && sc.card.kind === 'flow' && <FlowCard card={sc.card} />}
       {sc.card && sc.card.kind === 'steps' && <StepsCard card={sc.card} />}
       {sc.card && !sc.card.kind && <ExplainerCard card={sc.card} sceneStart={0} />}
-      <div style={{ position: 'absolute', left: 70, right: 70, top: 1000, opacity: idx === 0 ? 0 : titleOut }}>
+      <div style={{ position: 'absolute', left: 70, right: 70, top: 1000, opacity: idx === 0 || sc.card ? 0 : 1 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
           <div style={{ height: 6, width: 130 * kickP, background: GOLD, borderRadius: 6 }} />
           <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 40, letterSpacing: 5, textTransform: 'uppercase', color: GOLD, opacity: kickP, transform: `translateX(${(1 - kickP) * -60}px)`, textShadow: '0 3px 12px rgba(0,0,0,.6)' }}>
@@ -423,10 +425,10 @@ const EndCard: React.FC = () => {
           <ambientLight intensity={1.1} />
           <directionalLight position={[3, 5, 6]} intensity={2.4} />
           <pointLight position={[-3, -2, 4]} intensity={18} color="#ffd9a0" />
-          <Heart3D scale={2.7 * p(0)} position={[0, 0, 0]} rot={[Math.sin(u * 0.8) * 0.1, u * 0.7, 0]} />
+          <Heart3D scale={2.7 * p(0)} position={[0, 0, 0]} rot={[Math.sin(u * 0.8) * 0.1, Math.sin(u * 1.1) * 0.55, 0]} />
           {Array.from({ length: 6 }).map((_, i) => {
             const a = u * 0.9 + (i / 6) * Math.PI * 2;
-            return <Star3D key={i} scale={0.32 * p(10)} position={[Math.cos(a) * 2.3, Math.sin(a) * 0.9, Math.sin(a) * 1.2]} rot={[u * 2 + i, u * 3, 0]} color="#ffd23f" />;
+            return <Star3D key={i} scale={0.32 * p(10)} position={[Math.cos(a) * 2.3, Math.sin(a) * 0.9, Math.sin(a) * 1.2]} rot={[Math.sin(u * 1.7 + i) * 0.4, Math.sin(u * 2 + i) * 0.8, 0]} color="#ffd23f" />;
           })}
         </ThreeCanvas>
       </div>

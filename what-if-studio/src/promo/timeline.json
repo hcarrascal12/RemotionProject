@@ -134,7 +134,7 @@
       "kick": "Regalos",
       "title": "Juguetes y ropa nueva",
       "card": {
-        "at": 1.8,
+        "at": 0.1,
         "title": "Juguetes y ropa",
         "cols": 1,
         "items": [
@@ -146,6 +146,10 @@
             "\ud83d\udc55",
             "Ropa nueva o en buen estado"
           ]
+        ],
+        "times": [
+          1.2,
+          2.0
         ]
       }
     },
@@ -157,7 +161,7 @@
       "kick": "Desayunos",
       "title": "Pan, jam\u00f3n, queso y bebidas",
       "card": {
-        "at": 1.2,
+        "at": 0.1,
         "title": "Para su desayuno",
         "cols": 2,
         "items": [
@@ -185,6 +189,14 @@
             "\ud83e\udd64",
             "Bebidas"
           ]
+        ],
+        "times": [
+          1.67,
+          2.59,
+          3.12,
+          3.66,
+          4.66,
+          5.35
         ]
       },
       "float": false
@@ -197,7 +209,7 @@
       "kick": "Sesi\u00f3n de peinados",
       "title": "y de u\u00f1as para las ni\u00f1as",
       "card": {
-        "at": 1.0,
+        "at": 0.1,
         "title": "Para ellas",
         "cols": 2,
         "items": [
@@ -233,6 +245,16 @@
             "\u2b50",
             "Stickers"
           ]
+        ],
+        "times": [
+          1.8,
+          1.95,
+          2.1,
+          2.25,
+          2.6,
+          2.75,
+          2.9,
+          3.05
         ]
       }
     },
@@ -244,7 +266,7 @@
       "kick": "Cortes solidarios",
       "title": "Un corte que transforma",
       "card": {
-        "at": 2.4,
+        "at": 0.1,
         "title": "Cortes solidarios",
         "cols": 1,
         "items": [
@@ -256,6 +278,10 @@
             "\ud83d\ude4b",
             "Personas que quieran ayudar"
           ]
+        ],
+        "times": [
+          0.3,
+          0.9
         ]
       }
     },
@@ -268,7 +294,7 @@
       "title": "transforma una vida",
       "card": {
         "kind": "flow",
-        "at": 0.8,
+        "at": 0.1,
         "title": "Tu aporte",
         "items": [
           [
@@ -283,6 +309,11 @@
             "\ud83d\udc9b",
             "Una vida que cambia"
           ]
+        ],
+        "times": [
+          0.35,
+          1.7,
+          2.6
         ]
       }
     },
@@ -295,7 +326,7 @@
       "title": "Cada aporte cuenta",
       "card": {
         "kind": "steps",
-        "at": 1.2,
+        "at": 0.1,
         "title": "\u00bfC\u00f3mo ayudar?",
         "items": [
           [
@@ -311,6 +342,11 @@
             "\ud83c\udf89",
             "Juntos hagamos una Navidad inolvidable"
           ]
+        ],
+        "times": [
+          0.5,
+          3.0,
+          4.7
         ]
       }
     }
