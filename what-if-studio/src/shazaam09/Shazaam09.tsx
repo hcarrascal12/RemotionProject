@@ -96,7 +96,7 @@ const Browser: React.FC<{ at: number; end: number }> = ({ at, end }) => {
   const p = spring({ frame: f - at, fps: 30, config: { damping: 18 } });
   const answer = f >= at + 110;
   return (
-    <div style={{ position: 'absolute', left: 60, top: 430, width: 960, height: 760, background: '#FFFFFF', border: '3px solid #bdb6aa', boxShadow: '0 18px 40px rgba(40,30,20,0.25)', transform: `scale(${0.95 + 0.05 * p})`, opacity: p, overflow: 'hidden' }}>
+    <div style={{ position: 'absolute', left: 60, top: 430, width: 960, height: 600, background: '#FFFFFF', border: '3px solid #bdb6aa', boxShadow: '0 18px 40px rgba(40,30,20,0.25)', transform: `scale(${0.95 + 0.05 * p})`, opacity: p, overflow: 'hidden' }}>
       <div style={{ background: '#E4E0D8', padding: '16px 24px', fontFamily: MONO, fontSize: 26, color: COL.muted }}>preguntas-y-respuestas · RECREACIÓN</div>
       <div style={{ padding: '40px 46px', fontFamily: HEAD, fontWeight: 900, fontSize: 52, color: COL.ink, lineHeight: 1.15 }}>
         <Type text="¿Alguien recuerda una película de Sinbad como genio?" at={at + 8} cps={24} />
@@ -116,7 +116,7 @@ const Thread: React.FC<{ at: number; end: number }> = ({ at, end }) => {
   if (f < at || f >= end) return null;
   const rows = ['Yo también la recuerdo', '¿Alguien tiene el VHS?', 'Eso es Kazaam, ¿no?', 'Ya es un hilo enorme'];
   return (
-    <div style={{ position: 'absolute', left: 60, top: 430, width: 960, height: 760, background: '#FFFFFF', border: '3px solid #bdb6aa', boxShadow: '0 18px 40px rgba(40,30,20,0.25)', overflow: 'hidden' }}>
+    <div style={{ position: 'absolute', left: 60, top: 430, width: 960, height: 600, background: '#FFFFFF', border: '3px solid #bdb6aa', boxShadow: '0 18px 40px rgba(40,30,20,0.25)', overflow: 'hidden' }}>
       <div style={{ background: '#E4E0D8', padding: '16px 24px', fontFamily: MONO, fontSize: 26, color: COL.muted }}>foro de debate · RECREACIÓN</div>
       <div style={{ padding: '30px 46px', fontFamily: HEAD, fontWeight: 900, fontSize: 46, color: COL.ink }}>¿Alguien más recuerda a Sinbad de genio?</div>
       {rows.map((r, i) => {
@@ -127,6 +127,48 @@ const Thread: React.FC<{ at: number; end: number }> = ({ at, end }) => {
           </div>
         );
       })}
+    </div>
+  );
+};
+
+/** Imágenes libres ya descargadas (public/shazaam09/). Si falta una, la carátula muestra señal VHS dibujada en código. */
+export const HAS = { videoclub: false, vhs1: false, vhs2: false };
+const IMG = { videoclub: 'shazaam09/videoclub-CC0.jpg', vhs1: 'shazaam09/vhs-1-CCBY4.jpg', vhs2: 'shazaam09/vhs-2-CCBY4.jpg' };
+
+/** Señal VHS sin imagen: grano que cambia cada frame, banda de tracking y texto. */
+const VhsStatic: React.FC<{ text: string }> = ({ text }) => {
+  const f = useCurrentFrame();
+  const band = (f * 9) % 520;
+  return (
+    <AbsoluteFill style={{ background: '#1B1A19' }}>
+      <Img src={staticFile(`cicada01/grain${(f % 6) + 1}.jpg`)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0.55, filter: 'contrast(1.6)' }} />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: band, height: 38, background: 'rgba(255,255,255,0.16)' }} />
+      <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: MONO, fontWeight: 800, fontSize: 40, color: '#EDE7DD', letterSpacing: 4, textAlign: 'center', padding: 30 }}>{text}</div>
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * Carátula de VHS: entra deslizando desde la derecha, el tracking tiembla los primeros frames y sale antes del corte.
+ * Es el "clip o imagen cada pocos segundos", pero siempre dentro del mundo del videoclub.
+ */
+const Sleeve: React.FC<{ at: number; until: number; label: string; src?: string; staticText?: string; x?: number; y?: number; rot?: number; w?: number; h?: number }> = ({ at, until, label, src, staticText = 'SIN SEÑAL', x = 150, y = 1070, rot = 2, w = 780, h = 470 }) => {
+  const f = useCurrentFrame();
+  if (f < at || f >= until) return null;
+  const inn = spring({ frame: f - at, fps: 30, config: { damping: 15, stiffness: 140 } });
+  const out = interpolate(f, [until - 10, until], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const jitter = f - at < 8 ? Math.sin((f - at) * 5) * (8 - (f - at)) * 3 : 0;
+  const blink = Math.floor(f / 15) % 2 === 0;
+  return (
+    <div style={{ position: 'absolute', left: x, top: y, width: w, height: h, transform: `translateX(${(1 - inn) * 900 + out * 900}px) rotate(${rot}deg)`, background: '#111', padding: 18, boxSizing: 'border-box', borderRadius: 10, boxShadow: '0 22px 46px rgba(40,30,20,0.35)' }}>
+      <div style={{ position: 'relative', width: '100%', height: h - 18 * 2 - 64, overflow: 'hidden', transform: `translateX(${jitter}px)` }}>
+        {src ? <Img src={staticFile(src)} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'sepia(0.35) contrast(1.1) saturate(0.9)' }} /> : <VhsStatic text={staticText} />}
+        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 2px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 5px)' }} />
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 64, padding: '0 6px', fontFamily: MONO, fontWeight: 800, fontSize: 30, color: '#EDE7DD', letterSpacing: 2 }}>
+        <span>{label}</span>
+        <span style={{ color: COL.red, opacity: blink ? 1 : 0.25 }}>● REC</span>
+      </div>
     </div>
   );
 };
@@ -166,31 +208,37 @@ export const Shazaam09: React.FC = () => {
       {/* 2–8 s · la pregunta de 2009 */}
       <Browser at={60} end={240} />
       <Dymo text="2009" x={70} y={250} at={66} until={240} size={70} />
+      <Sleeve at={96} until={236} label="VIDEOCLUB" src={HAS.videoclub ? IMG.videoclub : undefined} staticText="VIDEOCLUB" rot={2} />
 
       {/* 8–15 s · nadie la había visto */}
       <Ficha at={240} until={450} lines={[{ k: 'TÍTULO', v: '', at: 0 }, { k: 'PROTAGONISTA', v: 'Sinbad', at: 250 }]} />
       <Dymo text="Pero la historia sigue" x={70} y={250} at={270} until={450} size={56} />
-      <Stamp text="NADIE LA HABÍA VISTO" x={60} y={1080} at={300} until={450} size={70} rot={-5} />
+      <Stamp text="NADIE LA HABÍA VISTO" x={60} y={640} at={300} until={450} size={70} rot={-5} />
+      <Sleeve at={330} until={446} label="SIN IMAGEN" staticText="NO HAY NI UNA FOTO" rot={-2} x={150} />
 
       {/* 15–23 s · el hilo de 2016 */}
       <Thread at={450} end={690} />
       <Dymo text="2016 · el hilo crece" x={70} y={250} at={455} until={690} size={58} />
+      <Sleeve at={500} until={686} label="CINTA VHS" src={HAS.vhs1 ? IMG.vhs1 : undefined} staticText="CINTA VHS" rot={2} />
 
       {/* 23–30 s · la confusión */}
       <Ficha at={690} until={900} lines={[{ k: 'TÍTULO', v: 'Kazaam', at: 700 }, { k: 'PROTAGONISTA', v: 'Shaq', at: 720 }]} />
       <Dymo text="¿Confusión?" x={70} y={250} at={728} until={900} size={64} />
-      <Stamp text="PROBABLE" x={300} y={1080} at={790} until={900} size={90} rot={-6} />
+      <Stamp text="PROBABLE" x={300} y={640} at={790} until={900} size={90} rot={-6} />
+      <Sleeve at={740} until={896} label="OTRO GENIO" src={HAS.vhs2 ? IMG.vhs2 : undefined} staticText="OTRA PELÍCULA" rot={-2} />
 
       {/* 30–35 s · la negación */}
       <Ficha at={900} until={1050} rot={1} lines={[{ k: 'TÍTULO', v: '', at: 0 }, { k: 'PROTAGONISTA', v: 'Sinbad', at: 0 }]} />
       <Stamp text="NEGADO" x={250} y={700} at={920} until={1050} size={130} rot={-10} />
       <Dymo text="Sinbad lo ha negado" x={70} y={250} at={945} until={1050} size={58} />
+      <Sleeve at={960} until={1046} label="SIN CARÁTULA" staticText="NADIE LA VIO" rot={2} />
 
       {/* 35–40 s · la pregunta final */}
       <Ficha at={1050} until={1200} lines={[{ k: 'TÍTULO', v: '', at: 0 }, { k: 'AÑO', v: '', at: 0 }]} />
       <Stamp text="NO EXISTE" x={120} y={680} at={1110} until={1200} size={120} rot={-7} />
       <Dymo text="¿La viste o la recuerdas?" x={70} y={250} at={1130} until={1200} size={70} rot={-2} />
-      <Dymo text="Escríbelo en comentarios" x={70} y={1100} at={1165} until={1200} size={48} rot={-1} />
+      <Sleeve at={1075} until={1200} label="HUECO VACÍO" staticText="¿LA VISTE?" rot={-2} />
+      <Dymo text="Escríbelo en comentarios" x={70} y={372} at={1165} until={1200} size={44} rot={-1} />
     </AbsoluteFill>
   );
 };
