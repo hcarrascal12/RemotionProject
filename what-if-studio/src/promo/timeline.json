@@ -1,0 +1,189 @@
+{
+  "fps": 30,
+  "bpm": 108,
+  "duration": 60.0,
+  "contentEnd": 52.0,
+  "impacts": [
+    0.4,
+    4.0,
+    11.2,
+    47.6,
+    52.0
+  ],
+  "whooshes": [
+    4.0,
+    11.2,
+    14.0,
+    18.6,
+    24.8,
+    28.7,
+    34.2,
+    38.1,
+    47.6,
+    49.0,
+    50.3
+  ],
+  "flashes": [
+    4.0,
+    11.2,
+    14.0,
+    18.6,
+    24.8,
+    28.7,
+    34.2,
+    38.1,
+    47.6,
+    49.0,
+    50.3,
+    52.0
+  ],
+  "pops": [
+    0.5,
+    4.2,
+    11.5,
+    14.2,
+    18.8,
+    25.1,
+    28.9,
+    34.5,
+    38.3,
+    47.8,
+    52.1
+  ],
+  "riser": [
+    [
+      44.5,
+      47.5
+    ],
+    [
+      49.5,
+      51.9
+    ]
+  ],
+  "punches": [
+    0.4,
+    4.0,
+    11.2,
+    14.0,
+    18.6,
+    24.8,
+    28.7,
+    34.2,
+    38.1,
+    47.6,
+    49.0,
+    50.3,
+    52.0
+  ],
+  "vo": [
+    0.4,
+    4.114,
+    11.41,
+    14.015,
+    18.739,
+    24.958,
+    28.888,
+    34.363,
+    38.246
+  ],
+  "scenes": [
+    {
+      "from": 0.0,
+      "to": 4.0,
+      "photo": "f1.jpg",
+      "pos": "50% 40%",
+      "kick": "Sab\u00edas que",
+      "title": "un peque\u00f1o gesto cambia un d\u00eda"
+    },
+    {
+      "from": 4.0,
+      "to": 11.2,
+      "photo": "f16.jpg",
+      "pos": "50% 40%",
+      "kick": "Transformando Mi Realidad",
+      "title": "Villa Caracas y Malambo"
+    },
+    {
+      "from": 11.2,
+      "to": 14.0,
+      "photo": "f3.jpg",
+      "pos": "50% 35%",
+      "kick": "Ellos nos esperan",
+      "title": "con mucha ilusi\u00f3n"
+    },
+    {
+      "from": 14.0,
+      "to": 18.6,
+      "photo": "f9.jpg",
+      "pos": "50% 50%",
+      "kick": "Regalos",
+      "title": "Juguetes y ropa nueva"
+    },
+    {
+      "from": 18.6,
+      "to": 24.8,
+      "photo": "f14.jpg",
+      "pos": "50% 40%",
+      "kick": "Desayunos",
+      "title": "Pan, jam\u00f3n, queso y bebidas"
+    },
+    {
+      "from": 24.8,
+      "to": 28.7,
+      "photo": "f18.jpg",
+      "pos": "50% 30%",
+      "kick": "Sesi\u00f3n de peinados",
+      "title": "y de u\u00f1as para las ni\u00f1as"
+    },
+    {
+      "from": 28.7,
+      "to": 34.2,
+      "photo": "f24.jpg",
+      "pos": "50% 30%",
+      "kick": "Dona tu cabello",
+      "title": "Un corte que transforma"
+    },
+    {
+      "from": 34.2,
+      "to": 38.1,
+      "photo": "f2.jpg",
+      "pos": "50% 40%",
+      "kick": "Tu aporte",
+      "title": "transforma una vida"
+    },
+    {
+      "from": 38.1,
+      "to": 47.6,
+      "photo": "f15.jpg",
+      "pos": "50% 35%",
+      "kick": "\u00a1S\u00famate hoy!",
+      "title": "WhatsApp 319 325 8780"
+    }
+  ],
+  "montage": [
+    {
+      "from": 47.6,
+      "to": 49.0,
+      "photo": "f5.jpg"
+    },
+    {
+      "from": 49.0,
+      "to": 50.3,
+      "photo": "f19.jpg"
+    },
+    {
+      "from": 50.3,
+      "to": 51.4,
+      "photo": "f20.jpg"
+    },
+    {
+      "from": 51.4,
+      "to": 52.0,
+      "photo": "f10.jpg"
+    }
+  ],
+  "endcard": {
+    "from": 52.0,
+    "to": 60.0
+  }
+}
