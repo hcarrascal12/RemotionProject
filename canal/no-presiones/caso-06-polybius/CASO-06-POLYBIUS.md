@@ -15,6 +15,19 @@ Duración objetivo: 40 s (v4; el borrador de 50 s «iba muy rápido», así que 
 ```
 [serious] Hay gente que jura haber jugado un videojuego de 1981… pero nadie ha encontrado una sola máquina. [pause] Se llamaba Polybius. Decían que enfermaba a los niños, en Portland. [pause] Las revistas de la época no lo mencionan. Ni un archivo del juego. De su empresa, ni rastro. [pause] La primera página es de coinop.org. En 2003 seguía pidiendo: «necesitamos información». [pause] Pero había piezas reales. En 1981, dos jugadores se sintieron mal el mismo día, en la misma sala. Diez días después, allanaron salas por apuestas ilegales. [pause] Inverse concluyó que se inventó casi seguro para promocionar esa web. [pause] ¿Fuente de la época? ¿Existe el objeto? ¿Quién lo contó primero? [pause] ¿Lo conocías… o te lo creíste?
 ```
+### Guion v14 para ElevenLabs (29-nov-2026) — VERSIÓN A GRABAR
+Único cambio frente al v13: la línea 2 dice qué se inventó («la máquina se inventó»), porque en audio no se puede volver atrás.
+```
+[mysterious] Todos te cuentan que la máquina arcade Polibius volvía locos a los niños en Pórtland.
+[serious] Pero casi seguro la máquina se inventó para promocionar una web de arcades.
+[dramatic] Aunque lo que sí pasó en mil novecientos ochenta y uno explica de dónde salió.
+[serious] Nadie ha encontrado una sola máquina: ni revistas, ni archivos, ni rastro de su empresa.
+[dramatic] Dos jugadores se sintieron mal el mismo día, en la misma sala. Diez días después, allanaron arcades por apuestas ilegales. Poco antes, el FBI ya había fotografiado las iniciales de los récords en las pantallas… como los «hombres de negro» del mito.
+[serious] De ahí sacó la leyenda su parte real. Lo que se inventó fue la máquina.
+[curious] Cero máquinas encontradas. ¿Tú ya lo conocías… o te lo habías creído?
+```
+- ~119 palabras, ~42–43 s tras recortar silencios.
+
 ### Guion v13 para ElevenLabs (29-nov-2026): v12 con el puente corregido
 Cambios frente al v12: la línea 6 ya no parece contradecir a la 2. «De ahí, probablemente, nació la leyenda» se leía como un segundo origen; ahora dice qué fue real y qué fue inventado: «De ahí sacó la leyenda su parte real. Lo que se inventó fue la máquina» (Skeptoid: lo único que separa la leyenda de lo ocurrido es el nombre del juego; Inverse: lo demás es verificable, el juego no). Y «de la leyenda» pasa a «del mito» en la línea 5 para no repetir «leyenda» a cinco segundos de distancia.
 ```
