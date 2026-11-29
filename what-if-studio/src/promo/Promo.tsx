@@ -26,7 +26,7 @@ const montage = TL.montage as { from: number; to: number; photo: string }[];
 const LINES = TL.lines as string[];
 const DURS = TL.durs as number[];
 const VO = TL.vo as number[];
-const HOOK_FRAMES = 84;
+const HOOK_FRAMES = 118;
 
 // ---------- fondo fotográfico con movimiento ----------
 const Photo: React.FC<{ src: string; pos: string; dur: number; dir?: number; push?: boolean; blurIn?: boolean; dim?: number }> = ({ src, pos, dur, dir = 1, push = true, blurIn = true, dim = 1 }) => {
@@ -72,29 +72,77 @@ const Words: React.FC<{ text: string; from: number; size: number; hl?: number[];
   );
 };
 
-// ---------- gancho de apertura: golpes rápidos ----------
-const HOOK_WORDS: { t: string; c: string }[] = [
-  { t: 'NIÑOS', c: '#fff' },
-  { t: 'SONRISAS', c: GOLD },
-  { t: '¿SABÍAS?', c: '#fff' },
+// ---------- gancho de apertura: cada frase sale cuando la voz la dice ----------
+// Voz: "¿Sabías que un pequeño gesto puede cambiar el día de un niño?" (0,4 s a 3,7 s)
+type HookLine = { t: string; size: number; color: string; at: number };
+const HOOK_PHRASES: { from: number; to: number; lines: HookLine[] }[] = [
+  { from: 0.3, to: 1.95, lines: [
+    { t: '¿SABÍAS QUE', size: 62, color: '#fff', at: 0.35 },
+    { t: 'UN PEQUEÑO', size: 128, color: '#fff', at: 1.0 },
+    { t: 'GESTO', size: 190, color: GOLD, at: 1.22 },
+  ] },
+  { from: 1.95, to: 2.65, lines: [
+    { t: 'PUEDE', size: 120, color: '#fff', at: 1.95 },
+    { t: 'CAMBIAR', size: 176, color: GOLD, at: 2.1 },
+  ] },
+  { from: 2.65, to: 4.0, lines: [
+    { t: 'EL DÍA DE', size: 120, color: '#fff', at: 2.65 },
+    { t: 'UN NIÑO', size: 200, color: GOLD, at: 2.85 },
+  ] },
 ];
 const Hook: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const slot = 26;
-  const idx = clamp(Math.floor(frame / slot), 0, HOOK_WORDS.length - 1);
-  const f = frame - idx * slot;
-  const p = spring({ frame: f, fps, config: { damping: 9, stiffness: 300 } });
-  const flash = interpolate(f, [0, 5], [0.3, 0], { extrapolateRight: 'clamp' });
-  const out = interpolate(frame, [HOOK_FRAMES - 8, HOOK_FRAMES], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const w = HOOK_WORDS[idx];
+  const t = frame / fps;
+  const out = interpolate(frame, [HOOK_FRAMES - 6, HOOK_FRAMES], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  let ph = 0;
+  for (let i = 0; i < HOOK_PHRASES.length; i++) if (t >= HOOK_PHRASES[i].from) ph = i;
+  const phrase = HOOK_PHRASES[ph];
+  const bg = interpolate(frame, [0, 10], [0, 1], { extrapolateRight: 'clamp' });
+  const heartAt = sec(3.15);
+  const hp = spring({ frame: frame - heartAt, fps, config: { damping: 9, stiffness: 140 } });
   return (
     <AbsoluteFill style={{ opacity: out }}>
-      <AbsoluteFill style={{ background: 'rgba(8,8,20,.45)' }} />
-      <div style={{ position: 'absolute', left: 40, right: 40, top: 700, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 170, lineHeight: 1, color: w.c, textShadow: '0 12px 40px rgba(0,0,0,.7)', transform: `scale(${1.5 - 0.5 * p}) rotate(${(1 - p) * -4}deg)`, letterSpacing: -4 }}>
-        {w.t}
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, rgba(8,8,20,.12) 0%, rgba(8,8,20,.6) 100%)`, opacity: bg }} />
+      <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 38%, rgba(255,194,58,.28) 0%, rgba(255,194,58,0) 55%)', opacity: bg }} />
+      <div style={{ position: 'absolute', left: 30, right: 30, top: 520, textAlign: 'center', fontFamily: FONT, fontWeight: 900, lineHeight: 1, perspective: 1200 }}>
+        {phrase.lines.map((ln, i) => {
+          const f = frame - sec(ln.at);
+          const p = spring({ frame: f, fps, config: { damping: 11, stiffness: 240 } });
+          const bar = interpolate(f, [4, 18], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
+          const gold = ln.color === GOLD;
+          return (
+            <div key={`${ph}-${i}`} style={{ position: 'relative', display: 'inline-block', width: '100%', marginBottom: 6, opacity: f >= 0 ? 1 : 0, transform: `translateY(${(1 - p) * 70}px) scale(${1.35 - 0.35 * p}) rotateX(${(1 - p) * 55}deg)`, transformOrigin: '50% 100%' }}>
+              <span style={{ position: 'relative', display: 'inline-block', fontSize: ln.size, color: ln.color, letterSpacing: ln.size > 100 ? -4 : 6, textShadow: '0 10px 40px rgba(0,0,0,.65)' }}>
+                {gold && <span style={{ position: 'absolute', left: -14, right: -14, bottom: 6, height: ln.size * 0.2, background: 'rgba(227,17,47,.85)', borderRadius: 8, transform: `scaleX(${bar})`, transformOrigin: 'left center', zIndex: -1 }} />}
+                {ln.t}
+              </span>
+            </div>
+          );
+        })}
       </div>
-      <AbsoluteFill style={{ background: '#fff', opacity: flash }} />
+      {frame >= heartAt - 2 && (
+        <>
+          <div style={{ position: 'absolute', left: 0, right: 0, top: 120, height: 460 }}>
+            <ThreeCanvas width={W} height={460} camera={{ fov: 40, position: [0, 0, 10] }} style={{ position: 'absolute', inset: 0 }}>
+              <ambientLight intensity={1.1} />
+              <directionalLight position={[3, 5, 6]} intensity={2.4} />
+              <pointLight position={[-3, -2, 4]} intensity={18} color="#ffd9a0" />
+              <Heart3D scale={1.5 * hp} position={[0, 0, 0]} rot={[0, (frame - heartAt) * 0.06, 0]} />
+            </ThreeCanvas>
+          </div>
+          {Array.from({ length: 36 }).map((_, i) => {
+            const age = (frame - heartAt) / fps;
+            if (age < 0 || age > 1.1) return null;
+            const ang = (i / 36) * Math.PI * 2 + (i % 3) * 0.3;
+            const sp = 380 + ((i * 53) % 340);
+            const x = W / 2 + Math.cos(ang) * sp * age;
+            const y = 350 + Math.sin(ang) * sp * age * 0.8 + 380 * age * age;
+            const cols = [GOLD, '#fff', RED, '#ff7a8a'];
+            return <div key={i} style={{ position: 'absolute', left: x, top: y, width: 16, height: 26, background: cols[i % 4], opacity: Math.max(0, 1 - age / 1.1), transform: `rotate(${age * (240 + i * 20)}deg)` }} />;
+          })}
+        </>
+      )}
     </AbsoluteFill>
   );
 };
@@ -135,7 +183,7 @@ const Karaoke: React.FC = () => {
   const t = frame / fps;
   let k = -1;
   for (let i = 0; i < LINES.length; i++) if (t >= VO[i] - 0.05 && t < VO[i] + DURS[i] + 0.3) k = i;
-  if (k < 0) return null;
+  if (k < 0 || k === 0) return null;
   const words = LINES[k].split(' ');
   const total = words.reduce((a, w) => a + w.length + 1, 0);
   let acc = 0;
@@ -311,7 +359,7 @@ const SceneView: React.FC<{ sc: Scene; idx: number }> = ({ sc, idx }) => {
       {sc.card && sc.card.kind === 'flow' && <FlowCard card={sc.card} />}
       {sc.card && sc.card.kind === 'steps' && <StepsCard card={sc.card} />}
       {sc.card && !sc.card.kind && <ExplainerCard card={sc.card} sceneStart={0} />}
-      <div style={{ position: 'absolute', left: 70, right: 70, top: 1000, opacity: frame >= off ? titleOut : 0 }}>
+      <div style={{ position: 'absolute', left: 70, right: 70, top: 1000, opacity: idx === 0 ? 0 : titleOut }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
           <div style={{ height: 6, width: 130 * kickP, background: GOLD, borderRadius: 6 }} />
           <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 40, letterSpacing: 5, textTransform: 'uppercase', color: GOLD, opacity: kickP, transform: `translateX(${(1 - kickP) * -60}px)`, textShadow: '0 3px 12px rgba(0,0,0,.6)' }}>
