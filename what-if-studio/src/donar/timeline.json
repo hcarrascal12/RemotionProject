@@ -1,0 +1,389 @@
+{
+  "fps": 30,
+  "bpm": 108,
+  "duration": 76.83,
+  "vo": [
+    0.35,
+    4.935,
+    11.616,
+    18.591,
+    25.686,
+    31.408,
+    39.246,
+    46.281,
+    53.551,
+    58.823,
+    64.148,
+    71.167
+  ],
+  "durs": [
+    4.285,
+    6.381,
+    6.425,
+    6.795,
+    5.572,
+    7.438,
+    6.635,
+    6.87,
+    4.722,
+    4.924,
+    6.72,
+    3.466
+  ],
+  "lines": [
+    "Campaña Navidad que Transforma, de la Fundación Transformando Mi Realidad.",
+    "Llevemos alegría, amor y esperanza a los niños de Villa Caracas y otras tres comunidades vulnerables de Malambo.",
+    "Con tu aporte entregamos un detalle especial, un desayuno y un mensaje de amor. Esto es lo que necesitamos.",
+    "Uno: juguetes y ropa, nuevos o en buen estado. También libros, cuentos, colores y rompecabezas.",
+    "Dos: el desayuno. Pan tajado, jamón, queso, mantequilla y frutas.",
+    "Y para beber: jugos naturales, en cajita o en botella, y agua. Con vasos, platos y servilletas desechables.",
+    "Tres: una sesión de peinados. Ligas de cabello, gel, crema de peinar, peinillas y cepillos.",
+    "Cuatro: arreglarles las uñas. Cortaúñas, limas, crema de cuerpo, brillitos de uñas y stickers.",
+    "Y cinco: peluqueros o personas que quieran regalar un corte de cabello a los niños.",
+    "Tu donación, por pequeña que parezca, hace una gran diferencia en la vida de un niño.",
+    "Escríbenos al WhatsApp tres uno nueve, tres dos cinco, ocho siete ocho cero, y cuéntanos con qué deseas apoyar.",
+    "Juntos hagamos de esta una Navidad inolvidable."
+  ],
+  "scenes": [
+    {
+      "kind": "title",
+      "from": 0,
+      "to": 4.635,
+      "photo": "f2.jpg",
+      "t_camp": 0.35,
+      "t_nav": 0.763,
+      "t_fund": 2.5
+    },
+    {
+      "kind": "where",
+      "from": 4.635,
+      "to": 11.316,
+      "photo": "f16.jpg",
+      "t_lleve": 4.935,
+      "t_aleg": 5.398,
+      "t_villa": 7.734,
+      "t_otras": 8.645,
+      "t_malambo": 10.639
+    },
+    {
+      "kind": "how",
+      "from": 11.316,
+      "to": 18.291,
+      "photo": "f3.jpg",
+      "t_head": 11.616,
+      "t_det": 13.067,
+      "t_des": 14.328,
+      "t_men": 15.169,
+      "t_esto": 16.37
+    },
+    {
+      "kind": "kit",
+      "n": 1,
+      "from": 18.291,
+      "to": 25.386,
+      "color": "#e3112f",
+      "dark": "#9b0b22",
+      "photo": "f9.jpg",
+      "pos": "50% 55%",
+      "title": "Juguetes y ropa",
+      "sub": "Nuevos o en buen estado",
+      "step": "Regalos",
+      "items": [
+        [
+          "🧸",
+          "Juguetes",
+          "nuevos o en buen estado",
+          18.899
+        ],
+        [
+          "👕",
+          "Ropa",
+          "nueva o en buen estado",
+          19.685
+        ],
+        [
+          "📚",
+          "Libros y cuentos",
+          "",
+          22.475
+        ],
+        [
+          "🧩",
+          "Colores y rompecabezas",
+          "",
+          23.691
+        ]
+      ],
+      "cols": 1,
+      "rowH": 116,
+      "span": []
+    },
+    {
+      "kind": "kit",
+      "n": 2,
+      "from": 25.386,
+      "to": 38.946,
+      "color": "#1d8a55",
+      "dark": "#0f5c37",
+      "photo": "f14.jpg",
+      "pos": "50% 40%",
+      "title": "El desayuno",
+      "sub": "Para los niños",
+      "step": "Desayuno",
+      "items": [
+        [
+          "🍞",
+          "Pan tajado",
+          "",
+          27.179
+        ],
+        [
+          "🥓",
+          "Jamón",
+          "",
+          28.208
+        ],
+        [
+          "🧀",
+          "Queso",
+          "",
+          28.808
+        ],
+        [
+          "🧈",
+          "Mantequilla",
+          "",
+          29.408
+        ],
+        [
+          "🍎",
+          "Frutas",
+          "",
+          30.608,
+          "manzana, banano, uvas, fresa, melón, piña"
+        ],
+        [
+          "🥤",
+          "Bebidas",
+          "jugos naturales, en cajita o botella, y agua",
+          32.331
+        ],
+        [
+          "🍴",
+          "Desechables",
+          "vasos, platos y servilletas",
+          36.016
+        ]
+      ],
+      "cols": 2,
+      "rowH": 104,
+      "span": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "kind": "kit",
+      "n": 3,
+      "from": 38.946,
+      "to": 45.981,
+      "color": "#d6336c",
+      "dark": "#9c1f4d",
+      "photo": "f18.jpg",
+      "pos": "50% 35%",
+      "title": "Sesión de peinados",
+      "sub": "Para las niñas",
+      "step": "Peinados",
+      "items": [
+        [
+          "🎀",
+          "Ligas de cabello",
+          "",
+          41.383
+        ],
+        [
+          "💧",
+          "Gel",
+          "",
+          42.696
+        ],
+        [
+          "🧴",
+          "Crema de peinar",
+          "",
+          43.061
+        ],
+        [
+          "🪮",
+          "Peinillas",
+          "",
+          44.3
+        ],
+        [
+          "🖌️",
+          "Cepillos",
+          "",
+          45.175
+        ]
+      ],
+      "cols": 2,
+      "rowH": 128,
+      "span": [
+        4
+      ]
+    },
+    {
+      "kind": "kit",
+      "n": 4,
+      "from": 45.981,
+      "to": 53.251,
+      "color": "#7c3aed",
+      "dark": "#4b22a0",
+      "photo": "f23.jpg",
+      "pos": "50% 40%",
+      "title": "Uñas con brillo",
+      "sub": "Para las niñas",
+      "step": "Uñas",
+      "items": [
+        [
+          "✂️",
+          "Cortaúñas",
+          "",
+          48.424
+        ],
+        [
+          "💅",
+          "Limas",
+          "",
+          49.228
+        ],
+        [
+          "🧴",
+          "Crema de cuerpo",
+          "",
+          49.739
+        ],
+        [
+          "✨",
+          "Brillitos de uñas",
+          "",
+          50.982
+        ],
+        [
+          "⭐",
+          "Stickers",
+          "",
+          52.443
+        ]
+      ],
+      "cols": 2,
+      "rowH": 128,
+      "span": [
+        4
+      ]
+    },
+    {
+      "kind": "kit",
+      "n": 5,
+      "from": 53.251,
+      "to": 58.523,
+      "color": "#f59e0b",
+      "dark": "#a8650a",
+      "photo": "f24.jpg",
+      "pos": "50% 30%",
+      "title": "Cortes de cabello",
+      "sub": "Tu talento también ayuda",
+      "step": "Cortes",
+      "items": [
+        [
+          "💇",
+          "Peluqueros",
+          "que regalen un corte",
+          54.013
+        ],
+        [
+          "🙋",
+          "Personas",
+          "que quieran regalar un corte a los niños",
+          54.753
+        ]
+      ],
+      "cols": 1,
+      "rowH": 150,
+      "span": []
+    },
+    {
+      "kind": "sum",
+      "from": 58.523,
+      "to": 63.848,
+      "t_don": 58.823,
+      "t_peq": 59.526,
+      "t_gran": 61.496,
+      "t_vida": 62.423
+    },
+    {
+      "kind": "cta",
+      "from": 63.848,
+      "to": 76.83,
+      "photo": "f15.jpg",
+      "t_wa": 64.946,
+      "t_num": 65.49,
+      "t_cuenta": 68.88,
+      "t_juntos": 71.167
+    }
+  ],
+  "pops": [
+    18.899,
+    19.685,
+    22.475,
+    23.691,
+    27.179,
+    28.208,
+    28.808,
+    29.408,
+    30.608,
+    32.331,
+    36.016,
+    41.383,
+    42.696,
+    43.061,
+    44.3,
+    45.175,
+    48.424,
+    49.228,
+    49.739,
+    50.982,
+    52.443,
+    54.013,
+    54.753
+  ],
+  "whooshes": [
+    4.484999999999999,
+    11.166,
+    18.141000000000002,
+    25.236,
+    38.796,
+    45.831,
+    53.101,
+    58.373000000000005,
+    63.698
+  ],
+  "flashes": [
+    38.946,
+    45.981,
+    53.251
+  ],
+  "impacts": [
+    18.291,
+    38.946,
+    63.848
+  ],
+  "riser": [
+    [
+      16.691,
+      18.291
+    ]
+  ],
+  "contentEnd": 63.848
+}
