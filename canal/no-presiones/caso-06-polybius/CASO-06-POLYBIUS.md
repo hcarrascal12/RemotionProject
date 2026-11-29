@@ -15,6 +15,21 @@ Duración objetivo: 40 s (v4; el borrador de 50 s «iba muy rápido», así que 
 ```
 [serious] Hay gente que jura haber jugado un videojuego de 1981… pero nadie ha encontrado una sola máquina. [pause] Se llamaba Polybius. Decían que enfermaba a los niños, en Portland. [pause] Las revistas de la época no lo mencionan. Ni un archivo del juego. De su empresa, ni rastro. [pause] La primera página es de coinop.org. En 2003 seguía pidiendo: «necesitamos información». [pause] Pero había piezas reales. En 1981, dos jugadores se sintieron mal el mismo día, en la misma sala. Diez días después, allanaron salas por apuestas ilegales. [pause] Inverse concluyó que se inventó casi seguro para promocionar esa web. [pause] ¿Fuente de la época? ¿Existe el objeto? ¿Quién lo contó primero? [pause] ¿Lo conocías… o te lo creíste?
 ```
+### Guion v11 para ElevenLabs (29-nov-2026): v10 con el objeto nombrado, el puente explícito y más prudencia en el veredicto
+Cambios frente al v10: «la máquina arcade Polibius» (el espectador sabe qué es desde el segundo 2); «casi seguro se inventó» (el matiz de Inverse en la voz, sin «todo apunta»); se quitó «Y esto sí pasó / Lo que sí existió» y se unieron los tres hechos en un bloque; se añadió el puente «De ahí, probablemente, nació la leyenda» (Dunning, Skeptoid: la leyenda creció a partir de estos hechos; es su interpretación, por eso «probablemente»).
+```
+[mysterious] Todos te cuentan que la máquina arcade Polibius volvía locos a los niños en Pórtland.
+[serious] Pero casi seguro se inventó para promocionar una web de arcades.
+[dramatic] Aunque lo que sí pasó en mil novecientos ochenta y uno explica de dónde salió.
+[serious] Nadie ha encontrado una sola máquina: ni revistas, ni archivos, ni rastro de su empresa.
+[dramatic] Dos jugadores se sintieron mal el mismo día, en la misma sala. Diez días después, allanaron arcades por apuestas ilegales. Poco antes, el FBI ya había fotografiado sus pantallas de récords… como los «hombres de negro» de la leyenda.
+[serious] De ahí, probablemente, nació la leyenda.
+[curious] Cero máquinas encontradas. ¿Tú ya lo conocías… o te lo habías creído?
+```
+- ~112 palabras, ~41–42 s tras recortar silencios.
+- Opcional (+4 s, pasa a ~45 s): una pregunta retórica a mitad, «¿Y si la máquina nunca existió, pero las redadas sí?», después de «…rastro de su empresa».
+- NO usar: «teoría de un salón de arcade» (la hipótesis es una web, coinop.org) ni «en sus archivos había fotos» (Skeptoid dice que agentes del FBI fotografiaban las iniciales de las pantallas de récords en las salas, no que hubiera archivos).
+
 ### Guion v10 para ElevenLabs (29-nov-2026): gancho nuevo con el veredicto al principio
 Cambios frente al v8: el veredicto («se inventó para promocionar una web de arcades») va en los primeros 8 s; la fuente (Inverse) va en pantalla (sello «INVENTADA · INVERSE») y en la descripción, no en la voz; la promesa dice que lo que pasó en 1981 «explica de dónde salió todo» (no «es más raro que la leyenda», que exagera); se quita la repetición de «sí pasó»/«1981»; se quita «exactamente» (el FBI y los «hombres de negro» se comparan, no se identifican). El frame 0 (cabinete con «0 MÁQUINAS ENCONTRADAS») no cambia, para conservar el bucle.
 ```
