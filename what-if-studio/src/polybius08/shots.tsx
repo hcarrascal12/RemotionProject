@@ -12,7 +12,7 @@
 import React from 'react';
 import { AbsoluteFill, Img, OffthreadVideo, staticFile, useCurrentFrame } from 'remotion';
 import { COL, HEAD, MONO, W, ci, rnd, shake } from './theme';
-import { Headline, Scribble, Tag, enter } from './kit';
+import { Headline, Scribble, Stage, Tag, enter } from './kit';
 
 const CABINET = 'polybius08/cabinete-DocAtRS-CC-BY-SA-3.0.jpg'; // 446x1002
 const ASTEROIDS = 'polybius08/asteroids-Joho345-CC-BY-4.0.jpg'; // 1280x1707, cabinete real y ACTUAL de Asteroids
@@ -300,12 +300,36 @@ export const CeroShot: React.FC<{ len: number }> = ({ len }) => (
 );
 
 /** Clip a pantalla completa con un rótulo rojo arriba (plano de apoyo a una frase de la voz). */
-export const ClipTag: React.FC<{ len: number; file: string; tag: string; startFrom?: number; pos?: string; z0?: number; z1?: number; size?: number; dim?: number }> = ({ len, file, tag, startFrom = 0, pos = '50% 50%', z0 = 1.1, z1 = 1.3, size = 34, dim = 0.4 }) => (
-  <AbsoluteFill>
-    <Clip file={file} len={len} startFrom={startFrom} pos={pos} z0={z0} z1={z1} dim={dim} />
-    <Tag text={tag} at={4} y={330} center size={size} red />
-  </AbsoluteFill>
-);
+/** Etiqueta de expediente: papel de la identidad del canal (tarjeta con cinta y número de caso) con profundidad 3D. */
+export const ExpLabel: React.FC<{ text: string; at?: number; y?: number }> = ({ text, at = 4, y = 330 }) => {
+  const f = useCurrentFrame();
+  const k = enter(f, at, 230, 13);
+  if (k <= 0.001) return null;
+  const size = text.length > 26 ? 30 : 38;
+  return (
+    <div style={{ position: 'absolute', left: 0, right: 0, top: y, display: 'flex', justifyContent: 'center', transform: `translateZ(${60 + (1 - k) * 300}px) rotate(${-1.6 + (1 - k) * 6}deg) scale(${0.85 + 0.15 * k})`, opacity: Math.min(1, k * 2), perspective: 900 }}>
+      <div style={{ position: 'relative', background: COL.card, padding: '16px 34px 14px', maxWidth: 900, boxShadow: '0 16px 34px rgba(30,20,10,0.4), inset 0 0 0 1px rgba(0,0,0,0.06)', textAlign: 'center' }}>
+        <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 18, letterSpacing: 4, color: COL.red }}>CASO Nº 06 · EXPEDIENTE</div>
+        <div style={{ fontFamily: HEAD, fontWeight: 900, fontSize: size, lineHeight: 1.05, color: COL.ink, marginTop: 6, letterSpacing: '-0.01em' }}>{text}</div>
+        <div style={{ position: 'absolute', left: -26, top: -14, width: 110, height: 34, background: 'repeating-linear-gradient(90deg, rgba(227,38,47,0.85) 0px, rgba(227,38,47,0.85) 16px, rgba(255,255,255,0.9) 16px, rgba(255,255,255,0.9) 32px)', transform: 'rotate(-24deg)', boxShadow: '0 2px 5px rgba(0,0,0,0.18)' }} />
+        <div style={{ position: 'absolute', right: -26, bottom: -14, width: 110, height: 34, background: 'repeating-linear-gradient(90deg, rgba(227,38,47,0.85) 0px, rgba(227,38,47,0.85) 16px, rgba(255,255,255,0.9) 16px, rgba(255,255,255,0.9) 32px)', transform: 'rotate(-24deg)', boxShadow: '0 2px 5px rgba(0,0,0,0.18)' }} />
+      </div>
+    </div>
+  );
+};
+
+/** Plano híbrido (50 % ganadores / 50 % identidad): medio a pantalla completa que deriva en 3D + etiqueta de expediente. */
+export const ClipTag: React.FC<{ len: number; file: string; tag: string; startFrom?: number; pos?: string; z0?: number; z1?: number; size?: number; dim?: number }> = ({ len, file, tag, startFrom = 0, pos = '50% 50%', z0 = 1.2, z1 = 1.35, dim = 0.4 }) => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill>
+      <Stage rx={1.6 * Math.sin(f / 38)} ry={2.8 * Math.cos(f / 52)} dolly={-60 + 40 * ci(f, 0, len, 0, 1)}>
+        <Clip file={file} len={len} startFrom={startFrom} pos={pos} z0={z0} z1={z1} dim={dim} />
+      </Stage>
+      <ExpLabel text={tag} />
+    </AbsoluteFill>
+  );
+};
 
 /** «Lo que se inventó fue la máquina»: sello rojo sobre el cabinete encendiéndose. */
 export const InventadaShot: React.FC<{ len: number }> = ({ len }) => (
