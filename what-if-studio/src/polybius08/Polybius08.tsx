@@ -19,14 +19,14 @@ const T = timeline.shots;
 const ORDER: [keyof typeof T, (len: number) => React.ReactNode][] = [
   // 1 · gancho: «Todos te cuentan que la máquina arcade Polybius volvía locos a los niños…» (el cabinete con el «0» del frame 0)
   ['hook', () => <HookShot />],
-  ['legend', (l) => <ClipTag len={l} file={CLIPS.sala} tag="LA LEYENDA: VOLVÍA LOCOS A LOS NIÑOS" startFrom={0} />],
+  ['legend', (l) => <ClipTag len={l} file={CLIPS.sala} tag="LA LEYENDA: VOLVÍA LOCOS A LOS NIÑOS" startFrom={0} card />],
   // 2 · el veredicto: «Pero casi seguro la máquina se inventó para promocionar una web de arcades»
   ['quote', (l) => <QuoteClip len={l} />],
   ['web', (l) => <CaptureFull len={l} cx={70} cy={18} ring={{ rx: 250, ry: 70, at: 12 }} z0={1.3} z1={1.6} />],
   // 3 · la promesa: «Aunque lo que sí pasó en 1981 explica de dónde salió»
   ['aunque', (l) => <ClipTag len={l} file={CLIPS.calle} tag="PORTLAND · OREGÓN" startFrom={0} pos="65% 70%" z0={1.2} z1={1.35} />],
   ['year', (l) => <YearShot len={l} />],
-  ['origen', (l) => <ClipTag len={l} file={CLIPS.crt} tag="DE AQUÍ SALIÓ LA LEYENDA" startFrom={60} pos="55% 50%" z0={1.2} z1={1.4} />],
+  ['origen', (l) => <ClipTag len={l} file={CLIPS.crt} tag="DE AQUÍ SALIÓ LA LEYENDA" startFrom={60} pos="55% 50%" z0={1.2} z1={1.4} card />],
   // 4 · las pruebas que faltan: «Nadie ha encontrado una sola máquina: ni revistas, ni archivos, ni rastro de su empresa»
   ['nadie', (l) => <ClipTag len={l} file={CLIPS.fila} tag="NI UNA SOLA MÁQUINA ENCONTRADA" startFrom={0} pos="50% 70%" z0={1.3} z1={1.5} />],
   ['magazines', (l) => <MagazinesShot len={l} />],
@@ -40,7 +40,7 @@ const ORDER: [keyof typeof T, (len: number) => React.ReactNode][] = [
   ['records', (l) => <ClipTag len={l} file={CLIPS.crt} tag="INICIALES DE LOS RÉCORDS · SKEPTOID" startFrom={30} pos="45% 50%" z0={1.2} z1={1.4} />],
   ['fbiB', (l) => <FbiShot len={l} part="b" />],
   // 6 · el puente: «De ahí sacó la leyenda su parte real. Lo que se inventó fue la máquina.»
-  ['parte', (l) => <ClipTag len={l} file={CLIPS.calle} tag="LA PARTE REAL" startFrom={30} pos="65% 70%" z0={1.2} z1={1.35} />],
+  ['parte', (l) => <ClipTag len={l} file={CLIPS.calle} tag="LA PARTE REAL" startFrom={30} pos="65% 70%" z0={1.2} z1={1.35} card />],
   ['inventada', (l) => <InventadaShot len={l} />],
   // 7 · «Cero máquinas encontradas»: vuelve el sello del gancho sobre el cabinete encendiéndose
   ['cero', (l) => <CeroShot len={l} />],

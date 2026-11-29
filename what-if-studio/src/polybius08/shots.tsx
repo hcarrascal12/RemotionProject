@@ -12,7 +12,7 @@
 import React from 'react';
 import { AbsoluteFill, Img, OffthreadVideo, staticFile, useCurrentFrame } from 'remotion';
 import { COL, HEAD, MONO, W, ci, rnd, shake } from './theme';
-import { Headline, Scribble, Stage, Tag, enter } from './kit';
+import { Headline, PaperBG, Scribble, Stage, Tag, enter } from './kit';
 
 const CABINET = 'polybius08/cabinete-DocAtRS-CC-BY-SA-3.0.jpg'; // 446x1002
 const ASTEROIDS = 'polybius08/asteroids-Joho345-CC-BY-4.0.jpg'; // 1280x1707, cabinete real y ACTUAL de Asteroids
@@ -324,15 +324,41 @@ export const ExpLabel: React.FC<{ text: string; at?: number; y?: number }> = ({ 
   );
 };
 
-/** Plano híbrido (50 % ganadores / 50 % identidad): medio a pantalla completa que deriva en 3D + etiqueta de expediente. */
-export const ClipTag: React.FC<{ len: number; file: string; tag: string; startFrom?: number; pos?: string; z0?: number; z1?: number; size?: number; dim?: number }> = ({ len, file, tag, startFrom = 0, pos = '50% 50%', z0 = 1.2, z1 = 1.35, dim = 0.4 }) => {
+/** Polaroid de la identidad (Momo/Gato): tablero de papel, tarjeta con cinta y titular en cinta Dymo; el medio va dentro. */
+export const PlateClip: React.FC<{ len: number; file: string; tag: string; startFrom?: number; pos?: string; z0?: number; z1?: number }> = ({ len, file, tag, startFrom = 0, pos = '50% 50%', z0 = 1.1, z1 = 1.25 }) => {
+  const f = useCurrentFrame();
+  const k = enter(f, 3, 240, 14);
+  const kb = ci(f, 0, len, z0, z1, (x) => x);
+  return (
+    <AbsoluteFill>
+      <PaperBG />
+      <Stage rx={2 * Math.sin(f / 40)} ry={3 * Math.cos(f / 50)} dolly={-80 + 60 * ci(f, 0, len, 0, 1)}>
+        <div style={{ position: 'absolute', left: W / 2 - 380, top: 540, width: 760, height: 780, background: COL.card, padding: 22, boxSizing: 'border-box', boxShadow: '0 30px 60px rgba(30,20,10,0.4), inset 0 0 0 1px rgba(0,0,0,0.06)', transform: `translateZ(40px) rotate(${-2 + (1 - k) * 8}deg) scale(${0.85 + 0.15 * k})`, opacity: Math.min(1, k * 2) }}>
+          <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', background: '#000' }}>
+            <div style={{ position: 'absolute', inset: 0, transform: `scale(${kb})` }}>
+              <OffthreadVideo src={staticFile(CLIP(file))} muted startFrom={startFrom} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, filter: 'contrast(1.08) saturate(0.95)' }} />
+            </div>
+          </div>
+          <div style={{ position: 'absolute', left: -34, top: -16, width: 170, height: 46, background: 'repeating-linear-gradient(90deg, rgba(227,38,47,0.88) 0px, rgba(227,38,47,0.88) 18px, rgba(255,255,255,0.92) 18px, rgba(255,255,255,0.92) 36px)', transform: 'rotate(-28deg)', boxShadow: '0 2px 6px rgba(0,0,0,0.15)' }} />
+          <div style={{ position: 'absolute', right: -34, top: -16, width: 170, height: 46, background: 'repeating-linear-gradient(90deg, rgba(227,38,47,0.88) 0px, rgba(227,38,47,0.88) 18px, rgba(255,255,255,0.92) 18px, rgba(255,255,255,0.92) 36px)', transform: 'rotate(26deg)', boxShadow: '0 2px 6px rgba(0,0,0,0.15)' }} />
+        </div>
+      </Stage>
+      <Headline text={tag} at={3} y={300} size={tag.length > 26 ? 72 : 92} stagger={4} />
+      <Tag text="RECREACIÓN · IMAGEN GENERADA CON IA" at={-6} y={1400} center size={20} />
+    </AbsoluteFill>
+  );
+};
+
+/** Plano híbrido: la mitad con identidad (polaroid sobre papel, Dymo) y la mitad con medio a pantalla completa (ganadores). */
+export const ClipTag: React.FC<{ len: number; file: string; tag: string; startFrom?: number; pos?: string; z0?: number; z1?: number; card?: boolean }> = ({ len, file, tag, startFrom = 0, pos = '50% 50%', z0 = 1.2, z1 = 1.35, card = false }) => {
+  if (card) return <PlateClip len={len} file={file} tag={tag} startFrom={startFrom} pos={pos} z0={z0} z1={z1} />;
   const f = useCurrentFrame();
   return (
     <AbsoluteFill>
       <Stage rx={1.6 * Math.sin(f / 38)} ry={2.8 * Math.cos(f / 52)} dolly={-60 + 40 * ci(f, 0, len, 0, 1)}>
-        <Clip file={file} len={len} startFrom={startFrom} pos={pos} z0={z0} z1={z1} dim={dim} />
+        <Clip file={file} len={len} startFrom={startFrom} pos={pos} z0={z0} z1={z1} dim={0.4} />
       </Stage>
-      <ExpLabel text={tag} />
+      <Headline text={tag} at={3} y={300} size={tag.length > 26 ? 76 : 92} stagger={4} />
     </AbsoluteFill>
   );
 };
