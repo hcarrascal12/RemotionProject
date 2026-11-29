@@ -116,11 +116,15 @@ const Glitch: React.FC<{ t: number; n?: number; amp?: number }> = ({ t, n = 5, a
 /* GANCHO / CIERRE: el cabinete con el contador de máquinas en 0         */
 /* HookView(t=0) es el último frame: el loop vuelve a esta imagen.        */
 /* ================================================================== */
-export const HookView: React.FC<{ t: number; len?: number }> = ({ t, len = 70 }) => {
+export const HookView: React.FC<{ t: number; len?: number; titles?: boolean }> = ({ t, len = 70, titles = true }) => {
+  // Identidad del Caso Nº 05 (Momo): vibración desde el frame 0, titular en cinta Dymo que entra en los primeros
+  // frames y un golpe de cámara con destello blanco. El cierre (titles=false) no lleva titular ni golpe.
   const g = t < 10 ? 1.3 : t < 24 ? 0.6 : 0.22;
-  const vib = { x: t < 24 ? (t % 2 ? 1 : -1) * 4 : 0, y: 0 };
+  const vib = titles ? { x: (t % 2 ? 1 : -1) * 6, y: 0 } : { x: 0, y: 0 };
   const s = shake(t, 40, 14, 8);
-  const push = 1 + 0.13 * ci(t, 0, len, 0, 1); // en el cierre (cuenta atrás) la cámara se aleja despacio hasta el encuadre del frame 0
+  const hit = titles ? Math.exp(-t / 4.5) : 0;
+  const push = 1 + 0.1 * ci(t, 0, len, 0, 1) + 0.3 * hit;
+  const flash = titles && t >= 1 && t < 7 ? 0.9 * (1 - (t - 1) / 6) : 0;
   const flick = 0.92 + 0.08 * Math.sin(t * 1.7);
   return (
     <AbsoluteFill style={{ background: '#070908', transform: `translate(${s.x + vib.x}px, ${s.y + vib.y}px)` }}>
@@ -131,7 +135,9 @@ export const HookView: React.FC<{ t: number; len?: number }> = ({ t, len = 70 })
       <AbsoluteFill style={{ background: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 2px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 5px)' }} />
       <AbsoluteFill style={{ background: 'radial-gradient(ellipse 90% 80% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.75) 100%)' }} />
       <Glitch t={t} n={Math.round(3 + 4 * g)} amp={g} />
-      <BigNum text="0" y={440} at={-8} size={300} sub="MÁQUINAS ENCONTRADAS" />
+      {flash > 0 ? <AbsoluteFill style={{ background: '#fff', opacity: flash, pointerEvents: 'none' }} /> : null}
+      <BigNum text="0" y={700} at={-8} size={240} sub="MÁQUINAS ENCONTRADAS" />
+      {titles ? <Headline text="VOLVÍA LOCOS|A LOS *NIÑOS*" at={4} y={300} size={112} stagger={6} /> : null}
       <Tag text="MAQUETA · NO ES UNA MÁQUINA ORIGINAL" at={-6} y={236} center size={22} red />
       <Tag text="FOTO: DOCATRS (ROGUE SYNAPSE) · CC BY-SA 3.0" at={-6} y={1400} center size={20} />
     </AbsoluteFill>
@@ -141,7 +147,7 @@ export const HookShot: React.FC = () => <HookView t={useCurrentFrame()} />;
 /** Cierre: cuenta atrás hacia t=0 para que el último frame sea idéntico al frame 0. */
 export const LoopShot: React.FC<{ len: number }> = ({ len }) => {
   const f = useCurrentFrame();
-  return <HookView t={Math.max(0, len - 1 - f)} />;
+  return <HookView t={Math.max(0, len - 1 - f)} titles={false} />;
 };
 
 /* ================================================================== */
