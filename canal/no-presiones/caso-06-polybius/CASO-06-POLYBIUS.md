@@ -15,6 +15,20 @@ Duración objetivo: 40 s (v4; el borrador de 50 s «iba muy rápido», así que 
 ```
 [serious] Hay gente que jura haber jugado un videojuego de 1981… pero nadie ha encontrado una sola máquina. [pause] Se llamaba Polybius. Decían que enfermaba a los niños, en Portland. [pause] Las revistas de la época no lo mencionan. Ni un archivo del juego. De su empresa, ni rastro. [pause] La primera página es de coinop.org. En 2003 seguía pidiendo: «necesitamos información». [pause] Pero había piezas reales. En 1981, dos jugadores se sintieron mal el mismo día, en la misma sala. Diez días después, allanaron salas por apuestas ilegales. [pause] Inverse concluyó que se inventó casi seguro para promocionar esa web. [pause] ¿Fuente de la época? ¿Existe el objeto? ¿Quién lo contó primero? [pause] ¿Lo conocías… o te lo creíste?
 ```
+### Guion v10 para ElevenLabs (29-nov-2026): gancho nuevo con el veredicto al principio
+Cambios frente al v8: el veredicto («se inventó para promocionar una web de arcades») va en los primeros 8 s; la fuente (Inverse) va en pantalla (sello «INVENTADA · INVERSE») y en la descripción, no en la voz; la promesa dice que lo que pasó en 1981 «explica de dónde salió todo» (no «es más raro que la leyenda», que exagera); se quita la repetición de «sí pasó»/«1981»; se quita «exactamente» (el FBI y los «hombres de negro» se comparan, no se identifican). El frame 0 (cabinete con «0 MÁQUINAS ENCONTRADAS») no cambia, para conservar el bucle.
+```
+[mysterious] Todos te cuentan que Polibius volvía locos a los niños en Pórtland.
+[serious] Pero todo apunta a que se inventó para promocionar una web de arcades.
+[dramatic] Aunque lo que sí pasó en mil novecientos ochenta y uno explica de dónde salió todo.
+[serious] Nadie ha encontrado una sola máquina. Ni revistas, ni archivos, ni rastro de su empresa.
+[dramatic] Lo que sí existió fueron dos jugadores que se sintieron mal el mismo día, en la misma sala. Y diez días después, allanaron arcades por apuestas ilegales.
+[serious] Poco antes, el FBI ya había fotografiado sus pantallas de récords… como los «hombres de negro» de la leyenda.
+[curious] Cero máquinas encontradas. ¿Tú ya lo conocías… o te lo habías creído?
+```
+- Duración estimada: ~41–42 s de voz tras recortar silencios (~112 palabras).
+- Fuentes de cada afirmación: ver la tabla de verificación (Skeptoid #362, Inverse 2020, Wikipedia).
+
 ### Guion v8 (el montado): v7 con el tramo de coinop.org recortado (28-nov-2026)
 Sin regrabar: se quitó de la voz «en 2003 aún pedía: necesitamos información» (3,3 s) y la voz va a su velocidad natural. Duración 40,8 s.
 ```
