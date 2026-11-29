@@ -5,8 +5,8 @@ import { loadFont } from '@remotion/fonts';
 import TL from './timeline.json';
 import { Floaters3D, Heart3D, Star3D } from '../cei/Three3D';
 
-// Promo vertical 1080x1920, 60 s. Voz en off + subtítulos sincronizados + música + fotos con transiciones,
-// destellos, sacudidas en los golpes, partículas, números de escena, 3D y cierre animado.
+// Promo vertical 1080x1920, 60 s. Gancho de apertura, voz en off, subtítulos karaoke por bloques,
+// tarjetas explicativas entre escenas, transiciones, sacudidas, partículas, 3D y cierre.
 loadFont({ family: 'PromoInter', url: staticFile('fonts/Inter-Black.otf'), weight: '900' });
 const FONT = "'PromoInter', 'Noto Color Emoji', sans-serif";
 const FPS = 30;
@@ -15,34 +15,34 @@ const H = 1920;
 const GOLD = '#ffc23a';
 const RED = '#e3112f';
 const GREEN = '#1d8a55';
+const NAVY = '#123f63';
 const sec = (t: number) => Math.round(t * FPS);
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
-type Scene = { from: number; to: number; photo: string; pos: string; kick: string; title: string };
+type Card = { at: number; title: string; cols: number; items: string[][] };
+type Scene = { from: number; to: number; photo: string; pos: string; kick: string; title: string; card?: Card };
 const scenes = TL.scenes as Scene[];
 const montage = TL.montage as { from: number; to: number; photo: string }[];
 const LINES = TL.lines as string[];
 const DURS = TL.durs as number[];
 const VO = TL.vo as number[];
+const HOOK_FRAMES = 84;
 
 // ---------- fondo fotográfico con movimiento ----------
-const Photo: React.FC<{ src: string; pos: string; dur: number; dir?: number; push?: boolean; blurIn?: boolean }> = ({ src, pos, dur, dir = 1, push = true, blurIn = true }) => {
+const Photo: React.FC<{ src: string; pos: string; dur: number; dir?: number; push?: boolean; blurIn?: boolean; dim?: number }> = ({ src, pos, dur, dir = 1, push = true, blurIn = true, dim = 1 }) => {
   const frame = useCurrentFrame();
-  const z = push
-    ? interpolate(frame, [0, dur], [1.18, 1.02], { extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) })
-    : 1.05;
-  const x = interpolate(frame, [0, dur], [-18 * dir, 18 * dir], { extrapolateRight: 'clamp' });
+  const z = push ? interpolate(frame, [0, dur], [1.16, 1.02], { extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) }) : 1.05;
+  const x = interpolate(frame, [0, dur], [-16 * dir, 16 * dir], { extrapolateRight: 'clamp' });
   const bl = blurIn ? interpolate(frame, [0, 9], [16, 0], { extrapolateRight: 'clamp' }) : 0;
   return (
     <AbsoluteFill style={{ overflow: 'hidden', background: '#000' }}>
       <img src={staticFile(`promo/${src}`)} style={{ position: 'absolute', inset: -40, width: W + 80, height: H + 80, objectFit: 'cover', objectPosition: pos, transform: `translateX(${x}px) scale(${z})`, filter: `contrast(1.12) saturate(1.5) blur(${bl}px)` }} />
       <AbsoluteFill style={{ background: RED, mixBlendMode: 'color', opacity: 0.25 }} />
-      <AbsoluteFill style={{ background: 'linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 70%,rgba(0,0,0,.85) 100%)' }} />
+      <AbsoluteFill style={{ background: `linear-gradient(180deg,rgba(0,0,0,${0.35 * dim}) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 45%,rgba(0,0,0,${0.55 * dim}) 70%,rgba(0,0,0,${0.85 * dim}) 100%)` }} />
     </AbsoluteFill>
   );
 };
 
-// Destello diagonal que cruza la escena al entrar
 const LightSweep: React.FC<{ at: number }> = ({ at }) => {
   const frame = useCurrentFrame();
   const f = frame - at;
@@ -51,7 +51,6 @@ const LightSweep: React.FC<{ at: number }> = ({ at }) => {
   return <div style={{ position: 'absolute', top: -300, bottom: -300, left: x, width: 300, background: 'linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent)', transform: 'skewX(-16deg)', mixBlendMode: 'screen' }} />;
 };
 
-// Palabras que entran una a una con golpe de escala
 const Words: React.FC<{ text: string; from: number; size: number; hl?: number[]; color?: string; stagger?: number }> = ({ text, from, size, hl = [], color = '#fff', stagger = 4 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -72,8 +71,64 @@ const Words: React.FC<{ text: string; from: number; size: number; hl?: number[];
   );
 };
 
-// ---------- subtítulos sincronizados con la voz ----------
-const Subtitles: React.FC = () => {
+// ---------- gancho de apertura: golpes rápidos ----------
+const HOOK_WORDS: { t: string; c: string }[] = [
+  { t: 'NIÑOS', c: '#fff' },
+  { t: 'SONRISAS', c: GOLD },
+  { t: '¿SABÍAS?', c: '#fff' },
+];
+const Hook: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const slot = 26;
+  const idx = clamp(Math.floor(frame / slot), 0, HOOK_WORDS.length - 1);
+  const f = frame - idx * slot;
+  const p = spring({ frame: f, fps, config: { damping: 9, stiffness: 300 } });
+  const flash = interpolate(f, [0, 6], [0.55, 0], { extrapolateRight: 'clamp' });
+  const out = interpolate(frame, [HOOK_FRAMES - 8, HOOK_FRAMES], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const w = HOOK_WORDS[idx];
+  return (
+    <AbsoluteFill style={{ opacity: out }}>
+      <AbsoluteFill style={{ background: 'rgba(8,8,20,.45)' }} />
+      <div style={{ position: 'absolute', left: 40, right: 40, top: 700, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 170, lineHeight: 1, color: w.c, textShadow: '0 12px 40px rgba(0,0,0,.7)', transform: `scale(${1.5 - 0.5 * p}) rotate(${(1 - p) * -4}deg)`, letterSpacing: -4 }}>
+        {w.t}
+      </div>
+      <AbsoluteFill style={{ background: '#fff', opacity: flash }} />
+    </AbsoluteFill>
+  );
+};
+
+// ---------- tarjeta explicativa que sigue lo que dice la voz ----------
+const ExplainerCard: React.FC<{ card: Card; sceneStart: number }> = ({ card, sceneStart }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const at = sec(card.at);
+  const enter = spring({ frame: frame - at, fps, config: { damping: 14, stiffness: 160 } });
+  const exit = interpolate(frame, [sec(card.at) + 0, sec(card.at) + 1], [1, 1], { extrapolateRight: 'clamp' });
+  if (frame < at - 2) return null;
+  const rowW = card.cols === 2 ? 400 : 820;
+  return (
+    <div style={{ position: 'absolute', left: 80, right: 80, top: 360, opacity: exit, transform: `translateY(${(1 - enter) * 120}px) scale(${0.94 + 0.06 * enter})`, background: '#fff', borderRadius: 40, padding: '34px 38px 40px', boxShadow: '0 30px 70px rgba(0,0,0,.4)', fontFamily: FONT, color: NAVY, overflow: 'hidden' }}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 12, background: GOLD }} />
+      <div style={{ fontWeight: 900, fontSize: 60, letterSpacing: -1, marginTop: 8 }}>{card.title}</div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 28 }}>
+        {card.items.map(([ic, label], i) => {
+          const d = at + 8 + i * 9;
+          const p = spring({ frame: frame - d, fps, config: { damping: 12, stiffness: 200 } });
+          return (
+            <div key={i} style={{ width: rowW, display: 'flex', alignItems: 'center', gap: 18, background: '#fff6df', borderRadius: 26, padding: '16px 20px', opacity: frame >= d ? 1 : 0, transform: `translateX(${(1 - p) * (i % 2 ? 80 : -80)}px) scale(${0.9 + 0.1 * p})` }}>
+              <div style={{ width: 84, height: 84, borderRadius: 42, background: GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 44, flexShrink: 0 }}>{ic}</div>
+              <div style={{ fontWeight: 900, fontSize: card.cols === 2 ? 34 : 40, lineHeight: 1.1 }}>{label}</div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+// ---------- subtítulos karaoke por bloques de 4 palabras ----------
+const Karaoke: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -81,34 +136,54 @@ const Subtitles: React.FC = () => {
   for (let i = 0; i < LINES.length; i++) if (t >= VO[i] - 0.05 && t < VO[i] + DURS[i] + 0.3) k = i;
   if (k < 0) return null;
   const words = LINES[k].split(' ');
-  const p = clamp((t - VO[k]) / DURS[k], 0, 1);
-  const active = Math.min(words.length - 1, Math.floor(p * words.length));
-  const enter = spring({ frame: frame - sec(VO[k]), fps, config: { damping: 15, stiffness: 200 } });
+  const total = words.reduce((a, w) => a + w.length + 1, 0);
+  let acc = 0;
+  const starts = words.map((w) => {
+    const s = VO[k] + DURS[k] * (acc / total);
+    acc += w.length + 1;
+    return s;
+  });
+  // bloques de hasta 4 palabras
+  const chunks: { from: number; to: number }[] = [];
+  for (let i = 0; i < words.length; i += 4) chunks.push({ from: i, to: Math.min(words.length, i + 4) });
+  let c = chunks.length - 1;
+  for (let j = 0; j < chunks.length; j++) if (t >= starts[chunks[j].from] - 0.05) c = j;
+  const ch = chunks[c];
+  const chunkStartFrame = sec(starts[ch.from]);
+  const enter = spring({ frame: frame - chunkStartFrame, fps, config: { damping: 14, stiffness: 220 } });
   const out = interpolate(t, [VO[k] + DURS[k], VO[k] + DURS[k] + 0.3], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
-    <div style={{ position: 'absolute', left: 60, right: 60, top: 1400, display: 'flex', justifyContent: 'center', opacity: out }}>
-      <div style={{ background: 'rgba(8,8,20,.62)', borderRadius: 34, padding: '24px 34px', maxWidth: 960, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 46, lineHeight: 1.28, color: '#fff', transform: `translateY(${(1 - enter) * 50}px) scale(${0.92 + 0.08 * enter})`, opacity: enter, boxShadow: '0 14px 40px rgba(0,0,0,.35)' }}>
-        {words.map((w, i) => (
-          <span key={i} style={{ display: 'inline-block', marginRight: 12, color: i === active ? GOLD : '#fff', transform: i === active ? 'scale(1.12)' : 'scale(1)' }}>
-            {w}
-          </span>
-        ))}
+    <div style={{ position: 'absolute', left: 60, right: 60, top: 1380, display: 'flex', justifyContent: 'center', opacity: out }}>
+      <div style={{ background: 'rgba(8,8,20,.7)', borderRadius: 34, padding: '24px 36px', maxWidth: 960, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 60, lineHeight: 1.22, color: '#fff', transform: `scale(${0.9 + 0.1 * enter})`, opacity: enter, boxShadow: '0 14px 40px rgba(0,0,0,.35)' }}>
+        {words.slice(ch.from, ch.to).map((w, i) => {
+          const wi = ch.from + i;
+          const wf = sec(starts[wi]);
+          const spoken = frame >= wf;
+          const p = spring({ frame: frame - wf, fps, config: { damping: 12, stiffness: 260 } });
+          const active = spoken && (wi === words.length - 1 || frame < sec(starts[wi + 1] ?? starts[wi] + 0.4));
+          return (
+            <span key={wi} style={{ display: 'inline-block', marginRight: 22, color: spoken ? GOLD : '#fff', opacity: spoken ? 1 : 0.6, transform: active ? `scale(${1.04 + 0.05 * (1 - p)})` : 'scale(1)', textShadow: active ? '0 0 18px rgba(255,194,58,.9)' : 'none' }}>
+              {w}
+            </span>
+          );
+        })}
       </div>
     </div>
   );
 };
 
-// Partículas que suben todo el video
+// ---------- partículas ----------
 const Particles: React.FC = () => {
   const frame = useCurrentFrame();
   const items = Array.from({ length: 26 }, (_, i) => {
     const seed = (i * 7919) % 1000;
     const speed = 1.2 + (seed % 7) * 0.25;
     const y = H - ((frame * speed + seed * 3) % (H + 200)) + 100;
-    const x = (seed * 1.37) % W + Math.sin(frame / 25 + i) * 30;
+    const x = ((seed * 1.37) % W) + Math.sin(frame / 25 + i) * 30;
     const tw = 0.4 + 0.6 * Math.abs(Math.sin(frame / 14 + i));
     const size = 6 + (seed % 9);
-    return <div key={i} style={{ position: 'absolute', left: x, top: y, width: size, height: size, borderRadius: '50%', background: i % 3 === 0 ? GOLD : '#fff', opacity: 0.55 * tw, boxShadow: `0 0 ${size * 2}px ${i % 3 === 0 ? GOLD : '#fff'}` }} />;
+    const col = i % 3 === 0 ? GOLD : '#fff';
+    return <div key={i} style={{ position: 'absolute', left: x, top: y, width: size, height: size, borderRadius: '50%', background: col, opacity: 0.55 * tw, boxShadow: `0 0 ${size * 2}px ${col}` }} />;
   });
   return <AbsoluteFill style={{ pointerEvents: 'none' }}>{items}</AbsoluteFill>;
 };
@@ -134,17 +209,20 @@ const SceneView: React.FC<{ sc: Scene; idx: number }> = ({ sc, idx }) => {
   const { fps } = useVideoConfig();
   const dur = sec(sc.to) - sec(sc.from);
   const dir = idx % 2 ? -1 : 1;
+  const off = idx === 0 ? HOOK_FRAMES : 0; // el título espera al gancho
   const enter = spring({ frame, fps, config: { damping: 18, stiffness: 130 } });
-  const kickP = spring({ frame: frame - 2, fps, config: { damping: 14, stiffness: 160 } });
+  const kickP = spring({ frame: frame - off - 2, fps, config: { damping: 14, stiffness: 160 } });
   const floats = idx === 1 || idx === 4;
   const titleWords = sc.title.split(' ');
   const numIn = interpolate(frame, [0, 10], [0, 1], { extrapolateRight: 'clamp' });
+  const cardOn = sc.card ? sec(sc.card.at) : Infinity;
+  const titleOut = sc.card ? interpolate(frame, [cardOn, cardOn + 8], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 1;
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ transform: `translateX(${(1 - enter) * dir * 160}px)` }}>
-        <Photo src={sc.photo} pos={sc.pos} dur={dur} dir={dir} />
+        <Photo src={sc.photo} pos={sc.pos} dur={dur} dir={dir} dim={sc.card ? 1.25 : 1} />
       </AbsoluteFill>
-      <LightSweep at={0} />
+      <LightSweep at={off} />
       {floats && (
         <AbsoluteFill>
           <Floaters3D from={0} to={sc.to - sc.from} fps={fps} density={0.7} />
@@ -153,7 +231,8 @@ const SceneView: React.FC<{ sc: Scene; idx: number }> = ({ sc, idx }) => {
       <div style={{ position: 'absolute', right: 50, top: 560, fontFamily: FONT, fontWeight: 900, fontSize: 300, lineHeight: 1, color: 'transparent', WebkitTextStroke: '3px rgba(255,255,255,.45)', opacity: numIn * 0.9, transform: `translateX(${(1 - numIn) * 120}px)` }}>
         {String(idx + 1).padStart(2, '0')}
       </div>
-      <div style={{ position: 'absolute', left: 70, right: 70, top: 1000 }}>
+      {sc.card && <ExplainerCard card={sc.card} sceneStart={0} />}
+      <div style={{ position: 'absolute', left: 70, right: 70, top: 1000, opacity: frame >= off ? titleOut : 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
           <div style={{ height: 6, width: 130 * kickP, background: GOLD, borderRadius: 6 }} />
           <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 40, letterSpacing: 5, textTransform: 'uppercase', color: GOLD, opacity: kickP, transform: `translateX(${(1 - kickP) * -60}px)`, textShadow: '0 3px 12px rgba(0,0,0,.6)' }}>
@@ -161,7 +240,7 @@ const SceneView: React.FC<{ sc: Scene; idx: number }> = ({ sc, idx }) => {
           </div>
         </div>
         <div style={{ marginTop: 20 }}>
-          <Words text={sc.title} from={8} size={titleWords.length > 4 ? 84 : 100} hl={[titleWords.length - 1]} />
+          <Words text={sc.title} from={off + 8} size={titleWords.length > 4 ? 84 : 100} hl={[titleWords.length - 1]} />
         </div>
       </div>
     </AbsoluteFill>
@@ -178,7 +257,6 @@ const Flashes: React.FC = () => {
   return o > 0 ? <AbsoluteFill style={{ background: '#fff', opacity: o }} /> : null;
 };
 
-// Sacudida en cada golpe musical
 const shakeAt = (frame: number) => {
   let x = 0;
   let y = 0;
@@ -203,16 +281,16 @@ const MontageView: React.FC<{ photo: string; idx: number }> = ({ photo, idx }) =
   );
 };
 
+// Cierre: sin latidos. Entrada única con resortes y rayos suaves.
 const EndCard: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const p = (d: number) => spring({ frame: frame - d, fps, config: { damping: 12, stiffness: 150 } });
+  const p = (d: number) => spring({ frame: frame - d, fps, config: { damping: 14, stiffness: 150 } });
   const u = frame / FPS;
-  const pulse = 1 + 0.045 * Math.sin(u * 7);
   const rays = Array.from({ length: 16 }, (_, i) => i);
   return (
     <AbsoluteFill style={{ background: 'linear-gradient(170deg,#c8102e 0%,#7d0819 100%)', color: '#fff', fontFamily: FONT, overflow: 'hidden' }}>
-      <AbsoluteFill style={{ opacity: 0.15, transform: `rotate(${u * 14}deg) scale(1.6)` }}>
+      <AbsoluteFill style={{ opacity: 0.15, transform: `rotate(${u * 8}deg) scale(1.6)` }}>
         {rays.map((i) => (
           <div key={i} style={{ position: 'absolute', left: '50%', top: '40%', width: 2000, height: 220, marginLeft: -1000, marginTop: -110, background: 'linear-gradient(90deg,transparent,#fff 45%,transparent)', transform: `rotate(${(i / 16) * 360}deg)` }} />
         ))}
@@ -222,9 +300,9 @@ const EndCard: React.FC = () => {
           <ambientLight intensity={1.1} />
           <directionalLight position={[3, 5, 6]} intensity={2.4} />
           <pointLight position={[-3, -2, 4]} intensity={18} color="#ffd9a0" />
-          <Heart3D scale={2.1 * p(0)} position={[0, 0, 0]} rot={[Math.sin(u) * 0.12, u * 1.1, 0]} />
+          <Heart3D scale={2.1 * p(0)} position={[0, 0, 0]} rot={[Math.sin(u * 0.8) * 0.1, u * 0.7, 0]} />
           {Array.from({ length: 6 }).map((_, i) => {
-            const a = u * 1.1 + (i / 6) * Math.PI * 2;
+            const a = u * 0.9 + (i / 6) * Math.PI * 2;
             return <Star3D key={i} scale={0.32 * p(10)} position={[Math.cos(a) * 2.3, Math.sin(a) * 0.9, Math.sin(a) * 1.2]} rot={[u * 2 + i, u * 3, 0]} color="#ffd23f" />;
           })}
         </ThreeCanvas>
@@ -234,7 +312,7 @@ const EndCard: React.FC = () => {
         <div style={{ fontWeight: 700, fontSize: 46, marginTop: 34, lineHeight: 1.3, opacity: p(18), transform: `translateY(${(1 - p(18)) * 30}px)` }}>
           Tu aporte transforma la vida de niños, jóvenes y madres
         </div>
-        <div style={{ display: 'inline-block', marginTop: 50, background: GREEN, borderRadius: 999, padding: '26px 52px', fontWeight: 900, fontSize: 66, whiteSpace: 'nowrap', boxShadow: '0 16px 34px rgba(0,0,0,.35)', transform: `scale(${pulse * p(26)})` }}>
+        <div style={{ display: 'inline-block', marginTop: 50, background: GREEN, borderRadius: 999, padding: '26px 52px', fontWeight: 900, fontSize: 66, whiteSpace: 'nowrap', boxShadow: '0 16px 34px rgba(0,0,0,.35)', transform: `scale(${p(26)})`, opacity: p(26) }}>
           💬 319 325 8780
         </div>
         <div style={{ fontWeight: 900, fontSize: 40, marginTop: 56, color: '#ffe9a6', opacity: p(36), transform: `translateY(${(1 - p(36)) * 30}px)` }}>
@@ -262,6 +340,9 @@ export const Promo: React.FC = () => {
             <SceneView sc={sc} idx={i} />
           </Sequence>
         ))}
+        <Sequence from={0} durationInFrames={HOOK_FRAMES}>
+          <Hook />
+        </Sequence>
         {montage.map((m, i) => (
           <Sequence key={`m${i}`} from={sec(m.from)} durationInFrames={sec(m.to) - sec(m.from)}>
             <MontageView photo={m.photo} idx={i} />
@@ -270,7 +351,7 @@ export const Promo: React.FC = () => {
         <Particles />
         <Sequence from={0} durationInFrames={endFrom}>
           <Chrome until={endFrom} />
-          <Subtitles />
+          <Karaoke />
         </Sequence>
       </AbsoluteFill>
       <Sequence from={endFrom} durationInFrames={total - endFrom}>

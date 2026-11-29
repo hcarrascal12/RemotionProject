@@ -117,7 +117,22 @@
       "photo": "f9.jpg",
       "pos": "50% 50%",
       "kick": "Regalos",
-      "title": "Juguetes y ropa nueva"
+      "title": "Juguetes y ropa nueva",
+      "card": {
+        "at": 1.8,
+        "title": "Juguetes y ropa",
+        "cols": 1,
+        "items": [
+          [
+            "\ud83e\uddf8",
+            "Juguetes nuevos o en buen estado"
+          ],
+          [
+            "\ud83d\udc55",
+            "Ropa nueva o en buen estado"
+          ]
+        ]
+      }
     },
     {
       "from": 18.6,
@@ -125,7 +140,38 @@
       "photo": "f14.jpg",
       "pos": "50% 40%",
       "kick": "Desayunos",
-      "title": "Pan, jam\u00f3n, queso y bebidas"
+      "title": "Pan, jam\u00f3n, queso y bebidas",
+      "card": {
+        "at": 1.2,
+        "title": "Para su desayuno",
+        "cols": 2,
+        "items": [
+          [
+            "\ud83c\udf5e",
+            "Pan tajado"
+          ],
+          [
+            "\ud83e\udd53",
+            "Jam\u00f3n"
+          ],
+          [
+            "\ud83e\uddc0",
+            "Queso"
+          ],
+          [
+            "\ud83e\uddc8",
+            "Mantequilla"
+          ],
+          [
+            "\ud83c\udf4e",
+            "Frutas"
+          ],
+          [
+            "\ud83e\udd64",
+            "Bebidas"
+          ]
+        ]
+      }
     },
     {
       "from": 24.8,
@@ -133,7 +179,46 @@
       "photo": "f18.jpg",
       "pos": "50% 30%",
       "kick": "Sesi\u00f3n de peinados",
-      "title": "y de u\u00f1as para las ni\u00f1as"
+      "title": "y de u\u00f1as para las ni\u00f1as",
+      "card": {
+        "at": 1.0,
+        "title": "Para ellas",
+        "cols": 2,
+        "items": [
+          [
+            "\ud83c\udf80",
+            "Ligas de cabello"
+          ],
+          [
+            "\ud83d\udca7",
+            "Gel"
+          ],
+          [
+            "\ud83e\uddf4",
+            "Crema de peinar"
+          ],
+          [
+            "\ud83e\udeae",
+            "Peinillas"
+          ],
+          [
+            "\u2702\ufe0f",
+            "Corta\u00fa\u00f1as"
+          ],
+          [
+            "\ud83d\udc85",
+            "Limas"
+          ],
+          [
+            "\u2728",
+            "Brillitos"
+          ],
+          [
+            "\u2b50",
+            "Stickers"
+          ]
+        ]
+      }
     },
     {
       "from": 28.7,
@@ -141,7 +226,22 @@
       "photo": "f24.jpg",
       "pos": "50% 30%",
       "kick": "Dona tu cabello",
-      "title": "Un corte que transforma"
+      "title": "Un corte que transforma",
+      "card": {
+        "at": 2.4,
+        "title": "Cortes solidarios",
+        "cols": 1,
+        "items": [
+          [
+            "\ud83d\udc87",
+            "Peluqueros que regalen un corte"
+          ],
+          [
+            "\ud83d\ude4b",
+            "Personas que quieran ayudar"
+          ]
+        ]
+      }
     },
     {
       "from": 34.2,
