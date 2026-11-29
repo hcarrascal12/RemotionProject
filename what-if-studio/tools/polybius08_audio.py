@@ -55,14 +55,16 @@ CUES = [
     (0, sub_bass_impact(), 0.9), (0, static_burst(0.5), 0.35), (0, glitch_whoosh(), 0.5),
     (S['quote'], sub_bass_impact(), 0.55),  # «Pero casi seguro…»: la cita de Inverse
     (S['web'] + 12, marker(), 0.6),  # círculo rojo sobre coinop.org
-    (S['year'], static_burst(0.4), 0.4), (S['year'] + 2, stamp(), 0.5),  # la cinta «1981»
+    (S['year'] - 6, flip_roll(40), 0.5), (S['year'] + 36, stamp(), 0.45),  # el marcador de páginas gira hasta 1981
+    (S['aunque'], tick(), 0.4),  # la polaroid cae al tablero
     (S['origen'], crt_on(), 0.4),
     # revistas: el haz rojo tacha cada fila
-    *[(S['magazines'] + 9 + 12 * r, scratch(), 0.25) for r in range(4)],
+    *[(S['magazines'] + r, stamp(), 0.28) for r in range(1, 8)],  # las portadas caen y reciben el sello
     # terminales: tecleo + error en «0 resultados»
     (S['termA'] + 6, typing(14), 0.5), (S['termA'] + 20, error_buzz(), 0.35),
     (S['termB'] + 6, typing(18), 0.5), (S['termB'] + 24, error_buzz(), 0.35),
     (S['migrana'], static_burst(0.3), 0.25),
+    (S['records'] + 10, static_burst(0.25), 0.7), (S['records'] + 10, glitch_whoosh(), 0.5),  # flash de cámara: se fotografía la pantalla de récords
     (S['apuestas'] + 2, stamp(), 0.8), (S['apuestas'] + 4, counter_roll(28), 0.3),  # «+10 DÍAS»
     (S['fbiA'] + 12, tick(), 0.6), (S['fbiA'] + 22, tick(), 0.6), (S['fbiA'] + 34, tick(), 0.6),  # fotos de las pantallas
     (S['records'] + 4, tick(), 0.6),
