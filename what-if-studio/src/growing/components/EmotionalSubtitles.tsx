@@ -1,0 +1,70 @@
+import React from 'react';
+import { interpolate, Sequence, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { COLORS, FONT_SUB, sec } from '../theme';
+import { Subtitle, SUBTITLES } from '../data/subtitles';
+
+const renderText = (s: Subtitle) => {
+  const i = s.text.toLowerCase().indexOf(s.highlightWord.toLowerCase());
+  if (i < 0) return s.text;
+  const color = s.highlightColor === 'gold' ? COLORS.gold : COLORS.sky;
+  return (
+    <>
+      {s.text.slice(0, i)}
+      <span style={{ color }}>{s.text.slice(i, i + s.highlightWord.length)}</span>
+      {s.text.slice(i + s.highlightWord.length)}
+    </>
+  );
+};
+
+const Line: React.FC<{ s: Subtitle; dur: number }> = ({ s, dur }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const enter = spring({ frame, fps, config: { damping: 18, stiffness: 200 } });
+  const out = interpolate(frame, [dur - 6, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: 0,
+        right: 0,
+        bottom: 260, // Reels/TikTok safe zone
+        display: 'flex',
+        justifyContent: 'center',
+        opacity: Math.min(1, enter) * out,
+        transform: `translateY(${interpolate(enter, [0, 1], [26, 0])}px) scale(${interpolate(enter, [0, 1], [0.94, 1])})`,
+      }}
+    >
+      <div
+        style={{
+          maxWidth: '85%',
+          padding: '18px 34px',
+          borderRadius: 34,
+          background: 'rgba(20,40,75,0.45)',
+          fontFamily: FONT_SUB,
+          fontWeight: 700,
+          fontSize: 58,
+          lineHeight: 1.22,
+          textAlign: 'center',
+          color: COLORS.cream,
+          textShadow: '0 3px 14px rgba(0,0,0,0.45)',
+        }}
+      >
+        {renderText(s)}
+      </div>
+    </div>
+  );
+};
+
+export const EmotionalSubtitles: React.FC = () => (
+  <>
+    {SUBTITLES.map((s, i) => {
+      const from = sec(s.startSec);
+      const dur = sec(s.endSec) - from;
+      return (
+        <Sequence key={i} from={from} durationInFrames={dur} layout="none">
+          <Line s={s} dur={dur} />
+        </Sequence>
+      );
+    })}
+  </>
+);

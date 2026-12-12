@@ -22,6 +22,8 @@ import { Fallo03Cover } from './fallo03/Cover';
 import { Fallo02Cover } from './fallo02/Cover';
 import { KidsStill } from './kids/KidsStill';
 import { Kids, KIDS } from './kids/Kids';
+import { GrowingWithPurposeVideo } from './growing/GrowingWithPurposeVideo';
+import { FPS as GWP_FPS, HEIGHT as GWP_H, TOTAL_FRAMES as GWP_FRAMES, WIDTH as GWP_W } from './growing/theme';
 
 // Every episode gets two compositions: <Id> (the film) and <Id>Board (one frame per shot, at its key frame, for the
 // storyboard). Cast renders the cast sheet.
@@ -37,6 +39,7 @@ export const Root: React.FC = () => {
           <Composition id={`${e.id}Board`} component={e.Board} durationInFrames={Math.max(1, e.shotCount)} {...common} />
         </React.Fragment>
       ))}
+      <Composition id="GrowingWithPurposeReel" component={GrowingWithPurposeVideo} durationInFrames={GWP_FRAMES} fps={GWP_FPS} width={GWP_W} height={GWP_H} defaultProps={{ enableBgMusic: false }} />
       <Composition id="Cast" component={CastSheet} durationInFrames={1} {...common} />
       {/* Vertical short with its own size and frame rate, outside the studio's 16:9 episodes. */}
       <Composition
