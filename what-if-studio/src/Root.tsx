@@ -39,7 +39,7 @@ export const Root: React.FC = () => {
           <Composition id={`${e.id}Board`} component={e.Board} durationInFrames={Math.max(1, e.shotCount)} {...common} />
         </React.Fragment>
       ))}
-      <Composition id="GrowingWithPurposeReel" component={GrowingWithPurposeVideo} durationInFrames={GWP_FRAMES} fps={GWP_FPS} width={GWP_W} height={GWP_H} defaultProps={{ enableBgMusic: false }} />
+      <Composition id="GrowingWithPurposeReel" component={GrowingWithPurposeVideo} durationInFrames={GWP_FRAMES} fps={GWP_FPS} width={GWP_W} height={GWP_H} defaultProps={{ enableBgMusic: true }} />
       <Composition id="Cast" component={CastSheet} durationInFrames={1} {...common} />
       {/* Vertical short with its own size and frame rate, outside the studio's 16:9 episodes. */}
       <Composition
