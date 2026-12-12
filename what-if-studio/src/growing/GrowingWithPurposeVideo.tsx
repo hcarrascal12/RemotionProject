@@ -17,9 +17,9 @@ const Vignettes: React.FC = () => (
 
 export const GrowingWithPurposeVideo: React.FC<GrowingProps> = ({ enableBgMusic }) => {
   const OUTRO_FROM = sec(OUTRO_START_SEC);
-  // Ducking: 0.12 under the voices, 0.35 in the outro, fade out over the last second.
+  // Ducking: 0.12 under the voices, 0.5 in the outro, fade out over the last second.
   const musicVolume = (f: number) =>
-    interpolate(f, [0, 30, OUTRO_FROM - 15, OUTRO_FROM + 15, TOTAL_FRAMES - 30, TOTAL_FRAMES], [0, 0.12, 0.12, 0.35, 0.35, 0], {
+    interpolate(f, [0, 30, OUTRO_FROM - 15, OUTRO_FROM + 15, TOTAL_FRAMES - 30, TOTAL_FRAMES], [0, 0.12, 0.12, 0.5, 0.5, 0], {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
     });
