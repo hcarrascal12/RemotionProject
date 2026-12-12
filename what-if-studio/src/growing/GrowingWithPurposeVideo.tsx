@@ -1,7 +1,7 @@
 import React from 'react';
-import { AbsoluteFill, Audio, interpolate, OffthreadVideo, Sequence, staticFile } from 'remotion';
+import { AbsoluteFill, Audio, interpolate, useCurrentFrame, OffthreadVideo, Sequence, staticFile } from 'remotion';
 import { EmotionalSubtitles } from './components/EmotionalSubtitles';
-import { HookOverlay } from './components/HookOverlay';
+import { HookOverlay, HOOK_END_SEC } from './components/HookOverlay';
 import { InstitutionalOutro } from './components/InstitutionalOutro';
 import { ProgramBadge } from './components/ProgramBadge';
 import { COLORS, OUTRO_START_SEC, sec, TOTAL_FRAMES, VIDEO_FRAMES } from './theme';
@@ -16,6 +16,10 @@ const Vignettes: React.FC = () => (
 );
 
 export const GrowingWithPurposeVideo: React.FC<GrowingProps> = ({ enableBgMusic }) => {
+  const frame = useCurrentFrame();
+  // slow cinematic push-in that "breathes" every ~8 s; stays >= 1.03 so edges never show
+  const zoom = 1.045 + 0.03 * Math.sin(frame / 38);
+  const progress = Math.min(1, frame / VIDEO_FRAMES);
   const OUTRO_FROM = sec(OUTRO_START_SEC);
   // Ducking: 0.12 under the voices, 0.5 in the outro, fade out over the last second.
   const musicVolume = (f: number) =>
@@ -33,10 +37,11 @@ export const GrowingWithPurposeVideo: React.FC<GrowingProps> = ({ enableBgMusic 
             src={staticFile('video_1.mp4')}
             endAt={VIDEO_FRAMES}
             volume={(f) => interpolate(f, [VIDEO_FRAMES - 15, VIDEO_FRAMES], [1, 0], { extrapolateLeft: 'clamp' })}
-            style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.04) saturate(1.08) brightness(1.02)' }}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${zoom})`, filter: 'contrast(1.04) saturate(1.08) brightness(1.02)' }}
           />
           <Vignettes />
-          <Sequence from={0} durationInFrames={sec(4.0)} layout="none">
+          <div style={{ position: 'absolute', top: 0, left: 0, height: 8, width: `${progress * 100}%`, background: COLORS.sky, boxShadow: `0 0 14px ${COLORS.sky}` }} />
+          <Sequence from={0} durationInFrames={sec(HOOK_END_SEC)} layout="none">
             <HookOverlay />
           </Sequence>
           <ProgramBadge />

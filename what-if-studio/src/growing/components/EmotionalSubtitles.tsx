@@ -2,15 +2,16 @@ import React from 'react';
 import { interpolate, Sequence, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { COLORS, FONT_SUB, sec } from '../theme';
 import { Subtitle, SUBTITLES } from '../data/subtitles';
+import { Hearts } from './Hearts';
 
-const renderText = (s: Subtitle) => {
+const renderText = (s: Subtitle, pop: number) => {
   const i = s.text.toLowerCase().indexOf(s.highlightWord.toLowerCase());
   if (i < 0) return s.text;
   const color = s.highlightColor === 'gold' ? COLORS.gold : COLORS.sky;
   return (
     <>
       {s.text.slice(0, i)}
-      <span style={{ color }}>{s.text.slice(i, i + s.highlightWord.length)}</span>
+      <span style={{ color, display: 'inline-block', transform: `scale(${pop})`, textShadow: `0 0 26px ${color}99, 0 3px 14px rgba(0,0,0,0.45)` }}>{s.text.slice(i, i + s.highlightWord.length)}</span>
       {s.text.slice(i + s.highlightWord.length)}
     </>
   );
@@ -20,6 +21,8 @@ const Line: React.FC<{ s: Subtitle; dur: number }> = ({ s, dur }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const enter = spring({ frame, fps, config: { damping: 18, stiffness: 200 } });
+  const popS = spring({ frame: frame - 10, fps, config: { damping: 7, stiffness: 220 } });
+  const pop = 1 + 0.16 * Math.sin(Math.min(1, popS) * Math.PI) + 0.02 * Math.sin(frame * 0.2);
   const out = interpolate(frame, [dur - 6, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
     <div
@@ -49,7 +52,7 @@ const Line: React.FC<{ s: Subtitle; dur: number }> = ({ s, dur }) => {
           textShadow: '0 3px 14px rgba(0,0,0,0.45)',
         }}
       >
-        {renderText(s)}
+        {renderText(s, pop)}
       </div>
     </div>
   );
@@ -62,6 +65,7 @@ export const EmotionalSubtitles: React.FC = () => (
       const dur = sec(s.endSec) - from;
       return (
         <Sequence key={i} from={from} durationInFrames={dur} layout="none">
+          {s.highlightColor === 'gold' ? <Hearts dur={dur} /> : null}
           <Line s={s} dur={dur} />
         </Sequence>
       );

@@ -31,7 +31,7 @@ export const ProgramBadge: React.FC = () => {
   const fadeOut = interpolate(frame, [END - 15, END], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   // call indicator appears at 4 s
-  const callIn = spring({ frame: frame - sec(4.0), fps, config: { damping: 200 } });
+  const callIn = spring({ frame: frame - sec(4.8), fps, config: { damping: 200 } });
   const bars = [0, 1, 2, 3].map((i) => 8 + 22 * Math.abs(Math.sin(frame * 0.32 + i * 1.7)));
 
   return (
@@ -39,12 +39,12 @@ export const ProgramBadge: React.FC = () => {
       <div
         style={{
           position: 'absolute',
-          top: 34,
-          left: 36,
+          top: 6,
+          left: 12,
           display: 'flex',
           alignItems: 'center',
           gap: 12,
-          padding: '16px 28px 16px 20px',
+          padding: '20px 30px 20px 24px',
           borderRadius: 999,
           background: 'rgba(255,255,255,0.85)',
           backdropFilter: 'blur(12px)',
@@ -62,8 +62,8 @@ export const ProgramBadge: React.FC = () => {
       <div
         style={{
           position: 'absolute',
-          top: 124,
-          left: 36,
+          top: 100,
+          left: 12,
           display: 'flex',
           alignItems: 'center',
           gap: 12,
