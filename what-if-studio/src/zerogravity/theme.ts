@@ -20,13 +20,13 @@ export const WHITE_BARS = [
 // (seconds), speech = [start, end] of the spoken part once placed (used to duck the music).
 export const VOICE_SEGMENTS = [
   { src: [0, 7.36], at: 0, speech: [0.6, 6.4] },
-  { src: [7.36, 14.45], at: 7.36, speech: [8.3, 14.0] },
-  { src: [14.45, 23.1], at: 14.15, speech: [14.9, 22.3] },
-  { src: [23.1, 29.1], at: 22.16, speech: [22.7, 27.8] },
-  { src: [29.1, 34.4], at: 28.88, speech: [29.2, 33.8] },
-  { src: [34.4, 43.0], at: 35.25, speech: [35.6, 43.2] },
-  { src: [43.0, 47.57], at: 43.88, speech: [44.5, 47.8] },
-  { src: [47.57, 50.7], at: 48.76, speech: [49.4, 51.5] },
-  { src: [50.7, 53.55], at: 57.54, speech: [57.9, 60.2] },
-  { src: [53.55, 56.5], at: 60.21, speech: [60.5, 62.8] },
+  { src: [7.36, 13.825], at: 7.36, speech: [8.3, 13.4] }, // "íbamos" removed from the recording
+  { src: [13.825, 22.475], at: 14.15, speech: [14.9, 22.3] },
+  { src: [22.475, 28.475], at: 22.16, speech: [22.7, 27.8] },
+  { src: [28.475, 33.775], at: 28.88, speech: [29.2, 33.8] },
+  { src: [33.775, 42.375], at: 35.25, speech: [35.6, 43.2] },
+  { src: [42.375, 46.945], at: 43.88, speech: [44.5, 47.8] },
+  { src: [46.945, 50.075], at: 48.76, speech: [49.4, 51.5] },
+  { src: [50.075, 52.925], at: 57.54, speech: [57.9, 60.2] },
+  { src: [52.925, 55.875], at: 60.21, speech: [60.5, 62.8] },
 ] as const;

@@ -3,8 +3,8 @@ import { Subtitle } from '../../growing/data/subtitles';
 // Captions follow the voice-over (zerogravity-voz.mp3). Times in seconds of the final film. Edit freely.
 export const ZG_SUBTITLES: Subtitle[] = [
   { startSec: 5.2, endSec: 8.1, text: 'Para vivir un día inolvidable 🚌', highlightWord: 'inolvidable', highlightColor: 'sky' },
-  { startSec: 8.3, endSec: 10.9, text: 'Hoy íbamos a cumplir un sueño', highlightWord: 'un sueño', highlightColor: 'gold' },
-  { startSec: 11.0, endSec: 14.3, text: 'Cada moneda de su alcancía los trajo hasta aquí', highlightWord: 'los trajo hasta aquí', highlightColor: 'gold' },
+  { startSec: 8.3, endSec: 9.6, text: 'Hoy a cumplir un sueño', highlightWord: 'un sueño', highlightColor: 'gold' },
+  { startSec: 9.8, endSec: 13.7, text: 'Cada moneda de su alcancía los trajo hasta aquí', highlightWord: 'los trajo hasta aquí', highlightColor: 'gold' },
   { startSec: 14.9, endSec: 16.9, text: 'Una feria de emprendimiento', highlightWord: 'emprendimiento', highlightColor: 'sky' },
   { startSec: 17.0, endSec: 22.4, text: 'Y muchas personas generosas se sumaron para hacerlo posible', highlightWord: 'hacerlo posible', highlightColor: 'gold' },
   { startSec: 22.7, endSec: 27.9, text: 'Y llegó el momento: ¡saltaron hasta quedar sin aliento!', highlightWord: 'saltaron', highlightColor: 'sky' },
