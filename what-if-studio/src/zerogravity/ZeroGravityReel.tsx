@@ -10,7 +10,7 @@ import { VOICE_SEGMENTS, WHITE_BARS, ZG_FPS, ZG_HOOK_END_SEC, ZG_OUTRO_START_SEC
 
 const s2f = (s: number) => Math.round(s * ZG_FPS);
 const K = 1.5; // source 720x1280 -> 1080x1920
-const VIDEO = staticFile('zerogravity.mp4');
+const VIDEO = staticFile('zerogravity-smooth.mp4');
 const grade = 'contrast(1.04) saturate(1.1) brightness(1.02)';
 
 const Vignettes: React.FC = () => (
