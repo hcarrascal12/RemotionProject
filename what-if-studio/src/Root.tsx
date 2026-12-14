@@ -22,6 +22,8 @@ import { Fallo03Cover } from './fallo03/Cover';
 import { Fallo02Cover } from './fallo02/Cover';
 import { KidsStill } from './kids/KidsStill';
 import { Kids, KIDS } from './kids/Kids';
+import { ZeroGravityReel } from './zerogravity/ZeroGravityReel';
+import { ZG_FPS, ZG_TOTAL_FRAMES } from './zerogravity/theme';
 import { GrowingWithPurposeVideo } from './growing/GrowingWithPurposeVideo';
 import { FPS as GWP_FPS, HEIGHT as GWP_H, TOTAL_FRAMES as GWP_FRAMES, WIDTH as GWP_W } from './growing/theme';
 
@@ -40,6 +42,7 @@ export const Root: React.FC = () => {
         </React.Fragment>
       ))}
       <Composition id="GrowingWithPurposeReel" component={GrowingWithPurposeVideo} durationInFrames={GWP_FRAMES} fps={GWP_FPS} width={GWP_W} height={GWP_H} defaultProps={{ enableBgMusic: true }} />
+      <Composition id="ZeroGravityReel" component={ZeroGravityReel} durationInFrames={ZG_TOTAL_FRAMES} fps={ZG_FPS} width={1080} height={1920} defaultProps={{ enableBgMusic: true }} />
       <Composition id="Cast" component={CastSheet} durationInFrames={1} {...common} />
       {/* Vertical short with its own size and frame rate, outside the studio's 16:9 episodes. */}
       <Composition

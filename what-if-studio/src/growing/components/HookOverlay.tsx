@@ -5,7 +5,7 @@ import { COLORS, FONT_SUB, FONT_TITLE, sec } from '../theme';
 export const HOOK_END_SEC = 4.8;
 
 // Words pop in one by one (kinetic text). `gold` words are tinted.
-const Kinetic: React.FC<{ text: string; start: number; size: number; gold?: string; font?: string; weight?: number }> = ({
+export const Kinetic: React.FC<{ text: string; start: number; size: number; gold?: string; font?: string; weight?: number }> = ({
   text,
   start,
   size,

@@ -58,9 +58,9 @@ const Line: React.FC<{ s: Subtitle; dur: number }> = ({ s, dur }) => {
   );
 };
 
-export const EmotionalSubtitles: React.FC = () => (
+export const EmotionalSubtitles: React.FC<{ items?: Subtitle[] }> = ({ items = SUBTITLES }) => (
   <>
-    {SUBTITLES.map((s, i) => {
+    {items.map((s, i) => {
       const from = sec(s.startSec);
       const dur = sec(s.endSec) - from;
       return (
