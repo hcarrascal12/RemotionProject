@@ -8,7 +8,7 @@ const BASE: Subtitle[] = [
   { startSec: 0.0, endSec: 2.3, text: '¿Qué te haría feliz en esta Navidad?', highlightWord: 'feliz', highlightColor: 'gold' },
   { startSec: 4.4, endSec: 8.9, text: 'Que viniera mi mamá, que está lejos', highlightWord: 'mi mamá', highlightColor: 'gold' },
   { startSec: 9.1, endSec: 12.5, text: 'Allá está con mi hermanita y mi padrastro', highlightWord: 'hermanita', highlightColor: 'sky' },
-  { startSec: 13.2, endSec: 15.5, text: 'Son tristes, pero se aguanta', highlightWord: 'se aguanta', highlightColor: 'sky' },
+  { startSec: 13.2, endSec: 15.5, text: 'Son tristezas, pero se aguanta', highlightWord: 'se aguanta', highlightColor: 'sky' },
   { startSec: 17.0, endSec: 21.2, text: 'Estoy feliz así, porque ella me sigue llamando', highlightWord: 'me sigue llamando', highlightColor: 'gold' },
   { startSec: 24.4, endSec: 28.5, text: 'Me gusta el fútbol, así que un balón', highlightWord: 'un balón', highlightColor: 'gold' },
   { startSec: 37.3, endSec: 44.7, text: 'Unos carritos de juguete, y que su familia sea bendecida por Dios', highlightWord: 'bendecida por Dios', highlightColor: 'gold' },
