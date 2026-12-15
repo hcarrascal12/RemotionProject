@@ -17,7 +17,7 @@ const renderText = (s: Subtitle, pop: number) => {
   );
 };
 
-const Line: React.FC<{ s: Subtitle; dur: number }> = ({ s, dur }) => {
+const Line: React.FC<{ s: Subtitle; dur: number; bottom: number; size: number }> = ({ s, dur, bottom, size }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const enter = spring({ frame, fps, config: { damping: 18, stiffness: 200 } });
@@ -30,7 +30,7 @@ const Line: React.FC<{ s: Subtitle; dur: number }> = ({ s, dur }) => {
         position: 'absolute',
         left: 0,
         right: 0,
-        bottom: 260, // Reels/TikTok safe zone
+        bottom,
         display: 'flex',
         justifyContent: 'center',
         opacity: Math.min(1, enter) * out,
@@ -45,7 +45,7 @@ const Line: React.FC<{ s: Subtitle; dur: number }> = ({ s, dur }) => {
           background: 'rgba(20,40,75,0.45)',
           fontFamily: FONT_SUB,
           fontWeight: 700,
-          fontSize: 58,
+          fontSize: size,
           lineHeight: 1.22,
           textAlign: 'center',
           color: COLORS.cream,
@@ -58,7 +58,7 @@ const Line: React.FC<{ s: Subtitle; dur: number }> = ({ s, dur }) => {
   );
 };
 
-export const EmotionalSubtitles: React.FC<{ items?: Subtitle[] }> = ({ items = SUBTITLES }) => (
+export const EmotionalSubtitles: React.FC<{ items?: Subtitle[]; bottom?: number; size?: number }> = ({ items = SUBTITLES, bottom = 260, size = 58 }) => (
   <>
     {items.map((s, i) => {
       const from = sec(s.startSec);
@@ -66,7 +66,7 @@ export const EmotionalSubtitles: React.FC<{ items?: Subtitle[] }> = ({ items = S
       return (
         <Sequence key={i} from={from} durationInFrames={dur} layout="none">
           {s.highlightColor === 'gold' ? <Hearts dur={dur} /> : null}
-          <Line s={s} dur={dur} />
+          <Line s={s} dur={dur} bottom={bottom} size={size} />
         </Sequence>
       );
     })}
