@@ -4,9 +4,9 @@ import { COLORS, FONT_SUB, FONT_TITLE } from '../growing/theme';
 import { Kinetic } from '../growing/components/HookOverlay';
 import { EmotionalSubtitles } from '../growing/components/EmotionalSubtitles';
 import { NAV_SUBTITLES } from './data/subtitles';
-import { NAV_HOOK_END_SEC, NAV_OUTRO_SEC, NAV_TOTAL_FRAMES, NAV_VIDEO_FRAMES, NAV_VIDEO_SEC, s2f } from './theme';
+import { NAV_OVERLAY_FROM, NAV_HOOK_END_SEC, NAV_OUTRO_SEC, NAV_TOTAL_FRAMES, NAV_VIDEO_FRAMES, NAV_VIDEO_SEC, s2f } from './theme';
 
-const VIDEO = staticFile('navidad.mp4');
+const VIDEO = staticFile('navidad-v2.mp4');
 const grade = 'contrast(1.05) saturate(1.1) brightness(1.02)';
 
 // Hook 0 - 4.2 s: curiosity gap over the first question of the video.
@@ -142,8 +142,8 @@ export const NavidadReel: React.FC = () => {
           </Sequence>
           <Badge />
           {/* from 88 s the source shows its own \"Comunícate con nosotros\" box at the bottom: captions move up */}
-          <EmotionalSubtitles items={NAV_SUBTITLES.filter((c) => c.startSec < 88)} bottom={300} size={54} />
-          <EmotionalSubtitles items={NAV_SUBTITLES.filter((c) => c.startSec >= 88)} bottom={880} size={54} />
+          <EmotionalSubtitles items={NAV_SUBTITLES.filter((c) => c.startSec < NAV_OVERLAY_FROM)} bottom={300} size={54} />
+          <EmotionalSubtitles items={NAV_SUBTITLES.filter((c) => c.startSec >= NAV_OVERLAY_FROM)} bottom={880} size={54} />
         </AbsoluteFill>
       </Sequence>
 
@@ -151,7 +151,7 @@ export const NavidadReel: React.FC = () => {
         <Outro />
       </Sequence>
 
-      <Audio src={staticFile('navidad-voz.mp3')} volume={1} />
+      <Audio src={staticFile('navidad-voz-v2.mp3')} volume={1} />
       <Audio src={staticFile('music-emotional.mp3')} loop volume={musicVolume} />
     </AbsoluteFill>
   );

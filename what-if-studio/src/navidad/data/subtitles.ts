@@ -1,9 +1,10 @@
 import { Subtitle } from '../../growing/data/subtitles';
+import { NAV_INSERT_AT, NAV_INSERT_SEC } from '../theme';
 
 // Captions transcribed with Whisper (medium) from the original recording, then corrected by hand where the
 // audio was unclear. Times are seconds in the final film (the video starts at 0).
 // Lines marked "unclear" are best reading of the audio: check them before publishing.
-export const NAV_SUBTITLES: Subtitle[] = [
+const BASE: Subtitle[] = [
   { startSec: 0.0, endSec: 2.3, text: '¿Qué te haría feliz en esta Navidad?', highlightWord: 'feliz', highlightColor: 'gold' },
   { startSec: 4.4, endSec: 8.9, text: 'Que viniera mi mamá, que está lejos', highlightWord: 'mi mamá', highlightColor: 'gold' },
   { startSec: 9.1, endSec: 12.5, text: 'Allá está con mi hermanita y mi padrastro', highlightWord: 'hermanita', highlightColor: 'sky' },
@@ -22,4 +23,12 @@ export const NAV_SUBTITLES: Subtitle[] = [
   { startSec: 91.0, endSec: 94.6, text: '¿Cómo puedes apoyarnos? Dona ropa en buen estado', highlightWord: 'Dona ropa', highlightColor: 'gold' },
   { startSec: 94.8, endSec: 99.0, text: 'O juguetes, o un aporte para celebraciones, transporte y desayunos', highlightWord: 'un aporte', highlightColor: 'gold' },
   { startSec: 100.0, endSec: 102.6, text: 'Y también puedes unirte como voluntario', highlightWord: 'voluntario', highlightColor: 'sky' },
+];
+
+// Times above are from the original 103.6 s cut. Everything at or after NAV_INSERT_AT moves by the inserted clip.
+const shift = (t: number) => (t >= NAV_INSERT_AT ? Math.round((t + NAV_INSERT_SEC) * 100) / 100 : t);
+
+export const NAV_SUBTITLES: Subtitle[] = [
+  ...BASE.map((c) => ({ ...c, startSec: shift(c.startSec), endSec: shift(c.endSec) })),
+  { startSec: NAV_INSERT_AT + 0.2, endSec: NAV_INSERT_AT + NAV_INSERT_SEC, text: 'Que me regales una bicicleta', highlightWord: 'una bicicleta', highlightColor: 'gold' },
 ];

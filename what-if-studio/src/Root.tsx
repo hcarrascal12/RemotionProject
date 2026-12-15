@@ -23,6 +23,7 @@ import { Fallo02Cover } from './fallo02/Cover';
 import { KidsStill } from './kids/KidsStill';
 import { Kids, KIDS } from './kids/Kids';
 import { NavidadReel } from './navidad/NavidadReel';
+import { NAV_TOTAL_FRAMES } from './navidad/theme';
 import { ZeroGravityReel } from './zerogravity/ZeroGravityReel';
 import { ZG_FPS, ZG_TOTAL_FRAMES } from './zerogravity/theme';
 import { GrowingWithPurposeVideo } from './growing/GrowingWithPurposeVideo';
@@ -44,7 +45,7 @@ export const Root: React.FC = () => {
       ))}
       <Composition id="GrowingWithPurposeReel" component={GrowingWithPurposeVideo} durationInFrames={GWP_FRAMES} fps={GWP_FPS} width={GWP_W} height={GWP_H} defaultProps={{ enableBgMusic: true }} />
       <Composition id="ZeroGravityReel" component={ZeroGravityReel} durationInFrames={ZG_TOTAL_FRAMES} fps={ZG_FPS} width={1080} height={1920} defaultProps={{ enableBgMusic: true }} />
-      <Composition id="NavidadReel" component={NavidadReel} durationInFrames={3300} fps={30} width={1080} height={1920} />
+      <Composition id="NavidadReel" component={NavidadReel} durationInFrames={NAV_TOTAL_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Cast" component={CastSheet} durationInFrames={1} {...common} />
       {/* Vertical short with its own size and frame rate, outside the studio's 16:9 episodes. */}
       <Composition
