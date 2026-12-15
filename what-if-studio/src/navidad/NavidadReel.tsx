@@ -141,7 +141,9 @@ export const NavidadReel: React.FC = () => {
             <Hook />
           </Sequence>
           <Badge />
-          <EmotionalSubtitles items={NAV_SUBTITLES} bottom={300} size={54} />
+          {/* from 88 s the source shows its own \"Comunícate con nosotros\" box at the bottom: captions move up */}
+          <EmotionalSubtitles items={NAV_SUBTITLES.filter((c) => c.startSec < 88)} bottom={300} size={54} />
+          <EmotionalSubtitles items={NAV_SUBTITLES.filter((c) => c.startSec >= 88)} bottom={880} size={54} />
         </AbsoluteFill>
       </Sequence>
 
