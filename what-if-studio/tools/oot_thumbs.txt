@@ -1,0 +1,7 @@
+hogar 60
+tiempo 121
+lugar 290
+bosque 165
+agua 216
+pozo 247
+sombras 240

@@ -70,3 +70,15 @@ Therac-25 con este sistema: 20 planos (media 2.45 s), recorrido continuo de Pip 
 - Los gráficos clave (`error`, `seguridad`, `dinero`, `cien`) llegan 0.4 s antes de la palabra (`visualLead`); el sonido se queda en la palabra. Se quitaron siete textos que duplicaban los subtítulos.
 - Última pantalla: "¿SOFTWARE O EMPRESA? TE LEO" bajo la pregunta.
 - Borrador rápido: `DRAFT=1 bash tools/therac25_render.sh` (media resolución, JPEG) escribe `out/therac25/therac25-draft.mp4`.
+
+## Ensayo: Ocarina of Time, tres pérdidas
+
+Composición `OotEssay`: 1920x1080, 30 fps, 7:26, en `what-if-studio/src/oot/`. Es un vídeo ensayo editorial con cinco layouts (pantalla completa, marco editorial, cita cinética, pantalla dividida y mapa con cámara virtual), transiciones de capítulo, una paleta por acto, partículas y grano. El rediseño, el mapa de ritmo escena por escena y los pasos pendientes están en `what-if-studio/OOT-RITMO.md`.
+
+```
+cd what-if-studio
+bash tools/oot_prep.sh /ruta/a/ootlargo_previa.mp4    # audio, proxy de footage, miniaturas, grano
+node tools/oot_stills.mjs                              # storyboard
+```
+
+El footage es por ahora un proxy recortado del render antiguo, en baja resolución. Antes de publicar hay que cambiarlo por los clips originales.

@@ -22,6 +22,7 @@ import { Fallo03Cover } from './fallo03/Cover';
 import { Fallo02Cover } from './fallo02/Cover';
 import { KidsStill } from './kids/KidsStill';
 import { Kids, KIDS } from './kids/Kids';
+import { OotEssay, OOT_FRAMES } from './oot/OotEssay';
 
 // Every episode gets two compositions: <Id> (the film) and <Id>Board (one frame per shot, at its key frame, for the
 // storyboard). Cast renders the cast sheet.
@@ -38,6 +39,8 @@ export const Root: React.FC = () => {
         </React.Fragment>
       ))}
       <Composition id="Cast" component={CastSheet} durationInFrames={1} {...common} />
+      {/* Ocarina of Time essay (16:9, ~7:26). Storyboard: node tools/oot_stills.mjs */}
+      <Composition id="OotEssay" component={OotEssay} durationInFrames={OOT_FRAMES} fps={30} width={1920} height={1080} />
       {/* Vertical short with its own size and frame rate, outside the studio's 16:9 episodes. */}
       <Composition
         id="Therac25"
