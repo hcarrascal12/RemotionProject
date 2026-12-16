@@ -10,7 +10,7 @@ const VIDEO = staticFile('navidad-v2.mp4');
 const grade = 'contrast(1.05) saturate(1.1) brightness(1.02)';
 
 // Hook 0 - 4.2 s: curiosity gap over the first question of the video.
-const Hook: React.FC = () => {
+export const Hook: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const END = s2f(NAV_HOOK_END_SEC);
@@ -47,7 +47,7 @@ const Hook: React.FC = () => {
 };
 
 // Covers the CapCut watermark that sits at the top-left of the source picture.
-const Badge: React.FC = () => {
+export const Badge: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const inP = spring({ frame: frame - 4, fps, config: { damping: 200 } });
@@ -82,8 +82,8 @@ const Pop: React.FC<{ delay: number; children: React.ReactNode }> = ({ delay, ch
   return <div style={{ opacity: p, transform: `translateY(${interpolate(p, [0, 1], [34, 0])}px)` }}>{children}</div>;
 };
 
-// Last 6.4 s: the ask. Ends on the foundation name.
-const Outro: React.FC = () => {
+// Last 6.4 s: the ask. Ends on the foundation name. `whatsapp` adds a contact line before the name.
+export const Outro: React.FC<{ whatsapp?: string }> = ({ whatsapp }) => {
   const frame = useCurrentFrame();
   const fadeIn = interpolate(frame, [0, 12], [0, 1], { extrapolateRight: 'clamp' });
   return (
@@ -99,8 +99,16 @@ const Outro: React.FC = () => {
       <Pop delay={60}>
         <div style={{ fontFamily: FONT_SUB, fontWeight: 700, fontSize: 44, lineHeight: 1.3, color: COLORS.sky }}>Dona ropa · juguetes · sé voluntario</div>
       </Pop>
+      {whatsapp && (
+        <>
+          <div style={{ height: 48 }} />
+          <Pop delay={84}>
+            <div style={{ fontFamily: FONT_TITLE, fontWeight: 800, fontSize: 52, lineHeight: 1.2, color: COLORS.gold }}>WhatsApp {whatsapp}</div>
+          </Pop>
+        </>
+      )}
       <div style={{ height: 56 }} />
-      <Pop delay={84}>
+      <Pop delay={whatsapp ? 108 : 84}>
         <div style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 40, color: COLORS.cream }}>Fundación Transformando mi Realidad</div>
       </Pop>
     </AbsoluteFill>
