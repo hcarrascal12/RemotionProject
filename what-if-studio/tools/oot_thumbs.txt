@@ -1,6 +1,6 @@
 hogar 60
 tiempo 121
-lugar 290
+lugar 271
 bosque 165
 agua 216
 pozo 247

@@ -8,7 +8,7 @@ En el repositorio no había proyecto de Remotion para este ensayo. La única fue
 
 - **Texto y tiempos.** El vídeo no tiene narración: el audio es solo música, y la detección de voz encuentra 0.8 s de habla en 7:26. El ensayo está en los subtítulos quemados, así que el texto y los tiempos se sacaron por OCR de la franja de subtítulos y se corrigieron a mano (`src/oot/script.ts`, 122 frases).
 - **Actos y etiquetas.** Salen del OCR de la esquina superior izquierda (`I HOGAR`, `II TIEMPO`…) y de la superior derecha (`Mi lectura`, `Según Hyrule Historia`).
-- **Footage.** Se recortó del recuadro del render antiguo y se usa como **proxy** (`public/oot/proxy/footage.mp4`). Es material de baja resolución, ampliado unas 3 veces, y lleva los fundidos del montaje antiguo. Sirve para montar y revisar el ritmo, pero no para publicar: hay que cambiarlo por los clips originales (ver el apartado 5).
+- **Footage.** Se recortó del recuadro del render antiguo y se usa como **proxy** (`public/oot/proxy/footage.mp4`). Es material de baja resolución, ampliado unas 3 veces, y lleva los fundidos y algunos textos del montaje antiguo (por ejemplo, "¿Por qué?" en S03). Sirve para montar y revisar el ritmo, pero no para publicar: hay que cambiarlo por los clips originales (ver el apartado 5).
 - **Créditos.** Los créditos de fuente del render antiguo miden unos 6 px y el OCR no los lee. Solo se recuperó el del bosque final (Peter Heeling · CC0). Cada escena tiene un campo `credit` en `plan.ts`: hay que rellenarlo para cada imagen que no sea captura propia.
 
 ## 2. Componentes
@@ -111,6 +111,11 @@ cd what-if-studio
 bash tools/oot_prep.sh /ruta/a/ootlargo_previa.mp4    # medios en public/oot/ (una vez)
 node tools/oot_stills.mjs                              # storyboard: out/oot/storyboard.jpg
 node tools/oot_stills.mjs 41.4 125.5                   # fotogramas sueltos
-npx remotion render src/index.ts OotEssay out/oot/oot.mp4 \
-  --browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome --concurrency=4 --crf=18
+# Render por tramos con reintentos y audio al final. Un render de una sola pasada perdió el extractor de vídeo al 92 %.
+EPISODE=oot COMPOSITION=OotEssay TOTAL_FRAMES=13392 MIX=public/oot/voice.m4a DRAFT=1 bash tools/therac25_render.sh
+#   borrador 960x540 en ~17 min: out/oot/oot-draft.mp4
+EPISODE=oot COMPOSITION=OotEssay TOTAL_FRAMES=13392 MIX=public/oot/voice.m4a bash tools/therac25_render.sh
+#   final 1920x1080: out/oot/oot-final.mp4
 ```
+
+Los tramos ya renderizados se reutilizan. Si cambias la imagen o los tiempos, borra `out/oot/chunks` (o `chunks-draft`).

@@ -115,7 +115,8 @@ export const SCENES: Scene[] = [
   { id: 'S29', layout: 'quote', s: 414.9, e: 427.2, enter: 'black', pages: [[415.1, 418.1], [420.7, 424.1]] },
   {
     id: 'S30', layout: 'full', s: 427.2, e: 446.4, enter: 'black',
-    clip: px(427.2, { credit: 'Bosque al amanecer: Peter Heeling · CC0' }),
+    // The old cut lays its own closing question over the forest from 432.5 s: start earlier and slow down to stay clear.
+    clip: px(415, { rate: 0.85, credit: 'Bosque al amanecer: Peter Heeling · CC0' }),
     title: { text: '¿Tú crees que Link fue feliz después del final?', s: 432.8, e: 446.4, sub: 'HeyelPlay' },
   },
 ];
