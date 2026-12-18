@@ -32,7 +32,7 @@ const SHOTS: Shot[] = [
   { kind: 'photo', dur: 2.6, src: 'foto-pan_nino.jpg', fit: 'cover', main: 'Meriendas para los niños.' },
   { kind: 'photo', dur: 2.6, src: 'foto-pan_hand.jpg', fit: 'cover', main: 'Almuerzo para nuestros voluntarios.' },
   { kind: 'photo', dur: 2.6, src: 'foto-estrellas.jpg', fit: 'blur', main: 'Materiales para jugar, aprender y crear.' },
-  { kind: 'video', dur: 6.0, src: 'clip-nino.mp4', main: 'Sin ti, no llegamos.' },
+  { kind: 'video', dur: 8.8, src: 'clip-nino-dios.mp4', main: 'Unos carritos de juguete, y que su familia sea bendecida por Dios.' },
 ];
 
 const isVideoShot = (shot: Shot) => shot.kind === 'video';
