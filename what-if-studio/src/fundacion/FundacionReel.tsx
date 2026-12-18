@@ -195,7 +195,7 @@ export const FundacionReel: React.FC = () => {
       <Sequence from={LAYOUT.videoFrames} durationInFrames={LAYOUT.outroFrames}>
         <Outro />
       </Sequence>
-      <Audio src={staticFile('music-emotional.mp3')} loop volume={musicVolume} />
+      <Audio src={staticFile('fundacion/music-warm-light.mp3')} loop volume={musicVolume} />
     </AbsoluteFill>
   );
 };
