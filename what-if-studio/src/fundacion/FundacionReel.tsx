@@ -8,23 +8,34 @@ const s2f = (s: number) => Math.round(s * FPS);
 const OUTRO_SEC = 6.0;
 const WHATSAPP = '319 325 8780';
 
+// Box in the 1080x1920 frame that covers the inset face the source clip shows at top-left.
+type Patch = { src: string; left: number; top: number; width: number; height: number };
+
 type Shot =
   | { kind: 'photo'; dur: number; src: string; fit: 'cover' | 'blur'; main: string; small?: string }
-  | { kind: 'video'; dur: number; src: string; main: string };
+  | { kind: 'video'; dur: number; src: string; main: string; patch?: Patch };
 
 const SHOTS: Shot[] = [
-  { kind: 'photo', dur: 3.0, src: 'foto-dos_ninas.jpg', fit: 'blur', main: 'Ellos nos esperan cada semana.' },
-  { kind: 'video', dur: 3.5, src: 'clip-carro.mp4', main: 'Pero llegar hasta ellos también cuesta.' },
-  { kind: 'photo', dur: 3.5, src: 'foto-estrella.jpg', fit: 'cover', main: '“Quiero ser doctora para cuidar a los enfermos”', small: 'Una de nuestras niñas' },
-  { kind: 'photo', dur: 3.0, src: 'foto-meriendas.jpg', fit: 'blur', main: 'Y cada merienda les saca una sonrisa.' },
-  { kind: 'video', dur: 4.5, src: 'clip-camino.mp4', main: 'Necesitamos transporte para llegar a cada comunidad.' },
-  { kind: 'video', dur: 4.5, src: 'clip-voluntaria.mp4', main: 'Y transporte para nuestros voluntarios.' },
-  { kind: 'photo', dur: 3.0, src: 'foto-pots.jpg', fit: 'blur', main: 'Ropa, juguetes y alimentos para cada comunidad.' },
-  { kind: 'photo', dur: 3.0, src: 'foto-pan_nino.jpg', fit: 'cover', main: 'Meriendas para los niños.' },
-  { kind: 'photo', dur: 3.0, src: 'foto-pan_hand.jpg', fit: 'cover', main: 'Almuerzo para nuestros voluntarios.' },
-  { kind: 'photo', dur: 3.0, src: 'foto-estrellas.jpg', fit: 'blur', main: 'Materiales para jugar, aprender y crear.' },
-  { kind: 'video', dur: 3.0, src: 'clip-nino.mp4', main: 'Sin ti, no llegamos.' },
+  { kind: 'photo', dur: 2.6, src: 'foto-dos_ninas.jpg', fit: 'blur', main: 'Ellos nos esperan cada semana.' },
+  {
+    kind: 'video',
+    dur: 5.5,
+    src: 'clip-carro.mp4',
+    main: 'Pero llegar hasta ellos también cuesta.',
+    patch: { src: 'foto-pan2.jpg', left: 150, top: 24, width: 356, height: 472 },
+  },
+  { kind: 'photo', dur: 3.2, src: 'foto-estrella.jpg', fit: 'cover', main: '“Quiero ser doctora para cuidar a los enfermos”', small: 'Una de nuestras niñas' },
+  { kind: 'photo', dur: 2.6, src: 'foto-meriendas.jpg', fit: 'blur', main: 'Y cada merienda les saca una sonrisa.' },
+  { kind: 'video', dur: 5.6, src: 'clip-camino.mp4', main: 'Necesitamos transporte para llegar a cada comunidad.' },
+  { kind: 'video', dur: 6.0, src: 'clip-voluntaria.mp4', main: 'Y transporte para nuestros voluntarios.' },
+  { kind: 'photo', dur: 2.6, src: 'foto-pots.jpg', fit: 'blur', main: 'Ropa, juguetes y alimentos para cada comunidad.' },
+  { kind: 'photo', dur: 2.6, src: 'foto-pan_nino.jpg', fit: 'cover', main: 'Meriendas para los niños.' },
+  { kind: 'photo', dur: 2.6, src: 'foto-pan_hand.jpg', fit: 'cover', main: 'Almuerzo para nuestros voluntarios.' },
+  { kind: 'photo', dur: 2.6, src: 'foto-estrellas.jpg', fit: 'blur', main: 'Materiales para jugar, aprender y crear.' },
+  { kind: 'video', dur: 6.0, src: 'clip-nino.mp4', main: 'Sin ti, no llegamos.' },
 ];
+
+const isVideoShot = (shot: Shot) => shot.kind === 'video';
 
 // Frame ranges of every shot, computed once.
 const LAYOUT = (() => {
@@ -75,7 +86,29 @@ const ShotView: React.FC<{ shot: Shot; frames: number }> = ({ shot, frames }) =>
 
   let media: React.ReactNode;
   if (shot.kind === 'video') {
-    media = <OffthreadVideo src={staticFile(`fundacion/${shot.src}`)} muted style={{ ...fill, objectFit: 'cover' }} />;
+    // Original voices stay on; the music steps down under them (see FundacionReel).
+    media = (
+      <>
+        <OffthreadVideo src={staticFile(`fundacion/${shot.src}`)} volume={1} style={{ ...fill, objectFit: 'cover' }} />
+        {shot.patch && (
+          <div
+            style={{
+              position: 'absolute',
+              left: shot.patch.left,
+              top: shot.patch.top,
+              width: shot.patch.width,
+              height: shot.patch.height,
+              borderRadius: 18,
+              overflow: 'hidden',
+              border: `5px solid ${COLORS.cream}`,
+              boxShadow: '0 8px 30px rgba(0,0,0,0.4)',
+            }}
+          >
+            <Img src={staticFile(`fundacion/${shot.patch.src}`)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          </div>
+        )}
+      </>
+    );
   } else if (shot.fit === 'cover') {
     media = <Img src={staticFile(`fundacion/${shot.src}`)} style={{ ...fill, objectFit: 'cover', transform: `scale(${zoom})` }} />;
   } else {
@@ -143,10 +176,15 @@ const Outro: React.FC = () => {
   );
 };
 
+// Music: fuller on photo scenes, lower under the clips with voices, faded in and out.
+const VIDEO_RANGES = LAYOUT.shots.filter((s) => isVideoShot(s.shot)).map((s) => [s.from, s.from + s.frames] as const);
+const musicVolume = (f: number) => {
+  const underVoice = VIDEO_RANGES.some(([a, b]) => f >= a && f < b);
+  const level = underVoice ? 0.16 : 0.5;
+  return level * interpolate(f, [0, 20, FD_TOTAL_FRAMES - 45, FD_TOTAL_FRAMES], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+};
+
 export const FundacionReel: React.FC = () => {
-  const frame = useCurrentFrame();
-  const musicVolume = (f: number) =>
-    0.9 * interpolate(f, [0, 20, FD_TOTAL_FRAMES - 45, FD_TOTAL_FRAMES], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
     <AbsoluteFill style={{ background: COLORS.navy }}>
       {LAYOUT.shots.map(({ shot, from, frames }) => (
@@ -157,7 +195,7 @@ export const FundacionReel: React.FC = () => {
       <Sequence from={LAYOUT.videoFrames} durationInFrames={LAYOUT.outroFrames}>
         <Outro />
       </Sequence>
-      <Audio src={staticFile('music-emotional.mp3')} loop volume={musicVolume(frame)} />
+      <Audio src={staticFile('music-emotional.mp3')} loop volume={musicVolume} />
     </AbsoluteFill>
   );
 };
