@@ -27,6 +27,7 @@ import { NAV_TOTAL_FRAMES } from './navidad/theme';
 import { NavidadCorto } from './navidad/corto/NavidadCorto';
 import { CORTO_TOTAL_FRAMES } from './navidad/corto/theme';
 import { FundacionReel, FD_TOTAL_FRAMES } from './fundacion/FundacionReel';
+import { AlfareroReel, ALFARERO_TOTAL_FRAMES } from './alfarero/AlfareroReel';
 import { ZeroGravityReel } from './zerogravity/ZeroGravityReel';
 import { ZG_FPS, ZG_TOTAL_FRAMES } from './zerogravity/theme';
 import { GrowingWithPurposeVideo } from './growing/GrowingWithPurposeVideo';
@@ -82,6 +83,7 @@ export const Root: React.FC = () => {
       <Composition id="Fallo03Cover" component={Fallo03Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="Fallo02Thumb" component={Fallo02Thumb} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="Fallo02" component={Fallo02} durationInFrames={Math.round(FALLO02.duration * FALLO02.fps)} fps={FALLO02.fps} width={FALLO02.width} height={FALLO02.height} />
+      <Composition id="AlfareroReel" component={AlfareroReel} durationInFrames={ALFARERO_TOTAL_FRAMES} fps={30} width={1080} height={1920} />
     </>
   );
 };
