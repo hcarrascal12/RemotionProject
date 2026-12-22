@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Audio, interpolate, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { COLORS, FONT_SUB, FONT_TITLE } from '../growing/theme';
+import timeline from './timeline.json';
 
 // Reel for the activity "En las manos del alfarero" (Villacaracas, Malambo).
 // The source clip has no sound, so the message is carried by on-screen text over the footage and a music bed.
@@ -12,15 +13,8 @@ export const ALFARERO_TOTAL_FRAMES = 1500; // 50.0 s
 
 type Line = { from: number; to: number; text: string; sub?: string };
 
-const LINES: Line[] = [
-  { from: 0, to: 4.2, text: 'Las dificultades no definen su destino.' },
-  { from: 4.2, to: 10, text: 'Cuando están en las manos de Dios, Él tiene un propósito con cada uno de ellos.' },
-  { from: 10, to: 17.5, text: 'Mientras lo tengan en sus vidas, puede transformar sus circunstancias.' },
-  { from: 17.5, to: 26.5, text: 'Lo que parece feo puede volverse algo hermoso y con mucho potencial.' },
-  { from: 26.5, to: 35.5, text: 'Ese fue el propósito de esta actividad con los niños de Villacaracas.' },
-  { from: 35.5, to: 45.5, text: 'Actividad de la Fundación Transformando mi Realidad y la Iglesia ICAEP Malambo.' },
-  { from: 45.5, to: 50, text: 'Las dificultades no definen su destino.', sub: 'Villacaracas · Malambo' },
-];
+// Captions and their timing follow the narration (see timeline.json, built from the voice clips).
+const LINES: Line[] = timeline as Line[];
 
 // Inside a <Sequence> the frame counter starts at 0 and `frames` is the sequence length.
 const Caption: React.FC<{ line: Line; frames: number }> = ({ line, frames }) => {
