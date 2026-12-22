@@ -8,8 +8,8 @@ import timeline from './timeline.json';
 // Assets live in public/alfarero/ (not committed).
 const FPS = 30;
 const s2f = (s: number) => Math.round(s * FPS);
-// The clip ends in a white logo card at ~50 s, where the light text would not read, so the reel stops at 50 s.
-export const ALFARERO_TOTAL_FRAMES = 1500; // 50.0 s
+// Sized to the narration (44.6 s): the voice closes the reel and the footage fades out after it.
+export const ALFARERO_TOTAL_FRAMES = 1339; // 44.63 s
 
 type Line = { from: number; to: number; text: string; sub?: string };
 
