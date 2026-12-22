@@ -80,12 +80,46 @@ const TopBand: React.FC = () => {
   );
 };
 
+// Footage: slow push-in for movement, a light colour lift, and a soft vignette so the eye stays in the middle.
+const VideoLayer: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const zoom = 1 + 0.05 * (frame / durationInFrames);
+  return (
+    <AbsoluteFill style={{ overflow: 'hidden' }}>
+      <OffthreadVideo
+        src={staticFile('alfarero/alfarero-base.mp4')}
+        muted
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          transform: `scale(${zoom})`,
+          filter: 'saturate(1.12) contrast(1.06) brightness(1.02)',
+        }}
+      />
+      <AbsoluteFill style={{ background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.35) 100%)' }} />
+    </AbsoluteFill>
+  );
+};
+
+// Fade in from navy at the start and fade out to navy at the end.
+const Fades: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const opacity = interpolate(frame, [0, 15, durationInFrames - 24, durationInFrames], [1, 0, 0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  return <AbsoluteFill style={{ background: COLORS.navy, opacity, pointerEvents: 'none' }} />;
+};
+
 export const AlfareroReel: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: COLORS.navy }}>
-      <AbsoluteFill>
-        <OffthreadVideo src={staticFile('alfarero/alfarero-base.mp4')} muted style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
-      </AbsoluteFill>
+      <VideoLayer />
       <AbsoluteFill style={{ background: 'linear-gradient(to bottom, rgba(10,20,45,0) 55%, rgba(10,20,45,0.8) 100%)' }} />
       <TopBand />
       {LINES.map((line) => {
@@ -96,7 +130,9 @@ export const AlfareroReel: React.FC = () => {
           </Sequence>
         );
       })}
-      <Audio src={staticFile('alfarero/music.mp3')} volume={1} />
+      <Fades />
+      {/* Narration over a ducked music bed, prepared in advance (see the alfarero media notes). */}
+      <Audio src={staticFile('alfarero/mix.mp3')} volume={1} />
     </AbsoluteFill>
   );
 };
