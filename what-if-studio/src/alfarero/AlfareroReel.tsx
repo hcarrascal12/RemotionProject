@@ -70,7 +70,27 @@ const TopBand: React.FC = () => {
       <div style={{ fontFamily: FONT_TITLE, fontWeight: 800, fontSize: 58, color: COLORS.cream, textShadow: '0 4px 20px rgba(0,0,0,0.5)' }}>
         En las manos del alfarero
       </div>
+      {/* Motion graphic: a gold rule draws out from the centre under the title. */}
+      <div
+        style={{
+          marginTop: 18,
+          height: 4,
+          width: 320 * interpolate(frame, [10, 40], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
+          background: COLORS.gold,
+          borderRadius: 2,
+        }}
+      />
     </div>
+  );
+};
+
+// Motion graphic: a thin gold progress bar along the top edge that fills across the reel.
+const ProgressBar: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const p = interpolate(frame, [0, durationInFrames], [0, 1], { extrapolateRight: 'clamp' });
+  return (
+    <div style={{ position: 'absolute', left: 0, top: 0, height: 6, width: `${p * 100}%`, background: COLORS.gold, pointerEvents: 'none' }} />
   );
 };
 
@@ -116,6 +136,7 @@ export const AlfareroReel: React.FC = () => {
       <VideoLayer />
       <AbsoluteFill style={{ background: 'linear-gradient(to bottom, rgba(10,20,45,0) 55%, rgba(10,20,45,0.8) 100%)' }} />
       <TopBand />
+      <ProgressBar />
       {LINES.map((line) => {
         const frames = s2f(line.to) - s2f(line.from);
         return (
