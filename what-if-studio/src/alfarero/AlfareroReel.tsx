@@ -82,7 +82,7 @@ const VideoLayer: React.FC = () => {
   return (
     <AbsoluteFill style={{ overflow: 'hidden' }}>
       <OffthreadVideo
-        src={staticFile('alfarero/alfarero-base.mp4')}
+        src={staticFile('alfarero/alfarero-fx.mp4')}
         muted
         style={{
           position: 'absolute',
