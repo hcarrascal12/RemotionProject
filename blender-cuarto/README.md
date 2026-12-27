@@ -8,5 +8,6 @@ git clone --depth 1 https://github.com/makehumancommunity/mpfb2         # enlaza
 mkdir tex && ven/bin/python textures.py tex       # texturas
 ven/bin/python scene.py tex cuarto.blend          # escena (~1 min)
 ven/bin/python render.py cuarto.blend final 1-240 67   # ~18 s por cuadro en 4 núcleos; se puede reanudar
-bash post.sh final salida.mp4 [video_con_audio]
+ven/bin/pip install opencv-python-headless && ven/bin/python blur.py final blur   # desenfoque de movimiento
+bash post.sh blur salida.mp4 [video_con_audio]
 ```
