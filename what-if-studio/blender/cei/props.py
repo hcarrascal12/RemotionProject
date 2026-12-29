@@ -69,9 +69,12 @@ def block(ch,c,loc,rot=(0,0,0),s=.062,parent=None):
         h=empty('f',p,rot=rt); fr=shape([rrect(s*.82,s*.82,s*.09),rrect(s*.72,s*.72,s*.06)[::-1]],.0012,q,h,(0,0,s/2),bev=.0003); meshed(fr)
         t=text(ch,s*.72,.0014,q,h,(0,-s*.015,s/2),bev=.0003,font='fredoka'); meshed(t)
     return p
-def backpack(c,c2,loc,rot=(0,0,0),parent=None,seed=1):
+def backpack(c,c2,loc,rot=(0,0,0),parent=None,seed=1,v2=False,bottle=False):
     p=empty('bag',parent,loc,rot)
     def fab(col,n): return mat('fab_'+n,col,rough=.85,sheen=.35,bump=.55,bscale=650,spec=.3)
+    if v2:
+        def fab(col,n):
+            m=texmat('weave_'+n,'waffle_pique_cotton',size=.15,tint=col,gain=2.35,flat=(.55,.9),rough=.82,bump=.9,dist=.0012); b=m.node_tree.nodes['Principled BSDF']; b.inputs['Sheen Weight'].default_value=.3; b.inputs['Specular IOR Level'].default_value=.35; return m
     A1=fab(c,c); A2=fab(c2,c2); z=mat('zip',(.05,.055,.07),rough=.5); mt=mat('zipm',(.7,.7,.72),rough=.3,metal=1); web=mat('web',(.045,.055,.09),rough=.9,sheen=.3,bump=.6,bscale=900)
     rnd=random.Random(seed); off=Vector((rnd.random()*50,rnd.random()*50,0))
     from mathutils import noise
@@ -83,9 +86,13 @@ def backpack(c,c2,loc,rot=(0,0,0),parent=None,seed=1):
             v.co.x*=1-.16*top**2.2; 
             if v.co.y<0: v.co.y-=bulge*(1-xx*xx)*(1-zz*zz)
             v.co.y*=1-.22*top**2
-            q=v.co*13+off; k=noise.noise(q)*.6+noise.noise(q*2.3)*.4; v.co+=v.normal*k*wr if v.normal.length else Vector()
+            q=v.co*13+off; k=noise.noise(q)*.6+noise.noise(q*2.3)*.4
+            if v2: e=Vector((v.co.x*7,v.co.y*9,v.co.z*24))+off; k=k*1.5+noise.noise(e)*1.1*(1-.6*abs(zz)); v.co.z-=.010*max(0,-zz)*(1-xx*xx)*0
+            v.co+=v.normal*k*wr if v.normal.length else Vector()
         o=frombm(bm,'pod',m,p,loc); smooth(o,80); subsurf(o,2); return o
     pod(.27,.345,.125,.05,A1,(0,0,.1725)); pod(.205,.145,.06,.026,A2,(0,-.073,.095),bulge=.012)
+    if bottle:
+        bm=mat('bottle_'+c2,c2,rough=.18,coat=.6,trans=.35); lathe([(0,0),(.028,0),(.031,.004),(.031,.13),(.027,.142),(0,.142)],bm,p,(.158,.0,.03)); lathe([(0,.142),(.021,.142),(.022,.146),(.022,.168),(.019,.172),(0,.172)],mat('cap','#F3F4F4',rough=.35,coat=.3),p,(.158,.0,.03)); pod(.075,.095,.085,.02,A2,(.158,.0,.055),bulge=.003)
     # piping and zip follow the front edge of the body
     def arc(w,h,zc,y,r): return [(x*(1-.10*max(0,(zq)/(h/2))**2.2),y(zq/(h/2)),zc+zq) for x,zq in rrect(w,h,r,10)]
     yb=lambda t:-.052*(1-.16*max(0,t)**2)-.004
@@ -150,3 +157,33 @@ def cloud():
     for cx,cy,r,a,b in((.5,0,.28,-90,70),(.16,.22,.36,40,150),(-.32,.12,.3,60,200),(-.5,-.06,.22,130,270)):
         for k in range(12): t=math.radians(a+(b-a)*k/11); P.append((cx+r*math.cos(t),cy+r*math.sin(t)))
     return P
+
+def scuff(m,amt=.55,scale=26):
+    """raspones y desgaste sobre pintura"""
+    if m.get('sc'): return m
+    m['sc']=1; nt=m.node_tree; L=nt.links.new; b=nt.nodes['Principled BSDF']; tc=nt.nodes.new('ShaderNodeTexCoord'); n=nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=scale; n.inputs['Detail'].default_value=9; n.inputs['Roughness'].default_value=.72
+    r=nt.nodes.new('ShaderNodeMapRange'); r.inputs['From Min'].default_value=.60; r.inputs['From Max'].default_value=.68; r.inputs['To Max'].default_value=amt; L(tc.outputs['Object'],n.inputs['Vector']); L(n.outputs['Fac'],r.inputs['Value'])
+    x=nt.nodes.new('ShaderNodeMix'); x.data_type='RGBA'; c=b.inputs['Base Color'].default_value; x.inputs[6].default_value=tuple(c); x.inputs[7].default_value=(c[0]*.62,c[1]*.60,c[2]*.75+.02,1); L(r.outputs['Result'],x.inputs['Factor']); L(x.outputs[2],b.inputs['Base Color']); return m
+def paperplane():
+    """avioncito de hoja de cuaderno; nariz hacia +Y"""
+    L=.27; w=.088; k=.036; m=imgmat('cuaderno',A+'cuaderno.png',rough=.75); b=m.node_tree.nodes['Principled BSDF']; nt=m.node_tree
+    if not m.get('tr'):
+        m['tr']=1; t=nt.nodes.new('ShaderNodeBsdfTranslucent'); x=nt.nodes.new('ShaderNodeMixShader'); x.inputs[0].default_value=.28; im=[n for n in nt.nodes if n.type=='TEX_IMAGE'][0]; nt.links.new(im.outputs['Color'],t.inputs['Color']); o=[n for n in nt.nodes if n.type=='OUTPUT_MATERIAL'][0]; nt.links.new(b.outputs[0],x.inputs[1]); nt.links.new(t.outputs[0],x.inputs[2]); nt.links.new(x.outputs[0],o.inputs['Surface'])
+    bm=bmesh.new(); uv=bm.loops.layers.uv.new(); n=10
+    def tri(a,b_,c,ua,ub,uc,bend=0):
+        rows=[]
+        for i in range(n+1):
+            row=[]
+            for j in range(i+1):
+                s=i/n; t=j/i if i else 0; p=Vector(a)*(1-s)+(Vector(b_)*(1-t)+Vector(c)*t)*s; p.z+=bend*(t*s)**2; u=Vector(ua)*(1-s)+(Vector(ub)*(1-t)+Vector(uc)*t)*s; row.append((bm.verts.new(p),u))
+            rows.append(row)
+        for i in range(n):
+            for j in range(i+1):
+                for q in ([rows[i][j],rows[i+1][j],rows[i+1][j+1]],)+(([rows[i][j],rows[i+1][j+1],rows[i][j+1]],) if j<i else ()):
+                    f=bm.faces.new([v for v,_ in q])
+                    for l,(_,u_) in zip(f.loops,q): l[uv].uv=u_
+    N=(0,L/2,0); 
+    for s in(-1,1):
+        tri(N,(s*.005,-L/2,0),(s*w,-L/2,.006),(.5,1),(.5,.05),(.5+s*.42,.05),.012); tri(N,(s*.005,-L/2,0),(0,-L/2+.012,-k),(.5,1),(.5,.05),(.5+s*.18,.12)); tri((0,L/2,.0007),(s*.0052,-L*.12,.0007),(s*w*.62,-L*.12,.0045),(.2,.9),(.2,.4),(.45,.4),.004)
+    bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=1e-5); bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
+    o=frombm(bm,'plane',m); smooth(o,25); q=o.modifiers.new('s','SOLIDIFY'); q.thickness=.0007; return o

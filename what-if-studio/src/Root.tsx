@@ -28,7 +28,7 @@ import { NavidadCorto } from './navidad/corto/NavidadCorto';
 import { CORTO_TOTAL_FRAMES } from './navidad/corto/theme';
 import { FundacionReel, FD_TOTAL_FRAMES } from './fundacion/FundacionReel';
 import { AlfareroReel, ALFARERO_TOTAL_FRAMES } from './alfarero/AlfareroReel';
-import { MatriculasSpot, MATRICULAS_FPS, MATRICULAS_FRAMES } from './cei/MatriculasSpot';
+import { MatriculasSpot, MatriculasSpotV2, MATRICULAS_FPS, MATRICULAS_FRAMES } from './cei/MatriculasSpot';
 import { ZeroGravityReel } from './zerogravity/ZeroGravityReel';
 import { ZG_FPS, ZG_TOTAL_FRAMES } from './zerogravity/theme';
 import { GrowingWithPurposeVideo } from './growing/GrowingWithPurposeVideo';
@@ -53,6 +53,7 @@ export const Root: React.FC = () => {
       <Composition id="NavidadReel" component={NavidadReel} durationInFrames={NAV_TOTAL_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="FundacionReel" component={FundacionReel} durationInFrames={FD_TOTAL_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="MatriculasSpot" component={MatriculasSpot} durationInFrames={MATRICULAS_FRAMES} fps={MATRICULAS_FPS} width={1080} height={1920} />
+      <Composition id="MatriculasSpotV2" component={MatriculasSpotV2} durationInFrames={MATRICULAS_FRAMES} fps={MATRICULAS_FPS} width={1080} height={1920} />
       <Composition id="NavidadCorto" component={NavidadCorto} durationInFrames={CORTO_TOTAL_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Cast" component={CastSheet} durationInFrames={1} {...common} />
       {/* Vertical short with its own size and frame rate, outside the studio's 16:9 episodes. */}

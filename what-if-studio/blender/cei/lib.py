@@ -1,5 +1,5 @@
 import bpy, bmesh, math, random, json, os
-from mathutils import Vector, Matrix, Euler
+from mathutils import Vector, Matrix, Euler, Quaternion
 R=os.path.dirname(os.path.abspath(__file__)); T=R+'/tex/'; A=R+'/assets/'
 def link(o,parent=None):
     bpy.context.scene.collection.objects.link(o)

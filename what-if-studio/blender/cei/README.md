@@ -10,3 +10,7 @@ Escena 3D con Blender 5.3 como módulo de Python (`pip install bpy`, trae el qui
 6. `npx remotion render src/index.ts MatriculasSpot out/matriculas-2027.mp4`
 
 Texturas y HDRI: Poly Haven (CC0), en `tex/` y `hdri/`. Voz y música: ElevenLabs. No se guardan en git.
+
+## Versión 2
+
+`core.py` (el salón, sacado de `scene.py`), `scene2.py PLANO(1 a 13)`, `render2.sh`, `post2.py salida.mp4 PLANO`, `mix2.sh`. Los planos unidos van en `public/cei/plate2.mp4` y el audio en `public/cei/mix2.wav`; la composición es `MatriculasSpotV2`.

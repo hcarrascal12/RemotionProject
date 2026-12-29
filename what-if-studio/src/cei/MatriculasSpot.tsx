@@ -38,12 +38,12 @@ const Super: React.FC<{ lines: string[]; at: number; out: number }> = ({ lines, 
   </>
 );
 
-const Cupos: React.FC = () => (
+const Cupos: React.FC<{ second?: number; out?: number }> = ({ second = 50, out }) => (
   <>
-    <Shade from="bottom" strength={0.7} size={56} at={2} />
+    <Shade from="bottom" strength={0.7} size={56} at={2} out={out} />
     <div style={{ position: 'absolute', left: 84, right: 84, bottom: 360, color: '#fff', fontFamily: FONT_TITLE }}>
-      <Rise at={6} style={{ fontWeight: 800, fontSize: 104, lineHeight: 1, letterSpacing: -3.4, textShadow: '0 2px 20px rgba(10,22,46,.45)' }}>Cupos limitados</Rise>
-      <Rise at={50} style={{ marginTop: 26, fontFamily: FONT_SUB, fontWeight: 500, fontSize: 48, lineHeight: 1.2, letterSpacing: -0.6 }}>
+      <Rise at={6} out={out} style={{ fontWeight: 800, fontSize: 104, lineHeight: 1, letterSpacing: -3.4, textShadow: '0 2px 20px rgba(10,22,46,.45)' }}>Cupos limitados</Rise>
+      <Rise at={second} out={out} style={{ marginTop: 26, fontFamily: FONT_SUB, fontWeight: 500, fontSize: 48, lineHeight: 1.2, letterSpacing: -0.6 }}>
         Inscribe a tu hijo <span style={{ fontWeight: 700, color: COLORS.gold }}>hoy mismo</span>
       </Rise>
     </div>
@@ -95,6 +95,24 @@ export const MatriculasSpot: React.FC = () => {
       <Sequence from={SHOT.F}><Cierre /></Sequence>
       <AbsoluteFill style={{ backgroundColor: '#0F1F3D', opacity: black }} />
       <Audio src={staticFile('cei/mix.wav')} />
+    </AbsoluteFill>
+  );
+};
+
+/** Versión 2: 13 planos con cámara en movimiento y un avión de papel que termina en la silla vacía. */
+const V2 = { suelo: 62, crayones: 132, cenital: 170, torre: 206, mochilas: 454, silla: 581 } as const;
+
+export const MatriculasSpotV2: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#0F1F3D' }}>
+      <OffthreadVideo src={staticFile('cei/plate2.mp4')} muted style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+      <Sequence from={V2.suelo} durationInFrames={V2.crayones - V2.suelo}><Super lines={['Cada mañana', 'empieza algo grande']} at={6} out={59} /></Sequence>
+      <Sequence from={V2.crayones} durationInFrames={V2.torre - V2.crayones}><Super lines={['Aprender se', 'llena de color']} at={8} out={64} /></Sequence>
+      <Sequence from={V2.mochilas} durationInFrames={V2.silla - V2.mochilas}><Cupos second={58} out={104} /></Sequence>
+      <Sequence from={V2.silla}><Cierre /></Sequence>
+      <AbsoluteFill style={{ backgroundColor: '#0F1F3D', opacity: interpolate(f, [0, 6], [1, 0], clamp) }} />
+      <Audio src={staticFile('cei/mix2.wav')} />
     </AbsoluteFill>
   );
 };
