@@ -20,17 +20,17 @@ const Rise: React.FC<{ at: number; out?: number; dy?: number; style?: React.CSSP
 };
 
 /** Degradado navy que sostiene el texto sin tapar la escena. */
-const Shade: React.FC<{ from: 'top' | 'bottom'; strength: number; size: string; at?: number; out?: number }> = ({ from, strength, size, at = 0, out }) => {
+const Shade: React.FC<{ from: 'top' | 'bottom'; strength: number; size: number; at?: number; out?: number }> = ({ from, strength, size, at = 0, out }) => {
   const f = useCurrentFrame();
   const o = interpolate(f, [at, at + 18], [0, 1], clamp) * (out === undefined ? 1 : interpolate(f, [out, out + 9], [1, 0], clamp));
   const dir = from === 'top' ? 'to bottom' : 'to top';
-  return <AbsoluteFill style={{ opacity: o, background: `linear-gradient(${dir}, rgba(15,31,61,${strength}) 0%, rgba(15,31,61,${strength * 0.72}) 38%, rgba(15,31,61,0) ${size})` }} />;
+  return <AbsoluteFill style={{ opacity: o, background: `linear-gradient(${dir}, rgba(15,31,61,${strength}) 0%, rgba(15,31,61,${strength * 0.7}) ${size * 0.45}%, rgba(15,31,61,${strength * 0.22}) ${size * 0.78}%, rgba(15,31,61,0) ${size}%)` }} />;
 };
 
 const Super: React.FC<{ lines: string[]; at: number; out: number }> = ({ lines, at, out }) => (
   <>
-    <Shade from="bottom" strength={0.78} size="46%" at={at - 6} out={out} />
-    <div style={{ position: 'absolute', left: 84, right: 84, bottom: 372, fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 74, lineHeight: 1.12, letterSpacing: -1.8, color: '#fff', textShadow: '0 2px 18px rgba(10,22,46,.45)' }}>
+    <Shade from="bottom" strength={0.66} size={54} at={at - 6} out={out} />
+    <div style={{ position: 'absolute', left: 84, right: 84, bottom: 372, fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 74, lineHeight: 1.12, letterSpacing: -1.8, color: '#fff', textShadow: '0 2px 22px rgba(10,22,46,.6)' }}>
       {lines.map((l, i) => (
         <Rise key={l} at={at + i * 6} out={out}>{l}</Rise>
       ))}
@@ -40,7 +40,7 @@ const Super: React.FC<{ lines: string[]; at: number; out: number }> = ({ lines, 
 
 const Cupos: React.FC = () => (
   <>
-    <Shade from="bottom" strength={0.82} size="50%" at={2} />
+    <Shade from="bottom" strength={0.7} size={56} at={2} />
     <div style={{ position: 'absolute', left: 84, right: 84, bottom: 360, color: '#fff', fontFamily: FONT_TITLE }}>
       <Rise at={6} style={{ fontWeight: 800, fontSize: 104, lineHeight: 1, letterSpacing: -3.4, textShadow: '0 2px 20px rgba(10,22,46,.45)' }}>Cupos limitados</Rise>
       <Rise at={50} style={{ marginTop: 26, fontFamily: FONT_SUB, fontWeight: 500, fontSize: 48, lineHeight: 1.2, letterSpacing: -0.6 }}>
@@ -58,18 +58,19 @@ const WhatsAppIcon: React.FC<{ size: number }> = ({ size }) => (
 
 const Cierre: React.FC = () => (
   <>
-    <Shade from="top" strength={0.86} size="86%" at={0} />
-    <div style={{ position: 'absolute', left: 84, right: 84, top: 226, color: '#fff', fontFamily: FONT_TITLE, textAlign: 'center' }}>
+    <Shade from="top" strength={0.8} size={76} at={0} />
+    <div style={{ position: 'absolute', left: 84, right: 84, top: 206, color: '#fff', fontFamily: FONT_TITLE, textAlign: 'center' }}>
       <Rise at={2} dy={20}>
         <Img src={staticFile('logo-fundacion.png')} style={{ width: 396, filter: 'brightness(0) invert(1)' }} />
       </Rise>
-      <Rise at={10} style={{ marginTop: 44, fontWeight: 800, fontSize: 112, lineHeight: 1, letterSpacing: -4 }}>
+      <Rise at={6} style={{ marginTop: 18, fontWeight: 600, fontSize: 38, letterSpacing: -0.4 }}>Centro de Educación Integral</Rise>
+      <Rise at={10} style={{ marginTop: 40, fontWeight: 800, fontSize: 112, lineHeight: 1, letterSpacing: -4 }}>
         Matrículas
         <br />
         abiertas <span style={{ color: COLORS.gold }}>2027</span>
       </Rise>
       <Rise at={18} style={{ marginTop: 34, fontFamily: FONT_SUB, fontWeight: 500, fontSize: 45, lineHeight: 1.25, letterSpacing: -0.5 }}>
-        Cupos limitados, hasta el 31 de enero
+        Inscripciones hasta el 31 de enero
       </Rise>
       <Rise at={26} style={{ marginTop: 46, display: 'flex', justifyContent: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 24, background: '#1FAF55', borderRadius: 28, padding: '26px 46px 26px 38px', boxShadow: '0 18px 44px rgba(8,18,40,.35)' }}>
