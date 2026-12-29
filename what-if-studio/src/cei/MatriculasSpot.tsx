@@ -44,7 +44,7 @@ const Cupos: React.FC = () => (
     <div style={{ position: 'absolute', left: 84, right: 84, bottom: 360, color: '#fff', fontFamily: FONT_TITLE }}>
       <Rise at={6} style={{ fontWeight: 800, fontSize: 104, lineHeight: 1, letterSpacing: -3.4, textShadow: '0 2px 20px rgba(10,22,46,.45)' }}>Cupos limitados</Rise>
       <Rise at={50} style={{ marginTop: 26, fontFamily: FONT_SUB, fontWeight: 500, fontSize: 48, lineHeight: 1.2, letterSpacing: -0.6 }}>
-        Inscripciones hasta el <span style={{ fontWeight: 700, color: COLORS.gold }}>31 de enero</span>
+        Inscribe a tu hijo <span style={{ fontWeight: 700, color: COLORS.gold }}>hoy mismo</span>
       </Rise>
     </div>
   </>
@@ -70,7 +70,7 @@ const Cierre: React.FC = () => (
         abiertas <span style={{ color: COLORS.gold }}>2027</span>
       </Rise>
       <Rise at={18} style={{ marginTop: 34, fontFamily: FONT_SUB, fontWeight: 500, fontSize: 45, lineHeight: 1.25, letterSpacing: -0.5 }}>
-        Inscripciones hasta el 31 de enero
+        Cupos limitados
       </Rise>
       <Rise at={26} style={{ marginTop: 46, display: 'flex', justifyContent: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 24, background: '#1FAF55', borderRadius: 28, padding: '26px 46px 26px 38px', boxShadow: '0 18px 44px rgba(8,18,40,.35)' }}>
