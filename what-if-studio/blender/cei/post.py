@@ -11,6 +11,7 @@ def grade(im):
     v=np.clip(im/255,0,1); hi=np.clip((v.mean(2,keepdims=True)-.72)/.28,0,1)*v
     s=cv2.resize(hi,(W//4,H//4),interpolation=cv2.INTER_AREA); g=cv2.resize(cv2.GaussianBlur(s,(0,0),11),(W,H)); v=1-(1-v)*(1-g*.16*np.array([.75,.92,1.0],np.float32))
     l=(v@np.array([.114,.587,.299],np.float32))[...,None]; v=l+(v-l)*1.16; c=v*v*(3-2*v); v=v*.76+c*.24
+    t=np.clip(np.minimum(v[...,0],v[...,1])-v[...,2],0,1); v[...,1]-=.11*t; v[...,0]+=.09*t   # celeste de la marca, no turquesa
     v=v*np.array([.985,1.0,1.012],np.float32)*vig
     n=cv2.GaussianBlur(rng.normal(0,1,(H,W)).astype(np.float32),(0,0),.7)[...,None]; v=v+n*.010*(1-.5*l); return (np.clip(v,0,1)*255+.5).astype(np.uint8)
 def tfilt(p,c,n):
