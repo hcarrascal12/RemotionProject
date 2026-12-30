@@ -2,7 +2,7 @@
 import math
 import sys
 _a=sys.argv; out=_a[1]; S=int(_a[2]); sys.argv=['x','/dev/null','']
-exec(open('post.py').read().split("ff=subprocess")[0]); from interp import mid
+exec(open('post.py').read().split("ff=subprocess")[0]); from interp import mid; out=_a[1]; S=int(_a[2])
 N=[62,70,38,36,44,48,74,30,52,38,30,59,139][S-1]; DUST={1:.5,2:1.,4:.35,5:.6,7:.5,10:.5,11:1.,12:.8,13:.9}.get(S,0); FPS=24
 R=np.random.default_rng(S); n=int(85*DUST); px=R.uniform(-.1,1.1,(n,2))*[W,H]; vv=R.normal(0,1,(n,2))*[9,7]+[5,-5]; dp=R.uniform(0,1,n)**2; ph=R.uniform(0,6.3,n); rad=2.0+dp*13; al=(.42-.33*dp)*R.uniform(.5,1,n)
 mx=((x-W/2)*1.0013+W/2),((y-H/2)*1.0013+H/2); mn=((x-W/2)*.9987+W/2),((y-H/2)*.9987+H/2)
@@ -26,5 +26,6 @@ def get(i):
         C[i]=cv2.imread(p(i)) if os.path.exists(p(i)) else mid(get(i-1),cv2.imread(p(i+1)))
         for k in [k for k in C if k<i-4]: del C[k]
     return C[i]
-for i in range(N): a_,b_,c_=get(i-1),get(i),get(i+1); ff.stdin.write(finish(grade(tfilt(a_,b_,c_)),i).tobytes())
+I0,I1=(int(_a[3]),int(_a[4])) if len(_a)>4 else (0,N)   # tramo opcional, para repartir un plano largo
+for i in range(I0,I1): a_,b_,c_=get(i-1),get(i),get(i+1); ff.stdin.write(finish(grade(tfilt(a_,b_,c_)),i).tobytes())
 ff.stdin.close(); ff.wait(); print(S,'ok',flush=True)

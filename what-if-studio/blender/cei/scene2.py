@@ -89,7 +89,8 @@ def chairrow():
     xs=[-1.35,-.80,-.25,.30,.85]; y=YB-.36; cols=[('#D8322B','#F4B31A'),('#1F6FC4','#4FB4E3'),('#3C9B45','#F4B31A'),('#E8648F','#7A4BA8')]
     for i,x in enumerate(xs): chair((x,y+(.012,-.01,.006,-.008,0)[i],0),(.03,-.05,.04,-.02,0)[i])
     for i,(a,b) in enumerate(cols): backpack(a,b,(xs[i]+(.005,-.01,.008,0)[i],y-.005,.312),(math.radians(-9),0,(.06,-.1,.05,-.06)[i]),seed=i+1,v2=True,bottle=i in(1,3))
-    for x,c,r in zip(xs,('yellow','pink','sky','orange','yellow'),(.1,-.15,.1,-.1,0)): core.deco([star(1,.5)],c,.062,x,1.02,r)
+    for x,c,r in list(zip(xs,('yellow','pink','sky','orange','yellow'),(.1,-.15,.1,-.1,0)))[:4 if SHOT==13 else 5]:   # en el cierre la ultima estrella quedaba detras del texto
+        core.deco([star(1,.5)],c,.062,x,1.02,r)
     for i,x in enumerate(xs[:4]): core.paper((x,YB-.004,1.40),(math.pi/2,(.04,-.05,.03,-.04)[i],0),w=.36,h=.264)
     ex=xs[-1]; block('C','red',(ex+.36,y+.10,.0315),(0,0,.3)); block('E','yellow',(ex+.43,y+.03,.0315),(0,0,-.25)); block('I','blue',(ex+.392,y+.07,.094),(0,0,.1)); return xs,y
 def rq(yaw,roll,pitch=0): return Quaternion((0,0,1),yaw)@Quaternion((1,0,0),pitch)@Quaternion((0,1,0),roll)
@@ -215,4 +216,8 @@ for f in need:      # se anima con claves para que el desenfoque de movimiento s
 for f in fr:
     t0=time.time(); sc.frame_set(f+100)
     if SHOT==1: e=max(0,min(1,(f-8)/20)); sc.view_settings.exposure=-1.0+1.2*e*e*(3-2*e)
+    if os.environ.get('PARCHE'):   # solo la zona x,z,radio de la pared
+        from bpy_extras.object_utils import world_to_camera_view as wv
+        x,z,q=map(float,os.environ['PARCHE'].split(',')); P=[wv(sc,co,Vector((x+a*q,YB,z+b*q))) for a in(-1,1) for b in(-1,1)]
+        r.use_border=True; r.use_crop_to_border=False; r.border_min_x,r.border_max_x=min(p.x for p in P),max(p.x for p in P); r.border_min_y,r.border_max_y=min(p.y for p in P),max(p.y for p in P)
     cy.seed=f; r.filepath=name(f); bpy.ops.render.render(write_still=True); print(f'FRAME {SHOT} {f} {time.time()-t0:.1f}s',flush=True)
