@@ -120,6 +120,8 @@ export const MatriculasSpotV2: React.FC = () => {
 /** Versión 3: mixta. Fotos y videos reales del CEI entre los planos 3D; los cortes caen en el pulso de la música. */
 const V3 = { creativa: 39, crayones: 129, mami: 206, salida: 283, escudo: 309, cupos: 454, silla: 581 } as const;
 
+const PORTADA = 3; // cuadros (125 ms)
+
 export const MatriculasSpotV3: React.FC = () => {
   const f = useCurrentFrame();
   return (
@@ -131,7 +133,8 @@ export const MatriculasSpotV3: React.FC = () => {
       <Sequence from={V3.salida} durationInFrames={V3.escudo - V3.salida}><Super lines={['Salidas recreativas']} at={1} out={30} /></Sequence>
       <Sequence from={V3.cupos} durationInFrames={V3.silla - V3.cupos}><Cupos second={58} out={104} /></Sequence>
       <Sequence from={V3.silla}><Cierre /></Sequence>
-      <AbsoluteFill style={{ backgroundColor: '#0F1F3D', opacity: interpolate(f, [0, 6], [1, 0], clamp) }} />
+      {/* Portada: WhatsApp toma el primer cuadro como miniatura */}
+      {f < PORTADA && <Img src={staticFile('cei/portada.png')} style={{ position: 'absolute', width: '100%', height: '100%' }} />}
       <Audio src={staticFile('cei/mix3.wav')} />
     </AbsoluteFill>
   );
