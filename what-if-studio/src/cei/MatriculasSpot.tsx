@@ -116,3 +116,23 @@ export const MatriculasSpotV2: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/** Versión 3: mixta. Fotos y videos reales del CEI entre los planos 3D; los cortes caen en el pulso de la música. */
+const V3 = { creativa: 39, crayones: 129, mami: 206, salida: 283, escudo: 309, cupos: 454, silla: 581 } as const;
+
+export const MatriculasSpotV3: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#0F1F3D' }}>
+      <OffthreadVideo src={staticFile('cei/plate3.mp4')} muted style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+      <AbsoluteFill style={{ backgroundColor: '#FFF3DC', opacity: interpolate(f, [34, 39, 47], [0, 0.85, 0], clamp) }} />
+      <Sequence from={V3.creativa} durationInFrames={V3.crayones - V3.creativa}><Super lines={['Cada mañana', 'empieza algo grande']} at={6} out={80} /></Sequence>
+      <Sequence from={V3.crayones} durationInFrames={V3.mami - V3.crayones}><Super lines={['Aprender se', 'llena de color']} at={8} out={67} /></Sequence>
+      <Sequence from={V3.salida} durationInFrames={V3.escudo - V3.salida}><Super lines={['Salidas recreativas']} at={1} out={30} /></Sequence>
+      <Sequence from={V3.cupos} durationInFrames={V3.silla - V3.cupos}><Cupos second={58} out={104} /></Sequence>
+      <Sequence from={V3.silla}><Cierre /></Sequence>
+      <AbsoluteFill style={{ backgroundColor: '#0F1F3D', opacity: interpolate(f, [0, 6], [1, 0], clamp) }} />
+      <Audio src={staticFile('cei/mix3.wav')} />
+    </AbsoluteFill>
+  );
+};

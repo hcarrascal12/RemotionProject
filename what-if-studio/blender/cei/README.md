@@ -14,3 +14,7 @@ Texturas y HDRI: Poly Haven (CC0), en `tex/` y `hdri/`. Voz y música: ElevenLab
 ## Versión 2
 
 `core.py` (el salón, sacado de `scene.py`), `scene2.py PLANO(1 a 13)`, `render2.sh`, `post2.py salida.mp4 PLANO`, `mix2.sh`. Los planos unidos van en `public/cei/plate2.mp4` y el audio en `public/cei/mix2.wav`; la composición es `MatriculasSpotV2`.
+
+## Versión 3 (mixta)
+
+`avion.py` (avión con fondo transparente), `real3.py PLANO` (fotos y videos reales, tapa nombres escritos), `une3.sh salida.mp4` y `mix3.sh`. Composición `MatriculasSpotV3`, con `public/cei/plate3.mp4` y `public/cei/mix3.wav`. Las fotos y videos de los niños no se guardan en el repositorio.
