@@ -17,4 +17,4 @@ Texturas y HDRI: Poly Haven (CC0), en `tex/` y `hdri/`. Voz y música: ElevenLab
 
 ## Versión 3 (mixta)
 
-`avion.py` (avión con fondo transparente), `real3.py PLANO` (fotos y videos reales, tapa nombres escritos), `une3.sh salida.mp4` y `mix3.sh`. Composición `MatriculasSpotV3`, con `public/cei/plate3.mp4` y `public/cei/mix3.wav`. Las fotos y videos de los niños no se guardan en el repositorio.
+`real3.py PLANO` (fotos y videos reales, tapa nombres escritos), `une3.sh salida.mp4` y `mix3.sh`. Composición `MatriculasSpotV3`, con `public/cei/plate3.mp4` y `public/cei/mix3.wav`. Las fotos y videos de los niños no se guardan en el repositorio. `avion.py` (avión con fondo transparente para volar sobre fotos) quedó sin usar: cada plano va solo, a pantalla completa.

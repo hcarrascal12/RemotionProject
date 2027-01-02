@@ -125,7 +125,7 @@ export const MatriculasSpotV3: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: '#0F1F3D' }}>
       <OffthreadVideo src={staticFile('cei/plate3.mp4')} muted style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-      <AbsoluteFill style={{ backgroundColor: '#FFF3DC', opacity: interpolate(f, [34, 39, 47], [0, 0.85, 0], clamp) }} />
+      <AbsoluteFill style={{ backgroundColor: '#FFF3DC', opacity: interpolate(f, [35, 39, 44], [0, 0.55, 0], clamp) }} />
       <Sequence from={V3.creativa} durationInFrames={V3.crayones - V3.creativa}><Super lines={['Cada mañana', 'empieza algo grande']} at={6} out={80} /></Sequence>
       <Sequence from={V3.crayones} durationInFrames={V3.mami - V3.crayones}><Super lines={['Aprender se', 'llena de color']} at={8} out={67} /></Sequence>
       <Sequence from={V3.salida} durationInFrames={V3.escudo - V3.salida}><Super lines={['Salidas recreativas']} at={1} out={30} /></Sequence>

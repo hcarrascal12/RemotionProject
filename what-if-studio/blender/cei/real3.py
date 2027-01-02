@@ -31,7 +31,7 @@ class Video:
         t+=s.t0; i=max(0,min(len(s.t)-2,int(np.searchsorted(s.t,t))-1)); k=(t-s.t[i])/max(1e-6,s.t[i+1]-s.t[i]); k=min(1,max(0,k))
         if k<.12: return s.den(i)
         if k>.88: return s.den(i+1)
-        a,b=s.den(i),s.den(i+1); fa=flow(a,b); fb=flow(b,a); A=warp(a,-fa*k).astype(np.float32); B=warp(b,-fb*(1-k)).astype(np.float32); return (A*(1-k)+B*k).clip(0,255).astype(np.uint8)
+        return s.den(i) if k<.5 else s.den(i+1)
 ease=lambda u:u*u*(3-2*u)
 out3=lambda u:1-(1-min(1,max(0,u)))**3
 def cam(a,b,u,e=None): u=(e or (lambda u:.35*u+.65*ease(u)))(u); return [p+(q-p)*u for p,q in zip(a,b)]
@@ -39,7 +39,21 @@ def view(im,c,w=W,h=H,sc=1.):
     """recorte centrado en (x,y), alto c[2] en pixeles de la foto, giro c[3] grados"""
     k=h/(c[2]*sc); ca,sa=math.cos(math.radians(c[3]))*k,math.sin(math.radians(c[3]))*k; x,y=c[0]*sc,c[1]*sc
     M=np.array([[ca,-sa,w/2-ca*x+sa*y],[sa,ca,h/2-sa*x-ca*y]],np.float32); return cv2.warpAffine(im,M,(w,h),flags=cv2.INTER_CUBIC if k>1 else cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
-def sharp(v): v=v.astype(np.float32); return np.clip(v+.6*(v-cv2.GaussianBlur(v,(0,0),2.4)),0,255)
+def bordes(v,R=6,it=2):
+    """suaviza a lo largo de los contornos (quita dientes de sierra del video ampliado) sin cruzarlos"""
+    v=v.astype(np.float32); h,w=v.shape[:2]; Y,X=np.mgrid[0:h,0:w].astype(np.float32)
+    for _ in range(it):
+        g=cv2.GaussianBlur(cv2.cvtColor(v.clip(0,255).astype(np.uint8),cv2.COLOR_BGR2GRAY).astype(np.float32),(0,0),2.5); gx=cv2.Sobel(g,cv2.CV_32F,1,0); gy=cv2.Sobel(g,cv2.CV_32F,0,1)
+        a,b,c=[cv2.GaussianBlur(q,(0,0),5) for q in(gx*gx,gx*gy,gy*gy)]; th=.5*np.arctan2(2*b,a-c)+np.pi/2; tx,ty=np.cos(th),np.sin(th); co=np.sqrt((a-c)**2+4*b*b)/(a+c+60); o=v.copy(); W_=1.
+        for k in range(-R,R+1,2):
+            if k==0: continue
+            q=math.exp(-(k/(R*.6))**2/2); o+=q*cv2.remap(v,X+tx*k,Y+ty*k,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT); W_+=q
+        m=np.clip(co*1.3,0,1)[...,None]; v=v*(1-m)+o/W_*m
+    return v
+def sharp(v,leve=False):
+    v=v.astype(np.float32)
+    if leve: v=.35*v+.65*bordes(v,4,1)
+    return np.clip(v+(.25 if leve else .6)*(v-cv2.GaussianBlur(v,(0,0),2.4)),0,255)
 def move(im,a,b,f,n,sc=1.,w=W,h=H,punch=.05,S=6):
     acc=0
     for s in range(S):
@@ -59,41 +73,26 @@ def avion(v,k,f):
     q=cv2.resize(cv2.imread(p,-1),(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32).clip(0,255)/255; a=q[...,3:]; s=cv2.GaussianBlur(np.roll(a[...,0],(70,24),(0,1)),(0,0),26)[...,None]; v=v*(1-.22*s); return v*(1-a)+np.minimum(1,q[...,:3]*np.array([.97,1,1.03],np.float32))*a
 # nombre: (cuadros, ...)
 P=dict(
- creativa=dict(n=38,src='creativa',a=(392,590,1000,-1.0),b=(740,575,960,.6),av=1),
+ creativa=dict(n=38,src='creativa',a=(392,590,1000,-1.0),b=(740,575,960,.6)),
  espuma=dict(n=26,src='espuma',a=(560,800,1560,0),b=(600,720,1270,1.5)),
- letra=dict(n=26,src='letra',a=(420,600,1140,1.0),b=(840,585,1060,-1.0),av=2),
+ letra=dict(n=26,src='letra',a=(420,600,1140,1.0),b=(840,585,1060,-1.0)),
  brocha=dict(n=26,vid='brocha',t=.30,sp=1.,a=(240,432,850,0),b=(262,380,740,-1)),
  chefs=dict(n=26,src='chefs',a=(560,570,1120,1.2),b=(950,520,1000,-.8)),
- mami=dict(n=50,vid='mami',t=8.0,sp=1.,a=(240,432,856,0),b=(250,400,760,0)),
- escudo=dict(n=25,vid='escudo',t=.3,sp=1.,a=(262,420,830,0),b=(318,330,620,0)),
+ mami=dict(n=38,vid='mami',t=8.0,sp=.81,a=(240,432,856,0),b=(250,400,760,0)),
+ escudo=dict(n=25,vid='escudo',t=.3,sp=.81,a=(262,420,830,0),b=(318,330,620,0)),
+ maestra=dict(n=39,vid='maestra',t=20.55,sp=.81,a=(556,240,478,0),b=(508,236,460,0)),
  llanta=dict(n=26,vid='llanta',t=.0,sp=.78,a=(240,432,856,0),b=(235,425,820,-1.5)),
  arcoiris=dict(n=35,src='arcoiris',a=(800,595,1180,1.0),b=(990,500,975,-.6)),
  frutas=dict(n=25,src='frutas',a=(905,735,1060,0),b=(905,680,880,.8),g=dict(gain=1.13)),
- creativb=dict(n=26,src='creativa',a=(1240,700,960,.8),b=(1278,735,780,-.8),av=3),
+ creativb=dict(n=26,src='creativa',a=(1240,700,960,.8),b=(1278,735,780,-.8)),
 )
 def maker(name):
     g=np.random.default_rng(abs(hash(name))%999 if 0 else sum(map(ord,name)))
-    if name=='tres':   # tres videos apilados que entran por los lados; debajo sigue el plano anterior
-        n=39; A=Video('maestra',20.35,2); B=Video('espumav',4.6,2); C=Video('pizza',.5,2); M=Video('mami',8.0+38/24,1); hs=(512,884,512); gp=6
-        def fr(f):
-            acc=0; t=f/FPS; u=f/(n-1)
-            bands=[(B,(430,262,410,0),(440,255,372,0),hs[0],0,5,-1),(A,(548,240,478,0),(545,222,420,0),hs[1],hs[0]+gp,0,1),(C,(424,240,402,0),(430,250,372,0),hs[2],hs[0]+hs[1]+2*gp,10,-1)]
-            im=[sharp(view(v.at(t),cam(a,b,u),W,h)) for v,a,b,h,*_ in bands]; base=sharp(view(M.at(t),P['mami']['b'],W,H)) if f<22 else np.zeros((H,W,3),np.float32)
-            for s in range(12):
-                o=base.copy()
-                for (v,a,b,h,y,t0,dr),q in zip(bands,im):
-                    k=1-(1-min(1,max(0,(f+(s/12-.5)*.5-t0)/9)))**4; dx=int(round(dr*(1-k)*W))
-                    if k<=0: continue
-                    y0,y1=max(0,y-gp),min(H,y+h+gp); o[y0:y1,max(0,dx):min(W,W+dx)]=255
-                    o[y:y+h,max(0,dx):min(W,W+dx)]=q[:,max(0,-dx):min(W,W-dx)]
-                acc=acc+o
-            return grade(acc/12,f,g,warm=.8)
-        return n,fr
     p=P[name]; n=p['n']
     if 'src' in p:
         im=foto(p['src']); base=lambda f:move(im,p['a'],p['b'],f,n,2.)
     else:
-        v=Video(p['vid'],p['t'],n/FPS*p['sp']); m=38 if name=='mami' else n; base=lambda f:sharp(move(v.at(f/FPS*p['sp']),p['a'],p['b'],f,m,S=1,punch=.04))
+        v=Video(p['vid'],p['t'],n/FPS*p['sp']); m=38 if name=='mami' else n; base=lambda f:sharp(move(v.at(f/FPS*p['sp']),p['a'],p['b'],f,m,S=1,punch=.04),name=='maestra')
     def fr(f):
         o=grade(base(f),f,g,**p.get('g',{}))
         return avion(o,p['av'],f) if 'av' in p else o
